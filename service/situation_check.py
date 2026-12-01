@@ -229,5 +229,5 @@ FLOW = Flow(
     ticket=True,
     document=True,
     payment=True,
-    closing="common.closing_generic",
+    closing="situation.closing",
 )
