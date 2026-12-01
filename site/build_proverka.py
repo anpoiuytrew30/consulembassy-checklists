@@ -56,7 +56,7 @@ P = {
          "Timing: usually within a day of payment.",
          "Urgent review: within <strong>5 hours</strong>, at double the price. Urgent requests are accepted Monday to Friday, 8:00 to 22:00 Moscow time."],
   note_h="Important",
-  note="The review is for information only. The decision on a visa, passport or other document is made by the consular office, and the service provider does not guarantee it. The terms of the service are in the <a href=\"/offer.html\">offer</a>.",
+  note="The review is for information only. The decision on a visa, passport or other document is made by the consular office, and the service provider does not guarantee it. The terms of the service are in the <a href=\"/offer-en.html\">offer</a>.",
   cta="Order a review", free="First look at the free checklists", free_url="/checklists/en/"),
  "ar": dict(
   title="مراجعة وضعكم: فحص مكتوب لمستنداتكم قبل زيارة القنصلية — بوت القنصلية",

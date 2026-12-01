@@ -173,7 +173,7 @@ def page(lang, title, desc, canon_path, alts, h1, lede, body, meta_kind="website
 
   <footer class="site-footer">
     <p>{E(t['foot1'])}</p>
-    <p><a href="/offer.html">{E(t['offer'])}</a> · <a href="/privacy.html">{E(t['privacy'])}</a></p>
+    <p><a href="{'/offer-en.html' if lang == 'en' else '/offer.html'}">{E(t['offer'])}</a> · <a href="/privacy.html">{E(t['privacy'])}</a></p>
   </footer>
 </div>
 </body>
