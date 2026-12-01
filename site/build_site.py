@@ -28,7 +28,7 @@ BOT_MAIN = "https://t.me/Consul111bot"
 CHANNEL = "https://t.me/consulembassy"
 
 T = {
- "ru": dict(dir="ltr", locale="ru_RU", home="Главная", blog="Блог", cl="Чек-листы",
+ "ru": dict(dir="ltr", locale="ru_RU", home="Главная", blog="Блог", cl="Чек-листы", nv="Какая виза нужна?", nvp="/navigator/",
    logo="Консул-бот", skip="Перейти к содержимому", top_bot="Telegram-бот",
    cat_title="Бесплатные чек-листы по визам в Россию — Консул-бот",
    cat_h1="Бесплатные чек-листы по визам в Россию",
@@ -45,7 +45,7 @@ T = {
    foot1="© 2026 Консул-бот. Частный сервис, не аффилирован с государственными органами.",
    offer="Оферта", privacy="Политика конфиденциальности", pdf_note="PDF, формат A4. Информация справочная, не является юридической консультацией.",
    redirect="Переходим на страницу…", cat_meta="Чек-листы по российским визам: туристическая, частная, деловая, учебная, рабочая и другие. Бесплатно, PDF."),
- "en": dict(dir="ltr", locale="en_US", home="Home", blog="Blog", cl="Checklists",
+ "en": dict(dir="ltr", locale="en_US", home="Home", blog="Blog", cl="Checklists", nv="Which visa?", nvp="/navigator/en/",
    logo="Konsul-Bot", skip="Skip to content", top_bot="Telegram bot",
    cat_title="Free checklists for Russian visas — Konsul-Bot",
    cat_h1="Free checklists for Russian visas",
@@ -62,7 +62,7 @@ T = {
    foot1="© 2026 Konsul-Bot. A private service, not affiliated with government bodies.",
    offer="Offer", privacy="Privacy policy", pdf_note="PDF, A4. For guidance only, not legal advice.",
    redirect="Redirecting…", cat_meta="Checklists for Russian visas: tourist, private, business, study, work and more. Free PDF."),
- "ar": dict(dir="rtl", locale="ar_AR", home="الرئيسية", blog="المدونة", cl="قوائم التحقق",
+ "ar": dict(dir="rtl", locale="ar_AR", home="الرئيسية", blog="المدونة", cl="قوائم التحقق", nv="أي تأشيرة؟", nvp="/navigator/ar/",
    logo="Consul-Bot", skip="انتقل إلى المحتوى", top_bot="بوت تيليغرام",
    cat_title="قوائم تحقق مجانية للتأشيرات الروسية — Consul-Bot",
    cat_h1="قوائم تحقق مجانية للتأشيرات الروسية",
@@ -153,6 +153,7 @@ def page(lang, title, desc, canon_path, alts, h1, lede, body, meta_kind="website
     <a href="/" class="site-nav__logo">{E(t['logo'])}</a>
     <a href="/blog/">{E(t['blog'])}</a>
     <a href="{base(lang)}">{E(t['cl'])}</a>
+    <a href="{t['nvp']}">{E(t['nv'])}</a>
   </nav>
 
   <main class="article">
