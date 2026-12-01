@@ -80,6 +80,10 @@ T = {
    redirect="جارٍ التحويل…", cat_meta="قوائم تحقق للتأشيرات الروسية: سياحية وخاصة وتجارية ودراسية وعمل وغيرها. ملفات PDF مجانية."),
 }
 E = html.escape
+
+
+def cap(x):
+    return x[:1].upper() + x[1:]
 LANGS = ["ru", "en", "ar"]
 
 
@@ -191,7 +195,7 @@ def build_catalog(lang, items):
         rows.append(
             '<li class="cl-item"><a class="cl-name" href="%s%s/">%s</a>'
             '<span class="cl-badges"><span class="cl-badge cl-badge--ok">PDF</span>%s</span></li>'
-            % (base(lang), slug, E(e["title"][lang]), badge))
+            % (base(lang), slug, E(cap(e["title"][lang])), badge))
     body = '        <ul class="cl-list" id="cards">\n          %s\n        </ul>\n' % "\n          ".join(rows)
     body += ('        <div class="cl-actions"><a class="btn btn--primary" href="%s?start=catalog_%s">%s</a>'
              '<a class="btn" href="%s">%s</a></div>\n' % (BOT_LIB, lang, E(t["bot_open"]), CHANNEL, E(t["sub"])))
@@ -202,7 +206,7 @@ def build_catalog(lang, items):
 def build_topic(lang, e):
     t = T[lang]
     slug = e["slug"]
-    title = e["title"][lang]
+    title = cap(e["title"][lang])
     ready = card_status(e) == "ready"
     pdf = "/checklists/pdf/%s.%s.pdf" % (slug, lang)
     inside = "".join("<li>%s</li>" % E(h) for h in e["sections"][lang])
