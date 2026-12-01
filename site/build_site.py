@@ -1,0 +1,267 @@
+#!/usr/bin/env python3
+"""Генератор страниц каталога чек-листов для consulembassy.ru.
+
+Читает ../manifest.json, пишет статические страницы в OUT (по умолчанию /var/www/consulembassy):
+  /checklists/            каталог (RU), /checklists/en/, /checklists/ar/
+  /checklists/<slug>/     страница темы (RU), /checklists/en/<slug>/, /checklists/ar/<slug>/
+  /checklists/pdf/*.pdf   файлы
+  /r/<slug>/, /r/en/<slug>/, /r/ar/<slug>/   короткие адреса для QR (переход с метками UTM)
+  /r/cards/, /r/en/cards/, /r/ar/cards/      общий каталог (для листа «Мне отказали в визе»)
+Идемпотентен: повторный запуск перезаписывает только свои файлы.
+Оформление берётся из /styles.css и /blog/blog.css сайта.
+"""
+import html, json, os, shutil, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+OUT = os.environ.get("OUT", "/var/www/consulembassy")
+SITE = "https://consulembassy.ru"
+CH = OUT + "/checklists"
+ORDER = ["viza-v-rossiyu", "pasport-dlya-vizy", "foto-na-vizu", "vizovaya-anketa",
+         "otkaz-v-vize", "turisticheskaya-viza", "turisticheskaya-viza-13-stran",
+         "chastnaya-viza", "viza-rodstvenniku", "delovaya-viza", "uchebnaya-viza",
+         "rabochaya-viza", "gumanitarnaya-viza", "viza-rvp", "viza-ubezhishche",
+         "perenos-vizy", "kak-chitat-vizu"]
+BOT_LIB = "https://t.me/Consul3_bot"
+BOT_MAIN = "https://t.me/Consul111bot"
+CHANNEL = "https://t.me/consulembassy"
+
+T = {
+ "ru": dict(dir="ltr", locale="ru_RU", home="Главная", blog="Блог", cl="Чек-листы",
+   logo="Консул-бот", skip="Перейти к содержимому", top_bot="Telegram-бот",
+   cat_title="Бесплатные чек-листы по визам в Россию — Консул-бот",
+   cat_h1="Бесплатные чек-листы по визам в Россию",
+   cat_lede="Распечатайте лист и пройдите по пунктам до визита в консульство. Файлы бесплатные, без регистрации, на русском, английском и арабском.",
+   dl="Скачать PDF", inside="Что внутри", card_ready="Маршрутная карта готова",
+   card_soon="Маршрутная карта готовится", card_h="Маршрутная карта по этой теме",
+   card_text_ready="Маршрутная карта по этой теме уже готова: пошаговый путь, образцы и нормы. Продажу на сайте откроем в ближайшее время, нажмите кнопку, и мы сообщим.",
+   card_text_soon="Маршрутную карту по этой теме мы готовим: пошаговый путь, образцы и нормы. Нажмите кнопку, и мы сообщим, когда она выйдет.",
+   notify="Сообщить, когда выйдет", notify_ready="Сообщить об открытии продажи",
+   check_h="Остались вопросы по Вашей ситуации?", check_text="Проверим Ваш случай индивидуально и скажем, что исправить до подачи.",
+   check_btn="Проверка Вашей ситуации", bot_open="Открыть в боте", sub="Подписаться на канал",
+   cards_h="Маршрутные карты", back="Все чек-листы", lang_other="Также на:",
+   lang_names={"ru": "Русский", "en": "English", "ar": "العربية"},
+   foot1="© 2026 Консул-бот. Частный сервис, не аффилирован с государственными органами.",
+   offer="Оферта", privacy="Политика конфиденциальности", pdf_note="PDF, формат A4. Информация справочная, не является юридической консультацией.",
+   redirect="Переходим на страницу…", cat_meta="Чек-листы по российским визам: туристическая, частная, деловая, учебная, рабочая и другие. Бесплатно, PDF."),
+ "en": dict(dir="ltr", locale="en_US", home="Home", blog="Blog", cl="Checklists",
+   logo="Konsul-Bot", skip="Skip to content", top_bot="Telegram bot",
+   cat_title="Free checklists for Russian visas — Konsul-Bot",
+   cat_h1="Free checklists for Russian visas",
+   cat_lede="Print a checklist and go through it before your visit to the consulate. Free, no sign-up, in Russian, English and Arabic.",
+   dl="Download PDF", inside="What is inside", card_ready="Route card ready",
+   card_soon="Route card in preparation", card_h="Route card for this topic",
+   card_text_ready="The route card for this topic is ready: step-by-step path, samples and legal basis. Sales on the website will open soon. Press the button and we will let you know.",
+   card_text_soon="We are preparing the route card for this topic: step-by-step path, samples and legal basis. Press the button and we will tell you when it is out.",
+   notify="Tell me when it is out", notify_ready="Tell me when sales open",
+   check_h="Questions about your situation?", check_text="We check your case individually and tell you what to fix before you apply.",
+   check_btn="Check my situation", bot_open="Open in the bot", sub="Subscribe to the channel",
+   cards_h="Route cards", back="All checklists", lang_other="Also in:",
+   lang_names={"ru": "Русский", "en": "English", "ar": "العربية"},
+   foot1="© 2026 Konsul-Bot. A private service, not affiliated with government bodies.",
+   offer="Offer", privacy="Privacy policy", pdf_note="PDF, A4. For guidance only, not legal advice.",
+   redirect="Redirecting…", cat_meta="Checklists for Russian visas: tourist, private, business, study, work and more. Free PDF."),
+ "ar": dict(dir="rtl", locale="ar_AR", home="الرئيسية", blog="المدونة", cl="قوائم التحقق",
+   logo="Consul-Bot", skip="انتقل إلى المحتوى", top_bot="بوت تيليغرام",
+   cat_title="قوائم تحقق مجانية للتأشيرات الروسية — Consul-Bot",
+   cat_h1="قوائم تحقق مجانية للتأشيرات الروسية",
+   cat_lede="اطبع القائمة وراجع بنودها قبل زيارة القنصلية. مجانًا ودون تسجيل، بالروسية والإنجليزية والعربية.",
+   dl="تحميل PDF", inside="ما في القائمة", card_ready="بطاقة المسار جاهزة",
+   card_soon="بطاقة المسار قيد الإعداد", card_h="بطاقة المسار لهذا الموضوع",
+   card_text_ready="بطاقة المسار لهذا الموضوع جاهزة: الخطوات والنماذج والأساس القانوني. سيُفتح البيع على الموقع قريبًا. اضغط الزر وسنخبرك.",
+   card_text_soon="نعدّ بطاقة المسار لهذا الموضوع: الخطوات والنماذج والأساس القانوني. اضغط الزر وسنخبرك عند صدورها.",
+   notify="أخبرني عند صدورها", notify_ready="أخبرني عند فتح البيع",
+   check_h="هل لديك أسئلة عن وضعك؟", check_text="نفحص حالتك بشكل فردي ونقول ما يجب تصحيحه قبل التقديم.",
+   check_btn="فحص وضعي", bot_open="افتح في البوت", sub="اشترك في القناة",
+   cards_h="بطاقات المسار", back="كل القوائم", lang_other="متوفر أيضًا بـ:",
+   lang_names={"ru": "Русский", "en": "English", "ar": "العربية"},
+   foot1="© 2026 Consul-Bot. خدمة خاصة غير تابعة لجهات حكومية.",
+   offer="العقد", privacy="سياسة الخصوصية", pdf_note="ملف PDF بحجم A4. للإرشاد فقط وليس استشارة قانونية.",
+   redirect="جارٍ التحويل…", cat_meta="قوائم تحقق للتأشيرات الروسية: سياحية وخاصة وتجارية ودراسية وعمل وغيرها. ملفات PDF مجانية."),
+}
+E = html.escape
+LANGS = ["ru", "en", "ar"]
+
+
+def base(lang):
+    return "/checklists/" if lang == "ru" else "/checklists/%s/" % lang
+
+
+def utm(lang, slug):
+    return "?utm_source=checklist&utm_medium=qr&utm_campaign=%s&utm_content=%s" % (slug, lang)
+
+
+def write(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+
+
+def page(lang, title, desc, canon_path, alts, h1, lede, body, meta_kind="website"):
+    t = T[lang]
+    alt_tags = "\n".join('<link rel="alternate" hreflang="%s" href="%s%s">' % (l, SITE, p) for l, p in alts.items())
+    langbar = " · ".join('<a href="%s" hreflang="%s" lang="%s">%s</a>' % (p, l, l, t["lang_names"][l])
+                          for l, p in alts.items() if l != lang)
+    return f"""<!DOCTYPE html>
+<html lang="{lang}" dir="{t['dir']}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(title)}</title>
+<meta name="description" content="{E(desc)}">
+<link rel="canonical" href="{SITE}{canon_path}">
+<meta name="theme-color" content="#16265a">
+<meta property="og:type" content="{meta_kind}">
+<meta property="og:locale" content="{t['locale']}">
+<meta property="og:site_name" content="{E(t['logo'])}">
+<meta property="og:title" content="{E(title)}">
+<meta property="og:description" content="{E(desc)}">
+<meta property="og:url" content="{SITE}{canon_path}">
+{alt_tags}
+<link rel="stylesheet" href="/styles.css?v=blog3">
+<link rel="stylesheet" href="/blog/blog.css?v=blog4">
+<style>
+.cl-list{{list-style:none;margin:0;padding:0;display:grid;gap:12px}}
+.cl-item{{border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}}
+.cl-item a.cl-name{{font-weight:600;color:var(--ink);text-decoration:none}}
+.cl-item a.cl-name:hover{{color:var(--accent)}}
+.cl-badges{{display:flex;gap:8px;flex-wrap:wrap;font-size:13px}}
+.cl-badge{{border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted)}}
+.cl-badge--ok{{border-color:var(--accent);color:var(--accent)}}
+.cl-actions{{display:flex;gap:10px;flex-wrap:wrap;margin:var(--s3) 0 var(--s4)}}
+.cl-box{{border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px;margin:var(--s4) 0}}
+.cl-box h2{{margin:0 0 var(--s2)}}
+</style>
+</head>
+<body>
+<a href="#top" class="skip-link">{E(t['skip'])}</a>
+
+<header class="topbar">
+  <div class="topbar__group">
+    <a href="{BOT_MAIN}">{E(t['top_bot'])}</a>
+    <a href="tel:+79997122515">+7 999 712-25-15</a>
+  </div>
+</header>
+
+<div class="shell" id="top">
+  <nav class="site-nav">
+    <a href="/" class="site-nav__logo">{E(t['logo'])}</a>
+    <a href="/blog/">{E(t['blog'])}</a>
+    <a href="{base(lang)}">{E(t['cl'])}</a>
+  </nav>
+
+  <main class="article">
+    <p style="max-width:760px;margin:0 auto;padding:8px var(--pad) 0;font-size:14px;color:var(--muted)">{E(t['lang_other'])} {langbar}</p>
+    <article>
+      <header class="article__header">
+        <h1>{E(h1)}</h1>
+        <p class="article__lede">{E(lede)}</p>
+      </header>
+      <div class="article__body">
+{body}
+      </div>
+    </article>
+    <nav class="breadcrumbs breadcrumbs--bottom">
+      <a href="{base(lang)}">&larr; {E(t['back'])}</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>{E(t['foot1'])}</p>
+    <p><a href="/offer.html">{E(t['offer'])}</a> · <a href="/privacy.html">{E(t['privacy'])}</a></p>
+  </footer>
+</div>
+</body>
+</html>
+"""
+
+
+def card_status(e):
+    return e.get("card", {}).get("status", "soon")
+
+
+def build_catalog(lang, items):
+    t = T[lang]
+    rows = []
+    for e in items:
+        slug = e["slug"]
+        ready = card_status(e) == "ready"
+        badge = '<span class="cl-badge cl-badge--ok">%s</span>' % E(t["card_ready"]) if ready else \
+                '<span class="cl-badge">%s</span>' % E(t["card_soon"])
+        rows.append(
+            '<li class="cl-item"><a class="cl-name" href="%s%s/">%s</a>'
+            '<span class="cl-badges"><span class="cl-badge cl-badge--ok">PDF</span>%s</span></li>'
+            % (base(lang), slug, E(e["title"][lang]), badge))
+    body = '        <ul class="cl-list" id="cards">\n          %s\n        </ul>\n' % "\n          ".join(rows)
+    body += ('        <div class="cl-actions"><a class="btn btn--primary" href="%s?start=catalog_%s">%s</a>'
+             '<a class="btn" href="%s">%s</a></div>\n' % (BOT_LIB, lang, E(t["bot_open"]), CHANNEL, E(t["sub"])))
+    alts = {l: base(l) for l in LANGS}
+    return page(lang, t["cat_title"], t["cat_meta"], base(lang), alts, t["cat_h1"], t["cat_lede"], body)
+
+
+def build_topic(lang, e):
+    t = T[lang]
+    slug = e["slug"]
+    title = e["title"][lang]
+    ready = card_status(e) == "ready"
+    pdf = "/checklists/pdf/%s.%s.pdf" % (slug, lang)
+    inside = "".join("<li>%s</li>" % E(h) for h in e["sections"][lang])
+    body = (
+        '        <div class="cl-actions"><a class="btn btn--primary" href="%s" download>%s</a>'
+        '<a class="btn" href="%s?start=cl_%s_%s">%s</a></div>\n'
+        '        <p style="color:var(--muted);font-size:14px">%s</p>\n'
+        '        <h2>%s</h2>\n        <ul>%s</ul>\n'
+        '        <div class="cl-box"><h2>%s</h2><p>%s</p>'
+        '<p><a class="btn btn--primary" href="%s?start=notify_%s_%s">%s</a></p></div>\n'
+        '        <div class="cl-box"><h2>%s</h2><p>%s</p>'
+        '<p><a class="btn" href="%s">%s</a> <a class="btn" href="%s">%s</a></p></div>\n'
+        % (pdf, E(t["dl"]), BOT_LIB, slug, lang, E(t["bot_open"]), E(t["pdf_note"]),
+           E(t["inside"]), inside,
+           E(t["card_h"]), E(t["card_text_ready"] if ready else t["card_text_soon"]),
+           BOT_LIB, slug, lang, E(t["notify_ready"] if ready else t["notify"]),
+           E(t["check_h"]), E(t["check_text"]), BOT_MAIN, E(t["check_btn"]), CHANNEL, E(t["sub"])))
+    alts = {l: base(l) + slug + "/" for l in LANGS}
+    return page(lang, "%s — %s" % (title, t["cl"]), "%s. %s" % (title, t["cat_lede"]),
+                base(lang) + slug + "/", alts, title, t["cat_lede"], body)
+
+
+def redirect_page(lang, target, noun):
+    t = T[lang]
+    return f"""<!DOCTYPE html>
+<html lang="{lang}"><head><meta charset="UTF-8"><meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0;url={E(target)}">
+<link rel="canonical" href="{SITE}{E(target.split('?')[0])}">
+<title>{E(t['redirect'])}</title></head>
+<body><p><a href="{E(target)}">{E(t['redirect'])}</a></p>
+<script>location.replace({json.dumps(target)});</script></body></html>
+"""
+
+
+def main():
+    manifest = json.load(open(ROOT + "/manifest.json", encoding="utf-8"))
+    by = {e["slug"]: e for e in manifest}
+    missing = [s for s in ORDER if s not in by]
+    if missing:
+        print("MISSING", missing); return 1
+    items = [by[s] for s in ORDER]
+    n = 0
+    for lang in LANGS:
+        write(CH + base(lang)[len("/checklists"):] + "index.html", build_catalog(lang, items)); n += 1
+        rpref = "/r/" if lang == "ru" else "/r/%s/" % lang
+        write(OUT + rpref + "cards/index.html",
+              redirect_page(lang, base(lang) + utm(lang, "cards") + "#cards", "cards")); n += 1
+        for e in items:
+            s = e["slug"]
+            write(CH + base(lang)[len("/checklists"):] + s + "/index.html", build_topic(lang, e)); n += 1
+            write(OUT + rpref + s + "/index.html",
+                  redirect_page(lang, base(lang) + s + "/" + utm(lang, s), s)); n += 1
+    os.makedirs(CH + "/pdf", exist_ok=True)
+    for f in os.listdir(ROOT + "/pdf"):
+        if f.endswith(".pdf"):
+            shutil.copyfile(ROOT + "/pdf/" + f, CH + "/pdf/" + f); n += 1
+    print("PAGES_OK", n)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
