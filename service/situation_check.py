@@ -31,7 +31,7 @@ LANG_NOTE = {
 
 STRINGS: dict[str, dict[str, str]] = {
     "ru": {
-        "speed_q": "Срок проверки. Обычно ответ приходит в течение суток после оплаты. Срочная проверка — в течение 5 часов, стоимость вдвое выше (принимаем ежедневно с 08:00 до 23:00 по Москве).",
+        "speed_q": "Срок проверки. Обычно ответ приходит в течение суток после оплаты. Срочная проверка — в течение 5 часов, стоимость вдвое выше (принимаем с понедельника по пятницу с 08:00 до 22:00 по Москве).",
         "speed_standard": "Обычный срок (в течение суток)",
         "speed_urgent": "⚡ Срочно (5 часов, цена ×2)",
         "mode": (
@@ -64,7 +64,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "wishes_full": "Дополнительные пожелания (можно пропустить):",
     },
     "en": {
-        "speed_q": "Turnaround. Normally the answer arrives within 24 hours after payment. An urgent review takes 5 hours and costs twice as much (we accept urgent requests every day from 08:00 to 23:00 Moscow time).",
+        "speed_q": "Turnaround. Normally the answer arrives within 24 hours after payment. An urgent review takes 5 hours and costs twice as much (we accept urgent requests Monday to Friday from 08:00 to 22:00 Moscow time).",
         "speed_standard": "Standard (within 24 hours)",
         "speed_urgent": "⚡ Urgent (5 hours, price ×2)",
         "mode": (
@@ -97,7 +97,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "wishes_full": "Additional wishes (you can skip this):",
     },
     "ar": {
-        "speed_q": "مدة المراجعة. عادةً يصلكم الرد خلال 24 ساعة بعد الدفع. المراجعة العاجلة خلال 5 ساعات وتكلفتها ضعف السعر (نستقبل الطلبات العاجلة يوميًا من 08:00 إلى 23:00 بتوقيت موسكو).",
+        "speed_q": "مدة المراجعة. عادةً يصلكم الرد خلال 24 ساعة بعد الدفع. المراجعة العاجلة خلال 5 ساعات وتكلفتها ضعف السعر (نستقبل الطلبات العاجلة من الاثنين إلى الجمعة من 08:00 إلى 22:00 بتوقيت موسكو).",
         "speed_standard": "عادي (خلال 24 ساعة)",
         "speed_urgent": "⚡ عاجل (5 ساعات، السعر ×2)",
         "mode": (
@@ -197,7 +197,7 @@ def sections(conversation: Conversation) -> list[tuple[str, list[tuple[str, Any]
     full = d.get("mode") == "full"
     result: list[tuple[str, list[tuple[str, Any]]]] = []
     if d.get("speed") == "urgent":
-        result.append(("СРОЧНО (x2)", [("Срок", "Срочная проверка за 5 часов (08:00–23:00 МСК)")]))
+        result.append(("СРОЧНО (x2)", [("Срок", "Срочная проверка за 5 часов (пн–пт, 08:00–22:00 МСК)")]))
     result.append(("Вид проверки", [("Ветка", "Подробная" if full else "Быстрая")]))
     result.append(("Запрос", [("Услуга или виза", d.get("topic")), ("Консульство (страна, город)", d.get("city"))]))
     if full:
