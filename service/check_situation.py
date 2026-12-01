@@ -25,10 +25,10 @@ else:
         if not flow["menuLabel"].get(lang): errs.append("menu " + lang)
     pr = flow.get("pricing") or {}
     if pr.get("base", {}).get("RUB") != 1499: errs.append("цена " + str(pr.get("base")))
-site = d.get("site", {}) if isinstance(d, dict) else {}
-for lang in ("ru", "en", "ar"):
-    s = site.get(lang, {})
-    for k in ("card.situation_check.desc", "done.subtitle_urgent_5h"):
-        if k not in s: errs.append(f"site[{lang}][{k}]")
+site = d.get("site", {})
+for k in ("card.situation_check.desc", "card.situation_check.link", "done.subtitle_urgent_5h"):
+    v = site.get(k) or {}
+    for lang in ("ru", "en", "ar"):
+        if not v.get(lang): errs.append(f"site[{k}][{lang}]")
 print("ERRS:", errs)
 print("CHECK_OK" if not errs else "CHECK_FAIL")
