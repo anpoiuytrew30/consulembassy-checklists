@@ -263,6 +263,13 @@ def main():
     for f in os.listdir(ROOT + "/pdf"):
         if f.endswith(".pdf"):
             shutil.copyfile(ROOT + "/pdf/" + f, CH + "/pdf/" + f); n += 1
+    import zipfile
+    for lang in LANGS:
+        zp = CH + "/pdf/consulembassy-checklists.%s.zip" % lang
+        with zipfile.ZipFile(zp, "w", zipfile.ZIP_STORED) as z:
+            for slug in ORDER:
+                z.write(ROOT + "/pdf/%s.%s.pdf" % (slug, lang), "%02d-%s.pdf" % (ORDER.index(slug), slug))
+        n += 1
     print("PAGES_OK", n)
     return 0
 
