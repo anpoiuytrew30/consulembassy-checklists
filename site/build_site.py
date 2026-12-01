@@ -23,6 +23,7 @@ ORDER = ["viza-v-rossiyu", "pasport-dlya-vizy", "foto-na-vizu", "vizovaya-anketa
          "rabochaya-viza", "gumanitarnaya-viza", "viza-rvp", "viza-ubezhishche",
          "perenos-vizy", "kak-chitat-vizu"]
 BOT_LIB = "https://t.me/Consul3_bot"
+SIT_URL = SITE + "/anketa.html?service=situation_check&utm_source=checklist&utm_medium=button&lang=%s"
 BOT_MAIN = "https://t.me/Consul111bot"
 CHANNEL = "https://t.me/consulembassy"
 
@@ -223,7 +224,7 @@ def build_topic(lang, e):
            E(t["inside"]), inside,
            E(t["card_h"]), E(t["card_text_ready"] if ready else t["card_text_soon"]),
            BOT_LIB, slug, lang, E(t["notify_ready"] if ready else t["notify"]),
-           E(t["check_h"]), E(t["check_text"]), BOT_MAIN, E(t["check_btn"]), CHANNEL, E(t["sub"])))
+           E(t["check_h"]), E(t["check_text"]), SIT_URL % lang, E(t["check_btn"]), CHANNEL, E(t["sub"])))
     alts = {l: base(l) + slug + "/" for l in LANGS}
     return page(lang, "%s — %s" % (title, t["cl"]), "%s. %s" % (title, t["cat_lede"]),
                 base(lang) + slug + "/", alts, title, t["cat_lede"], body)
