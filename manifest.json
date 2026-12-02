@@ -1,776 +1,875 @@
 [
- {
-  "slug": "chastnaya-viza",
-  "title": {
-   "ru": "частная виза в Россию",
-   "en": "private visa to Russia",
-   "ar": "التأشيرة الخاصة إلى روسيا"
+  {
+    "slug": "chastnaya-viza",
+    "title": {
+      "ru": "частная виза в Россию",
+      "en": "private visa to Russia",
+      "ar": "التأشيرة الخاصة إلى روسيا"
+    },
+    "pdf": {
+      "ru": "chastnaya-viza.ru.pdf",
+      "en": "chastnaya-viza.en.pdf",
+      "ar": "chastnaya-viza.ar.pdf"
+    },
+    "card": {
+      "status": "soon"
+    },
+    "sections": {
+      "ru": [
+        "Основание",
+        "Вид и цель визы",
+        "Срок визы",
+        "Сроки оформления",
+        "Подаю не в стране гражданства",
+        "Документы",
+        "Если отказали"
+      ],
+      "en": [
+        "Basis",
+        "Type and purpose of the visa",
+        "Visa term",
+        "Processing time",
+        "I apply outside my country of citizenship",
+        "Documents",
+        "If refused"
+      ],
+      "ar": [
+        "الأساس",
+        "نوع التأشيرة وغرضها",
+        "مدة التأشيرة",
+        "مدة المعالجة",
+        "أقدّم في غير بلد جنسيتي",
+        "الوثائق",
+        "إذا رُفض الطلب"
+      ]
+    }
   },
-  "pdf": {
-   "ru": "chastnaya-viza.ru.pdf",
-   "en": "chastnaya-viza.en.pdf",
-   "ar": "chastnaya-viza.ar.pdf"
+  {
+    "slug": "delovaya-viza",
+    "title": {
+      "ru": "деловая виза в Россию",
+      "en": "business visa to Russia",
+      "ar": "تأشيرة العمل التجاري إلى روسيا"
+    },
+    "pdf": {
+      "ru": "delovaya-viza.ru.pdf",
+      "en": "delovaya-viza.en.pdf",
+      "ar": "delovaya-viza.ar.pdf"
+    },
+    "card": {
+      "status": "soon"
+    },
+    "sections": {
+      "ru": [
+        "Для чего деловая виза",
+        "Основание",
+        "Срок визы",
+        "Правило «90 из 180»",
+        "Принимающая организация",
+        "Сроки оформления",
+        "Подаю не в стране гражданства",
+        "Если отказали"
+      ],
+      "en": [
+        "What a business visa is for",
+        "Basis",
+        "Visa term",
+        "The “90 in 180” rule",
+        "The host organization",
+        "Processing time",
+        "I apply outside my country of citizenship",
+        "If refused"
+      ],
+      "ar": [
+        "لماذا التأشيرة التجارية",
+        "الأساس",
+        "مدة التأشيرة",
+        "قاعدة «90 من 180»",
+        "الجهة المضيفة",
+        "مدة المعالجة",
+        "أقدّم في غير بلد جنسيتي",
+        "إذا رُفض الطلب"
+      ]
+    }
   },
-  "card": {
-   "status": "soon"
+  {
+    "slug": "foto-na-vizu",
+    "title": {
+      "ru": "фото на визу в Россию",
+      "en": "photo for a Russian visa",
+      "ar": "الصورة لتأشيرة روسيا"
+    },
+    "pdf": {
+      "ru": "foto-na-vizu.ru.pdf",
+      "en": "foto-na-vizu.en.pdf",
+      "ar": "foto-na-vizu.ar.pdf"
+    },
+    "card": {
+      "status": "soon"
+    },
+    "sections": {
+      "ru": [
+        "Размер и печать",
+        "Давность",
+        "Кадр и фон",
+        "Очки и головной убор",
+        "Перед подачей",
+        "Если отказали"
+      ],
+      "en": [
+        "Size and printing",
+        "How recent",
+        "Frame and background",
+        "Glasses and headwear",
+        "Before applying",
+        "If refused"
+      ],
+      "ar": [
+        "المقاس والطباعة",
+        "حداثة الصورة",
+        "الكادر والخلفية",
+        "النظارات وغطاء الرأس",
+        "قبل التقديم",
+        "إذا رُفض الطلب"
+      ]
+    }
   },
-  "sections": {
-   "ru": [
-    "Основание",
-    "Вид и цель визы",
-    "Срок визы",
-    "Сроки оформления",
-    "Подаю не в стране гражданства",
-    "Документы",
-    "Если отказали"
-   ],
-   "en": [
-    "Basis",
-    "Type and purpose of the visa",
-    "Visa term",
-    "Processing time",
-    "I apply outside my country of citizenship",
-    "Documents",
-    "If refused"
-   ],
-   "ar": [
-    "الأساس",
-    "نوع التأشيرة وغرضها",
-    "مدة التأشيرة",
-    "مدة المعالجة",
-    "أقدّم في غير بلد جنسيتي",
-    "الوثائق",
-    "إذا رُفض الطلب"
-   ]
+  {
+    "slug": "gumanitarnaya-viza",
+    "title": {
+      "ru": "гуманитарная виза в Россию",
+      "en": "humanitarian visa to Russia",
+      "ar": "التأشيرة الإنسانية إلى روسيا"
+    },
+    "pdf": {
+      "ru": "gumanitarnaya-viza.ru.pdf",
+      "en": "gumanitarnaya-viza.en.pdf",
+      "ar": "gumanitarnaya-viza.ar.pdf"
+    },
+    "card": {
+      "status": "soon"
+    },
+    "sections": {
+      "ru": [
+        "Для чего гуманитарная виза",
+        "Основание",
+        "Срок визы",
+        "Правило «90 из 180»",
+        "Принимающая организация и цель",
+        "Сроки оформления",
+        "Документы",
+        "Если отказали"
+      ],
+      "en": [
+        "What a humanitarian visa is for",
+        "Basis",
+        "Visa term",
+        "The “90 in 180” rule",
+        "Host organization and purpose",
+        "Processing time",
+        "Documents",
+        "If refused"
+      ],
+      "ar": [
+        "لماذا التأشيرة الإنسانية",
+        "الأساس",
+        "مدة التأشيرة",
+        "قاعدة «90 من 180»",
+        "الجهة المضيفة والغرض",
+        "مدة المعالجة",
+        "الوثائق",
+        "إذا رُفض الطلب"
+      ]
+    }
+  },
+  {
+    "slug": "kak-chitat-vizu",
+    "title": {
+      "ru": "как проверить российскую визу",
+      "en": "how to check a Russian visa",
+      "ar": "كيف أتحقق من التأشيرة الروسية"
+    },
+    "pdf": {
+      "ru": "kak-chitat-vizu.ru.pdf",
+      "en": "kak-chitat-vizu.en.pdf",
+      "ar": "kak-chitat-vizu.ar.pdf"
+    },
+    "card": {
+      "status": "soon"
+    },
+    "sections": {
+      "ru": [
+        "Категория и цель",
+        "Кратность и дни",
+        "Даты",
+        "Мои данные",
+        "Принимающая сторона и города",
+        "Дополнительные сведения",
+        "Нашёл ошибку",
+        "Если отказали"
+      ],
+      "en": [
+        "Category and purpose",
+        "Entries and days",
+        "Dates",
+        "My details",
+        "Host and cities",
+        "Additional information",
+        "I found an error",
+        "If refused"
+      ],
+      "ar": [
+        "الفئة والغرض",
+        "المرات والأيام",
+        "التواريخ",
+        "بياناتي",
+        "الجهة المضيفة والمدن",
+        "معلومات إضافية",
+        "وجدت خطأ",
+        "إذا رُفض الطلب"
+      ]
+    }
+  },
+  {
+    "slug": "otkaz-v-vize",
+    "title": {
+      "ru": "мне отказали в визе в Россию",
+      "en": "my Russian visa was refused",
+      "ar": "رُفض طلب تأشيرتي إلى روسيا"
+    },
+    "pdf": {
+      "ru": "otkaz-v-vize.ru.pdf",
+      "en": "otkaz-v-vize.en.pdf",
+      "ar": "otkaz-v-vize.ar.pdf"
+    },
+    "card": {
+      "status": "soon"
+    },
+    "sections": {
+      "ru": [
+        "Что именно произошло",
+        "Отказ в приёме: чем исправляю",
+        "Самые частые причины",
+        "Отказ в выдаче: что делаю",
+        "Если не знаю, что делать дальше"
+      ],
+      "en": [
+        "What exactly happened",
+        "Refusal to accept: how I fix it",
+        "The most common reasons",
+        "Refusal to issue: what I do",
+        "If I do not know what to do next"
+      ],
+      "ar": [
+        "ماذا حدث بالضبط",
+        "رفض الاستلام: كيف أصحّح",
+        "أكثر الأسباب شيوعًا",
+        "رفض المنح: ماذا أفعل",
+        "إن لم أعرف ماذا أفعل بعد ذلك"
+      ]
+    }
+  },
+  {
+    "slug": "pasport-dlya-vizy",
+    "title": {
+      "ru": "паспорт для визы в Россию",
+      "en": "passport for a Russian visa",
+      "ar": "جواز السفر لتأشيرة روسيا"
+    },
+    "pdf": {
+      "ru": "pasport-dlya-vizy.ru.pdf",
+      "en": "pasport-dlya-vizy.en.pdf",
+      "ar": "pasport-dlya-vizy.ar.pdf"
+    },
+    "card": {
+      "status": "soon"
+    },
+    "sections": {
+      "ru": [
+        "Состояние паспорта",
+        "Чистые страницы",
+        "Срок действия",
+        "Приглашение",
+        "Если паспорт не подходит",
+        "Если отказали"
+      ],
+      "en": [
+        "Condition of the passport",
+        "Blank pages",
+        "Validity",
+        "Invitation",
+        "If the passport does not fit",
+        "If refused"
+      ],
+      "ar": [
+        "حالة الجواز",
+        "الصفحات الفارغة",
+        "مدة الصلاحية",
+        "الدعوة",
+        "إذا كان الجواز غير مناسب",
+        "إذا رُفض الطلب"
+      ]
+    }
+  },
+  {
+    "slug": "perenos-vizy",
+    "title": {
+      "ru": "перенос визы в новый паспорт",
+      "en": "transferring a visa to a new passport",
+      "ar": "نقل التأشيرة إلى جواز جديد"
+    },
+    "pdf": {
+      "ru": "perenos-vizy.ru.pdf",
+      "en": "perenos-vizy.en.pdf",
+      "ar": "perenos-vizy.ar.pdf"
+    },
+    "card": {
+      "status": "soon"
+    },
+    "sections": {
+      "ru": [
+        "Когда нужен перенос",
+        "Что получится",
+        "Документы",
+        "Где и когда",
+        "Особые случаи",
+        "Если отказали"
+      ],
+      "en": [
+        "When a transfer is needed",
+        "What I get",
+        "Documents",
+        "Where and when",
+        "Special cases",
+        "If refused"
+      ],
+      "ar": [
+        "متى يلزم النقل",
+        "ماذا سأحصل",
+        "الوثائق",
+        "أين ومتى",
+        "حالات خاصة",
+        "إذا رُفض الطلب"
+      ]
+    }
+  },
+  {
+    "slug": "rabochaya-viza",
+    "title": {
+      "ru": "рабочая виза в Россию",
+      "en": "work visa to Russia",
+      "ar": "تأشيرة العمل إلى روسيا"
+    },
+    "pdf": {
+      "ru": "rabochaya-viza.ru.pdf",
+      "en": "rabochaya-viza.en.pdf",
+      "ar": "rabochaya-viza.ar.pdf"
+    },
+    "card": {
+      "status": "soon"
+    },
+    "sections": {
+      "ru": [
+        "Для чего рабочая виза",
+        "Основание",
+        "Срок визы",
+        "Паспорт",
+        "Семья работника",
+        "Сроки оформления",
+        "Документы",
+        "Если отказали"
+      ],
+      "en": [
+        "What a work visa is for",
+        "Basis",
+        "Visa term",
+        "Passport",
+        "The employee’s family",
+        "Processing time",
+        "Documents",
+        "If refused"
+      ],
+      "ar": [
+        "لماذا تأشيرة العمل",
+        "الأساس",
+        "مدة التأشيرة",
+        "جواز السفر",
+        "أسرة العامل",
+        "مدة المعالجة",
+        "الوثائق",
+        "إذا رُفض الطلب"
+      ]
+    }
+  },
+  {
+    "slug": "turisticheskaya-viza",
+    "title": {
+      "ru": "туристическая виза в Россию",
+      "en": "tourist visa to Russia",
+      "ar": "التأشيرة السياحية إلى روسيا"
+    },
+    "pdf": {
+      "ru": "turisticheskaya-viza.ru.pdf",
+      "en": "turisticheskaya-viza.en.pdf",
+      "ar": "turisticheskaya-viza.ar.pdf"
+    },
+    "card": {
+      "status": "soon"
+    },
+    "sections": {
+      "ru": [
+        "Основание: два пути",
+        "Срок визы и даты (для всех)",
+        "Оплата и билеты",
+        "Сроки оформления (для всех)",
+        "Я гражданин одной из 13 стран",
+        "Если отказали"
+      ],
+      "en": [
+        "Basis: two ways",
+        "Visa term and dates (for everyone)",
+        "Payment and tickets",
+        "Processing time (for everyone)",
+        "I am a citizen of one of the 13 countries",
+        "If refused"
+      ],
+      "ar": [
+        "الأساس: طريقان",
+        "مدة التأشيرة والتواريخ (للجميع)",
+        "الدفع والتذاكر",
+        "مدد المعالجة (للجميع)",
+        "أنا مواطن إحدى الدول الثلاث عشرة",
+        "إذا رُفض الطلب"
+      ]
+    }
+  },
+  {
+    "slug": "turisticheskaya-viza-13-stran",
+    "title": {
+      "ru": "туристическая виза, особый порядок 13 стран",
+      "en": "tourist visa, special procedure for 13 countries",
+      "ar": "التأشيرة السياحية، إجراء خاص لـ13 دولة"
+    },
+    "pdf": {
+      "ru": "turisticheskaya-viza-13-stran.ru.pdf",
+      "en": "turisticheskaya-viza-13-stran.en.pdf",
+      "ar": "turisticheskaya-viza-13-stran.ar.pdf"
+    },
+    "card": {
+      "status": "ready"
+    },
+    "sections": {
+      "ru": [
+        "Кого касается",
+        "Собеседование",
+        "Документы сверх обычных",
+        "Даты",
+        "Сроки и оплата",
+        "Где подаю",
+        "Если отказали"
+      ],
+      "en": [
+        "Who it applies to",
+        "Interview",
+        "Documents beyond the usual",
+        "Dates",
+        "Time and payment",
+        "Where I apply",
+        "If refused"
+      ],
+      "ar": [
+        "من يشمله",
+        "المقابلة",
+        "وثائق إضافية",
+        "التواريخ",
+        "المدة والدفع",
+        "أين أقدّم",
+        "إذا رُفض الطلب"
+      ]
+    }
+  },
+  {
+    "slug": "uchebnaya-viza",
+    "title": {
+      "ru": "учебная виза в Россию",
+      "en": "study visa to Russia",
+      "ar": "التأشيرة الدراسية إلى روسيا"
+    },
+    "pdf": {
+      "ru": "uchebnaya-viza.ru.pdf",
+      "en": "uchebnaya-viza.en.pdf",
+      "ar": "uchebnaya-viza.ar.pdf"
+    },
+    "card": {
+      "status": "soon"
+    },
+    "sections": {
+      "ru": [
+        "Для чего учебная виза",
+        "Основание",
+        "Срок визы",
+        "Паспорт",
+        "Семья студента",
+        "Сроки оформления",
+        "Документы",
+        "Билеты",
+        "Если отказали"
+      ],
+      "en": [
+        "What a study visa is for",
+        "Basis",
+        "Visa term",
+        "Passport",
+        "The student’s family",
+        "Processing time",
+        "Documents",
+        "Tickets",
+        "If refused"
+      ],
+      "ar": [
+        "لماذا التأشيرة الدراسية",
+        "الأساس",
+        "مدة التأشيرة",
+        "جواز السفر",
+        "أسرة الطالب",
+        "مدة المعالجة",
+        "الوثائق",
+        "التذاكر",
+        "إذا رُفض الطلب"
+      ]
+    }
+  },
+  {
+    "slug": "viza-rodstvenniku",
+    "title": {
+      "ru": "виза родственнику гражданина РФ",
+      "en": "visa for a relative of a Russian citizen",
+      "ar": "تأشيرة لقريب مواطن روسي"
+    },
+    "pdf": {
+      "ru": "viza-rodstvenniku.ru.pdf",
+      "en": "viza-rodstvenniku.en.pdf",
+      "ar": "viza-rodstvenniku.ar.pdf"
+    },
+    "card": {
+      "status": "ready"
+    },
+    "sections": {
+      "ru": [
+        "Кто близкий родственник",
+        "Основание",
+        "Как подаётся заявление",
+        "Документы о родстве",
+        "Документы иностранца",
+        "Срок визы",
+        "Сроки оформления",
+        "Подаю не в стране гражданства",
+        "Если отказали"
+      ],
+      "en": [
+        "Who is a close relative",
+        "Basis",
+        "How the application is submitted",
+        "Documents proving kinship",
+        "The foreigner’s documents",
+        "Visa term",
+        "Processing time",
+        "I apply outside my country of citizenship",
+        "If refused"
+      ],
+      "ar": [
+        "من هو القريب المقرّب",
+        "الأساس",
+        "كيف يُقدَّم الطلب",
+        "وثائق القرابة",
+        "وثائق الأجنبي",
+        "مدة التأشيرة",
+        "مدة المعالجة",
+        "أقدّم في غير بلد جنسيتي",
+        "إذا رُفض الطلب"
+      ]
+    }
+  },
+  {
+    "slug": "viza-rvp",
+    "title": {
+      "ru": "виза для получения РВП",
+      "en": "visa for obtaining a temporary residence permit",
+      "ar": "التأشيرة للحصول على تصريح الإقامة المؤقتة"
+    },
+    "pdf": {
+      "ru": "viza-rvp.ru.pdf",
+      "ar": "viza-rvp.ar.pdf",
+      "en": "viza-rvp.en.pdf"
+    },
+    "card": {
+      "status": "soon"
+    },
+    "sections": {
+      "ru": [
+        "Для чего эта виза",
+        "Основание",
+        "Срок и кратность",
+        "Порядок",
+        "Сроки оформления",
+        "Документы",
+        "Если отказали"
+      ],
+      "en": [
+        "What this visa is for",
+        "Basis",
+        "Term and number of entries",
+        "Procedure",
+        "Processing time",
+        "Documents",
+        "If refused"
+      ],
+      "ar": [
+        "لماذا هذه التأشيرة",
+        "الأساس",
+        "المدة وعدد مرات الدخول",
+        "الإجراء",
+        "مدة المعالجة",
+        "الوثائق",
+        "إذا رُفض الطلب"
+      ]
+    }
+  },
+  {
+    "slug": "viza-ubezhishche",
+    "title": {
+      "ru": "виза в целях убежища в Россию",
+      "en": "asylum visa to Russia",
+      "ar": "تأشيرة اللجوء إلى روسيا"
+    },
+    "pdf": {
+      "ru": "viza-ubezhishche.ru.pdf",
+      "en": "viza-ubezhishche.en.pdf",
+      "ar": "viza-ubezhishche.ar.pdf"
+    },
+    "card": {
+      "status": "soon"
+    },
+    "sections": {
+      "ru": [
+        "Основание",
+        "Срок визы",
+        "Сроки оформления",
+        "Документы",
+        "Билеты",
+        "Если отказали"
+      ],
+      "en": [
+        "Basis",
+        "Visa term",
+        "Processing time",
+        "Documents",
+        "Tickets",
+        "If refused"
+      ],
+      "ar": [
+        "الأساس",
+        "مدة التأشيرة",
+        "مدة المعالجة",
+        "الوثائق",
+        "التذاكر",
+        "إذا رُفض الطلب"
+      ]
+    }
+  },
+  {
+    "slug": "viza-v-rossiyu",
+    "title": {
+      "ru": "иду в консульство за визой в Россию",
+      "en": "going to the consulate for a Russian visa",
+      "ar": "ذاهب إلى القنصلية للحصول على تأشيرة روسيا"
+    },
+    "pdf": {
+      "ru": "viza-v-rossiyu.ru.pdf",
+      "en": "viza-v-rossiyu.en.pdf",
+      "ar": "viza-v-rossiyu.ar.pdf"
+    },
+    "card": {
+      "status": "soon"
+    },
+    "sections": {
+      "ru": [
+        "Зачем я еду и на каком основании",
+        "Запись",
+        "Паспорт",
+        "Фотография",
+        "Анкета",
+        "Мой случай особый",
+        "Сроки",
+        "Деньги",
+        "День визита",
+        "Если отказали"
+      ],
+      "en": [
+        "Why I am going and on what grounds",
+        "Appointment",
+        "Passport",
+        "Photo",
+        "Application form",
+        "My case is special",
+        "Timing",
+        "Money",
+        "Visit day",
+        "If refused"
+      ],
+      "ar": [
+        "لماذا أسافر وعلى أي أساس",
+        "الموعد",
+        "جواز السفر",
+        "الصورة الشخصية",
+        "الاستمارة",
+        "حالتي خاصة",
+        "المدد",
+        "المال",
+        "يوم الزيارة",
+        "إذا رُفض الطلب"
+      ]
+    }
+  },
+  {
+    "slug": "vizovaya-anketa",
+    "title": {
+      "ru": "визовая анкета в Россию",
+      "en": "visa application form for Russia",
+      "ar": "استمارة التأشيرة إلى روسيا"
+    },
+    "pdf": {
+      "ru": "vizovaya-anketa.ru.pdf",
+      "en": "vizovaya-anketa.en.pdf",
+      "ar": "vizovaya-anketa.ar.pdf"
+    },
+    "card": {
+      "status": "soon"
+    },
+    "sections": {
+      "ru": [
+        "Заполнение",
+        "Данные из паспорта",
+        "Исправления",
+        "Подпись и дата",
+        "Цель и приглашение",
+        "Если отказали"
+      ],
+      "en": [
+        "Filling in",
+        "Data from the passport",
+        "Corrections",
+        "Signature and date",
+        "Purpose and invitation",
+        "If refused"
+      ],
+      "ar": [
+        "التعبئة",
+        "بيانات الجواز",
+        "التصحيحات",
+        "التوقيع والتاريخ",
+        "الغرض والدعوة",
+        "إذا رُفض الطلب"
+      ]
+    }
+  },
+  {
+    "slug": "priglashenie",
+    "title": {
+      "ru": "приглашение для визы в Россию",
+      "en": "invitation for a Russian visa",
+      "ar": "الدعوة لتأشيرة روسيا"
+    },
+    "pdf": {
+      "ru": "priglashenie.ru.pdf",
+      "en": "priglashenie.en.pdf",
+      "ar": "priglashenie.ar.pdf"
+    },
+    "card": {
+      "status": "soon"
+    },
+    "sections": {
+      "ru": [
+        "Какое приглашение мне нужно",
+        "Кто приглашает",
+        "Данные в приглашении",
+        "Цель, кратность и срок",
+        "Как консульство проверяет",
+        "Подаю не в стране гражданства",
+        "Сроки",
+        "Нашёл ошибку в приглашении",
+        "Если отказали"
+      ],
+      "en": [
+        "Which invitation I need",
+        "Who invites",
+        "Data in the invitation",
+        "Purpose, entries and term",
+        "How the consulate checks",
+        "I apply outside my country of citizenship",
+        "Processing time",
+        "I found a mistake in the invitation",
+        "If refused"
+      ],
+      "ar": [
+        "أي دعوة أحتاج",
+        "من يدعو",
+        "البيانات في الدعوة",
+        "الغرض وعدد مرات الدخول والمدة",
+        "كيف تتحقق القنصلية",
+        "أقدّم في غير بلد جنسيتي",
+        "مدة المعالجة",
+        "وجدت خطأً في الدعوة",
+        "إذا رُفض الطلب"
+      ]
+    }
+  },
+  {
+    "slug": "konsulskiy-uchet",
+    "title": {
+      "ru": "консульский учёт и уведомление о втором гражданстве или ВНЖ",
+      "en": "consular registration and notification of a second citizenship or residence permit",
+      "ar": "التسجيل القنصلي والإخطار بجنسية ثانية أو إقامة"
+    },
+    "pdf": {
+      "ru": "konsulskiy-uchet.ru.pdf",
+      "en": "konsulskiy-uchet.en.pdf",
+      "ar": "konsulskiy-uchet.ar.pdf"
+    },
+    "card": {
+      "status": "soon"
+    },
+    "sections": {
+      "ru": [
+        "Нужен ли мне консульский учёт",
+        "Что подготовить",
+        "Проверяю данные до отправки",
+        "Подача и результат",
+        "Нужно ли мне уведомление",
+        "Срок и куда подавать",
+        "Документы и бланк",
+        "Если не приняли"
+      ],
+      "en": [
+        "Do I need consular registration",
+        "What to prepare",
+        "I check the data before sending",
+        "Submission and result",
+        "Do I need to notify",
+        "Deadline and where to submit",
+        "Documents and form",
+        "If not accepted"
+      ],
+      "ar": [
+        "هل أحتاج إلى التسجيل القنصلي",
+        "ماذا أجهّز",
+        "أتحقق من البيانات قبل الإرسال",
+        "التقديم والنتيجة",
+        "هل أحتاج إلى الإخطار",
+        "المهلة وأين أقدّم",
+        "الوثائق والاستمارة",
+        "إذا لم يُقبل الطلب"
+      ]
+    }
   }
- },
- {
-  "slug": "delovaya-viza",
-  "title": {
-   "ru": "деловая виза в Россию",
-   "en": "business visa to Russia",
-   "ar": "تأشيرة العمل التجاري إلى روسيا"
-  },
-  "pdf": {
-   "ru": "delovaya-viza.ru.pdf",
-   "en": "delovaya-viza.en.pdf",
-   "ar": "delovaya-viza.ar.pdf"
-  },
-  "card": {
-   "status": "soon"
-  },
-  "sections": {
-   "ru": [
-    "Для чего деловая виза",
-    "Основание",
-    "Срок визы",
-    "Правило «90 из 180»",
-    "Принимающая организация",
-    "Сроки оформления",
-    "Подаю не в стране гражданства",
-    "Если отказали"
-   ],
-   "en": [
-    "What a business visa is for",
-    "Basis",
-    "Visa term",
-    "The “90 in 180” rule",
-    "The host organization",
-    "Processing time",
-    "I apply outside my country of citizenship",
-    "If refused"
-   ],
-   "ar": [
-    "لماذا التأشيرة التجارية",
-    "الأساس",
-    "مدة التأشيرة",
-    "قاعدة «90 من 180»",
-    "الجهة المضيفة",
-    "مدة المعالجة",
-    "أقدّم في غير بلد جنسيتي",
-    "إذا رُفض الطلب"
-   ]
-  }
- },
- {
-  "slug": "foto-na-vizu",
-  "title": {
-   "ru": "фото на визу в Россию",
-   "en": "photo for a Russian visa",
-   "ar": "الصورة لتأشيرة روسيا"
-  },
-  "pdf": {
-   "ru": "foto-na-vizu.ru.pdf",
-   "en": "foto-na-vizu.en.pdf",
-   "ar": "foto-na-vizu.ar.pdf"
-  },
-  "card": {
-   "status": "soon"
-  },
-  "sections": {
-   "ru": [
-    "Размер и печать",
-    "Давность",
-    "Кадр и фон",
-    "Очки и головной убор",
-    "Перед подачей",
-    "Если отказали"
-   ],
-   "en": [
-    "Size and printing",
-    "How recent",
-    "Frame and background",
-    "Glasses and headwear",
-    "Before applying",
-    "If refused"
-   ],
-   "ar": [
-    "المقاس والطباعة",
-    "حداثة الصورة",
-    "الكادر والخلفية",
-    "النظارات وغطاء الرأس",
-    "قبل التقديم",
-    "إذا رُفض الطلب"
-   ]
-  }
- },
- {
-  "slug": "gumanitarnaya-viza",
-  "title": {
-   "ru": "гуманитарная виза в Россию",
-   "en": "humanitarian visa to Russia",
-   "ar": "التأشيرة الإنسانية إلى روسيا"
-  },
-  "pdf": {
-   "ru": "gumanitarnaya-viza.ru.pdf",
-   "en": "gumanitarnaya-viza.en.pdf",
-   "ar": "gumanitarnaya-viza.ar.pdf"
-  },
-  "card": {
-   "status": "soon"
-  },
-  "sections": {
-   "ru": [
-    "Для чего гуманитарная виза",
-    "Основание",
-    "Срок визы",
-    "Правило «90 из 180»",
-    "Принимающая организация и цель",
-    "Сроки оформления",
-    "Документы",
-    "Если отказали"
-   ],
-   "en": [
-    "What a humanitarian visa is for",
-    "Basis",
-    "Visa term",
-    "The “90 in 180” rule",
-    "Host organization and purpose",
-    "Processing time",
-    "Documents",
-    "If refused"
-   ],
-   "ar": [
-    "لماذا التأشيرة الإنسانية",
-    "الأساس",
-    "مدة التأشيرة",
-    "قاعدة «90 من 180»",
-    "الجهة المضيفة والغرض",
-    "مدة المعالجة",
-    "الوثائق",
-    "إذا رُفض الطلب"
-   ]
-  }
- },
- {
-  "slug": "kak-chitat-vizu",
-  "title": {
-   "ru": "как проверить российскую визу",
-   "en": "how to check a Russian visa",
-   "ar": "كيف أتحقق من التأشيرة الروسية"
-  },
-  "pdf": {
-   "ru": "kak-chitat-vizu.ru.pdf",
-   "en": "kak-chitat-vizu.en.pdf",
-   "ar": "kak-chitat-vizu.ar.pdf"
-  },
-  "card": {
-   "status": "soon"
-  },
-  "sections": {
-   "ru": [
-    "Категория и цель",
-    "Кратность и дни",
-    "Даты",
-    "Мои данные",
-    "Принимающая сторона и города",
-    "Дополнительные сведения",
-    "Нашёл ошибку",
-    "Если отказали"
-   ],
-   "en": [
-    "Category and purpose",
-    "Entries and days",
-    "Dates",
-    "My details",
-    "Host and cities",
-    "Additional information",
-    "I found an error",
-    "If refused"
-   ],
-   "ar": [
-    "الفئة والغرض",
-    "المرات والأيام",
-    "التواريخ",
-    "بياناتي",
-    "الجهة المضيفة والمدن",
-    "معلومات إضافية",
-    "وجدت خطأ",
-    "إذا رُفض الطلب"
-   ]
-  }
- },
- {
-  "slug": "otkaz-v-vize",
-  "title": {
-   "ru": "мне отказали в визе в Россию",
-   "en": "my Russian visa was refused",
-   "ar": "رُفض طلب تأشيرتي إلى روسيا"
-  },
-  "pdf": {
-   "ru": "otkaz-v-vize.ru.pdf",
-   "en": "otkaz-v-vize.en.pdf",
-   "ar": "otkaz-v-vize.ar.pdf"
-  },
-  "card": {
-   "status": "soon"
-  },
-  "sections": {
-   "ru": [
-    "Что именно произошло",
-    "Отказ в приёме: чем исправляю",
-    "Самые частые причины",
-    "Отказ в выдаче: что делаю",
-    "Если не знаю, что делать дальше"
-   ],
-   "en": [
-    "What exactly happened",
-    "Refusal to accept: how I fix it",
-    "The most common reasons",
-    "Refusal to issue: what I do",
-    "If I do not know what to do next"
-   ],
-   "ar": [
-    "ماذا حدث بالضبط",
-    "رفض الاستلام: كيف أصحّح",
-    "أكثر الأسباب شيوعًا",
-    "رفض المنح: ماذا أفعل",
-    "إن لم أعرف ماذا أفعل بعد ذلك"
-   ]
-  }
- },
- {
-  "slug": "pasport-dlya-vizy",
-  "title": {
-   "ru": "паспорт для визы в Россию",
-   "en": "passport for a Russian visa",
-   "ar": "جواز السفر لتأشيرة روسيا"
-  },
-  "pdf": {
-   "ru": "pasport-dlya-vizy.ru.pdf",
-   "en": "pasport-dlya-vizy.en.pdf",
-   "ar": "pasport-dlya-vizy.ar.pdf"
-  },
-  "card": {
-   "status": "soon"
-  },
-  "sections": {
-   "ru": [
-    "Состояние паспорта",
-    "Чистые страницы",
-    "Срок действия",
-    "Приглашение",
-    "Если паспорт не подходит",
-    "Если отказали"
-   ],
-   "en": [
-    "Condition of the passport",
-    "Blank pages",
-    "Validity",
-    "Invitation",
-    "If the passport does not fit",
-    "If refused"
-   ],
-   "ar": [
-    "حالة الجواز",
-    "الصفحات الفارغة",
-    "مدة الصلاحية",
-    "الدعوة",
-    "إذا كان الجواز غير مناسب",
-    "إذا رُفض الطلب"
-   ]
-  }
- },
- {
-  "slug": "perenos-vizy",
-  "title": {
-   "ru": "перенос визы в новый паспорт",
-   "en": "transferring a visa to a new passport",
-   "ar": "نقل التأشيرة إلى جواز جديد"
-  },
-  "pdf": {
-   "ru": "perenos-vizy.ru.pdf",
-   "en": "perenos-vizy.en.pdf",
-   "ar": "perenos-vizy.ar.pdf"
-  },
-  "card": {
-   "status": "soon"
-  },
-  "sections": {
-   "ru": [
-    "Когда нужен перенос",
-    "Что получится",
-    "Документы",
-    "Где и когда",
-    "Особые случаи",
-    "Если отказали"
-   ],
-   "en": [
-    "When a transfer is needed",
-    "What I get",
-    "Documents",
-    "Where and when",
-    "Special cases",
-    "If refused"
-   ],
-   "ar": [
-    "متى يلزم النقل",
-    "ماذا سأحصل",
-    "الوثائق",
-    "أين ومتى",
-    "حالات خاصة",
-    "إذا رُفض الطلب"
-   ]
-  }
- },
- {
-  "slug": "rabochaya-viza",
-  "title": {
-   "ru": "рабочая виза в Россию",
-   "en": "work visa to Russia",
-   "ar": "تأشيرة العمل إلى روسيا"
-  },
-  "pdf": {
-   "ru": "rabochaya-viza.ru.pdf",
-   "en": "rabochaya-viza.en.pdf",
-   "ar": "rabochaya-viza.ar.pdf"
-  },
-  "card": {
-   "status": "soon"
-  },
-  "sections": {
-   "ru": [
-    "Для чего рабочая виза",
-    "Основание",
-    "Срок визы",
-    "Паспорт",
-    "Семья работника",
-    "Сроки оформления",
-    "Документы",
-    "Если отказали"
-   ],
-   "en": [
-    "What a work visa is for",
-    "Basis",
-    "Visa term",
-    "Passport",
-    "The employee’s family",
-    "Processing time",
-    "Documents",
-    "If refused"
-   ],
-   "ar": [
-    "لماذا تأشيرة العمل",
-    "الأساس",
-    "مدة التأشيرة",
-    "جواز السفر",
-    "أسرة العامل",
-    "مدة المعالجة",
-    "الوثائق",
-    "إذا رُفض الطلب"
-   ]
-  }
- },
- {
-  "slug": "turisticheskaya-viza",
-  "title": {
-   "ru": "туристическая виза в Россию",
-   "en": "tourist visa to Russia",
-   "ar": "التأشيرة السياحية إلى روسيا"
-  },
-  "pdf": {
-   "ru": "turisticheskaya-viza.ru.pdf",
-   "en": "turisticheskaya-viza.en.pdf",
-   "ar": "turisticheskaya-viza.ar.pdf"
-  },
-  "card": {
-   "status": "soon"
-  },
-  "sections": {
-   "ru": [
-    "Основание: два пути",
-    "Срок визы и даты (для всех)",
-    "Оплата и билеты",
-    "Сроки оформления (для всех)",
-    "Я гражданин одной из 13 стран",
-    "Если отказали"
-   ],
-   "en": [
-    "Basis: two ways",
-    "Visa term and dates (for everyone)",
-    "Payment and tickets",
-    "Processing time (for everyone)",
-    "I am a citizen of one of the 13 countries",
-    "If refused"
-   ],
-   "ar": [
-    "الأساس: طريقان",
-    "مدة التأشيرة والتواريخ (للجميع)",
-    "الدفع والتذاكر",
-    "مدد المعالجة (للجميع)",
-    "أنا مواطن إحدى الدول الثلاث عشرة",
-    "إذا رُفض الطلب"
-   ]
-  }
- },
- {
-  "slug": "turisticheskaya-viza-13-stran",
-  "title": {
-   "ru": "туристическая виза, особый порядок 13 стран",
-   "en": "tourist visa, special procedure for 13 countries",
-   "ar": "التأشيرة السياحية، إجراء خاص لـ13 دولة"
-  },
-  "pdf": {
-   "ru": "turisticheskaya-viza-13-stran.ru.pdf",
-   "en": "turisticheskaya-viza-13-stran.en.pdf",
-   "ar": "turisticheskaya-viza-13-stran.ar.pdf"
-  },
-  "card": {
-   "status": "ready"
-  },
-  "sections": {
-   "ru": [
-    "Кого касается",
-    "Собеседование",
-    "Документы сверх обычных",
-    "Даты",
-    "Сроки и оплата",
-    "Где подаю",
-    "Если отказали"
-   ],
-   "en": [
-    "Who it applies to",
-    "Interview",
-    "Documents beyond the usual",
-    "Dates",
-    "Time and payment",
-    "Where I apply",
-    "If refused"
-   ],
-   "ar": [
-    "من يشمله",
-    "المقابلة",
-    "وثائق إضافية",
-    "التواريخ",
-    "المدة والدفع",
-    "أين أقدّم",
-    "إذا رُفض الطلب"
-   ]
-  }
- },
- {
-  "slug": "uchebnaya-viza",
-  "title": {
-   "ru": "учебная виза в Россию",
-   "en": "study visa to Russia",
-   "ar": "التأشيرة الدراسية إلى روسيا"
-  },
-  "pdf": {
-   "ru": "uchebnaya-viza.ru.pdf",
-   "en": "uchebnaya-viza.en.pdf",
-   "ar": "uchebnaya-viza.ar.pdf"
-  },
-  "card": {
-   "status": "soon"
-  },
-  "sections": {
-   "ru": [
-    "Для чего учебная виза",
-    "Основание",
-    "Срок визы",
-    "Паспорт",
-    "Семья студента",
-    "Сроки оформления",
-    "Документы",
-    "Билеты",
-    "Если отказали"
-   ],
-   "en": [
-    "What a study visa is for",
-    "Basis",
-    "Visa term",
-    "Passport",
-    "The student’s family",
-    "Processing time",
-    "Documents",
-    "Tickets",
-    "If refused"
-   ],
-   "ar": [
-    "لماذا التأشيرة الدراسية",
-    "الأساس",
-    "مدة التأشيرة",
-    "جواز السفر",
-    "أسرة الطالب",
-    "مدة المعالجة",
-    "الوثائق",
-    "التذاكر",
-    "إذا رُفض الطلب"
-   ]
-  }
- },
- {
-  "slug": "viza-rodstvenniku",
-  "title": {
-   "ru": "виза родственнику гражданина РФ",
-   "en": "visa for a relative of a Russian citizen",
-   "ar": "تأشيرة لقريب مواطن روسي"
-  },
-  "pdf": {
-   "ru": "viza-rodstvenniku.ru.pdf",
-   "en": "viza-rodstvenniku.en.pdf",
-   "ar": "viza-rodstvenniku.ar.pdf"
-  },
-  "card": {
-   "status": "ready"
-  },
-  "sections": {
-   "ru": [
-    "Кто близкий родственник",
-    "Основание",
-    "Как подаётся заявление",
-    "Документы о родстве",
-    "Документы иностранца",
-    "Срок визы",
-    "Сроки оформления",
-    "Подаю не в стране гражданства",
-    "Если отказали"
-   ],
-   "en": [
-    "Who is a close relative",
-    "Basis",
-    "How the application is submitted",
-    "Documents proving kinship",
-    "The foreigner’s documents",
-    "Visa term",
-    "Processing time",
-    "I apply outside my country of citizenship",
-    "If refused"
-   ],
-   "ar": [
-    "من هو القريب المقرّب",
-    "الأساس",
-    "كيف يُقدَّم الطلب",
-    "وثائق القرابة",
-    "وثائق الأجنبي",
-    "مدة التأشيرة",
-    "مدة المعالجة",
-    "أقدّم في غير بلد جنسيتي",
-    "إذا رُفض الطلب"
-   ]
-  }
- },
- {
-  "slug": "viza-rvp",
-  "title": {
-   "ru": "виза для получения РВП",
-   "en": "visa for obtaining a temporary residence permit",
-   "ar": "التأشيرة للحصول على تصريح الإقامة المؤقتة"
-  },
-  "pdf": {
-   "ru": "viza-rvp.ru.pdf",
-   "ar": "viza-rvp.ar.pdf",
-   "en": "viza-rvp.en.pdf"
-  },
-  "card": {
-   "status": "soon"
-  },
-  "sections": {
-   "ru": [
-    "Для чего эта виза",
-    "Основание",
-    "Срок и кратность",
-    "Порядок",
-    "Сроки оформления",
-    "Документы",
-    "Если отказали"
-   ],
-   "en": [
-    "What this visa is for",
-    "Basis",
-    "Term and number of entries",
-    "Procedure",
-    "Processing time",
-    "Documents",
-    "If refused"
-   ],
-   "ar": [
-    "لماذا هذه التأشيرة",
-    "الأساس",
-    "المدة وعدد مرات الدخول",
-    "الإجراء",
-    "مدة المعالجة",
-    "الوثائق",
-    "إذا رُفض الطلب"
-   ]
-  }
- },
- {
-  "slug": "viza-ubezhishche",
-  "title": {
-   "ru": "виза в целях убежища в Россию",
-   "en": "asylum visa to Russia",
-   "ar": "تأشيرة اللجوء إلى روسيا"
-  },
-  "pdf": {
-   "ru": "viza-ubezhishche.ru.pdf",
-   "en": "viza-ubezhishche.en.pdf",
-   "ar": "viza-ubezhishche.ar.pdf"
-  },
-  "card": {
-   "status": "soon"
-  },
-  "sections": {
-   "ru": [
-    "Основание",
-    "Срок визы",
-    "Сроки оформления",
-    "Документы",
-    "Билеты",
-    "Если отказали"
-   ],
-   "en": [
-    "Basis",
-    "Visa term",
-    "Processing time",
-    "Documents",
-    "Tickets",
-    "If refused"
-   ],
-   "ar": [
-    "الأساس",
-    "مدة التأشيرة",
-    "مدة المعالجة",
-    "الوثائق",
-    "التذاكر",
-    "إذا رُفض الطلب"
-   ]
-  }
- },
- {
-  "slug": "viza-v-rossiyu",
-  "title": {
-   "ru": "иду в консульство за визой в Россию",
-   "en": "going to the consulate for a Russian visa",
-   "ar": "ذاهب إلى القنصلية للحصول على تأشيرة روسيا"
-  },
-  "pdf": {
-   "ru": "viza-v-rossiyu.ru.pdf",
-   "en": "viza-v-rossiyu.en.pdf",
-   "ar": "viza-v-rossiyu.ar.pdf"
-  },
-  "card": {
-   "status": "soon"
-  },
-  "sections": {
-   "ru": [
-    "Зачем я еду и на каком основании",
-    "Запись",
-    "Паспорт",
-    "Фотография",
-    "Анкета",
-    "Мой случай особый",
-    "Сроки",
-    "Деньги",
-    "День визита",
-    "Если отказали"
-   ],
-   "en": [
-    "Why I am going and on what grounds",
-    "Appointment",
-    "Passport",
-    "Photo",
-    "Application form",
-    "My case is special",
-    "Timing",
-    "Money",
-    "Visit day",
-    "If refused"
-   ],
-   "ar": [
-    "لماذا أسافر وعلى أي أساس",
-    "الموعد",
-    "جواز السفر",
-    "الصورة الشخصية",
-    "الاستمارة",
-    "حالتي خاصة",
-    "المدد",
-    "المال",
-    "يوم الزيارة",
-    "إذا رُفض الطلب"
-   ]
-  }
- },
- {
-  "slug": "vizovaya-anketa",
-  "title": {
-   "ru": "визовая анкета в Россию",
-   "en": "visa application form for Russia",
-   "ar": "استمارة التأشيرة إلى روسيا"
-  },
-  "pdf": {
-   "ru": "vizovaya-anketa.ru.pdf",
-   "en": "vizovaya-anketa.en.pdf",
-   "ar": "vizovaya-anketa.ar.pdf"
-  },
-  "card": {
-   "status": "soon"
-  },
-  "sections": {
-   "ru": [
-    "Заполнение",
-    "Данные из паспорта",
-    "Исправления",
-    "Подпись и дата",
-    "Цель и приглашение",
-    "Если отказали"
-   ],
-   "en": [
-    "Filling in",
-    "Data from the passport",
-    "Corrections",
-    "Signature and date",
-    "Purpose and invitation",
-    "If refused"
-   ],
-   "ar": [
-    "التعبئة",
-    "بيانات الجواز",
-    "التصحيحات",
-    "التوقيع والتاريخ",
-    "الغرض والدعوة",
-    "إذا رُفض الطلب"
-   ]
-  }
- }
 ]

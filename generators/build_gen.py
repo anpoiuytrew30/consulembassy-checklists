@@ -147,7 +147,7 @@ SLUG='x';NOTE_N=0
 b64=lambda p: base64.b64encode(open(p,'rb').read()).decode()
 def build(lang):
     t=T[lang]
-    URL=f'https://consulembassy.ru/checklists/?utm_source=checklist&utm_medium=qr&utm_campaign={SLUG}&utm_content={lang}'
+    URL=f'https://consulembassy.ru/r/{"" if lang=="ru" else lang+"/"}{SLUG}/?utm_source=checklist&utm_medium=qr&utm_campaign={SLUG}&utm_content={lang}'
     q=cv2.QRCodeEncoder.create().encode(URL); q=cv2.copyMakeBorder(q,4,4,4,4,cv2.BORDER_CONSTANT,value=255)
     q=cv2.resize(q,(0,0),fx=8,fy=8,interpolation=cv2.INTER_NEAREST); cv2.imwrite(f'qr_{SLUG}_{lang}.png',q)
     def sec(n,title,items,extra=''):

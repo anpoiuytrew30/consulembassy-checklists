@@ -19,9 +19,9 @@ SITE = "https://consulembassy.ru"
 CH = OUT + "/checklists"
 ORDER = ["viza-v-rossiyu", "pasport-dlya-vizy", "foto-na-vizu", "vizovaya-anketa",
          "otkaz-v-vize", "turisticheskaya-viza", "turisticheskaya-viza-13-stran",
-         "chastnaya-viza", "viza-rodstvenniku", "delovaya-viza", "uchebnaya-viza",
+         "chastnaya-viza", "priglashenie", "viza-rodstvenniku", "delovaya-viza", "uchebnaya-viza",
          "rabochaya-viza", "gumanitarnaya-viza", "viza-rvp", "viza-ubezhishche",
-         "perenos-vizy", "kak-chitat-vizu"]
+         "perenos-vizy", "kak-chitat-vizu", "konsulskiy-uchet"]
 BOT_LIB = "https://t.me/Consul3_bot"
 SIT_URL = SITE + "/anketa.html?service=situation_check&utm_source=checklist&utm_medium=button&lang=%s"
 BOT_MAIN = "https://t.me/Consul111bot"
@@ -31,7 +31,7 @@ T = {
  "ru": dict(dir="ltr", locale="ru_RU", home="Главная", blog="Блог", cl="Чек-листы", nv="Какая виза нужна?", nvp="/navigator/",
    logo="Консул-бот", skip="Перейти к содержимому", top_bot="Telegram-бот",
    cat_title="Бесплатные чек-листы по визам в Россию — Консул-бот",
-   cat_h1="Бесплатные чек-листы по визам в Россию",
+   cat_h1="Бесплатные чек-листы: визы в Россию и консульские вопросы",
    cat_lede="Распечатайте лист и пройдите по пунктам до визита в консульство. Файлы бесплатные, без регистрации, на русском, английском и арабском.",
    dl="Скачать PDF", inside="Что внутри", card_ready="Маршрутная карта готова",
    card_soon="Маршрутная карта готовится", card_h="Маршрутная карта по этой теме",
@@ -48,7 +48,7 @@ T = {
  "en": dict(dir="ltr", locale="en_US", home="Home", blog="Blog", cl="Checklists", nv="Which visa?", nvp="/navigator/en/",
    logo="Konsul-Bot", skip="Skip to content", top_bot="Telegram bot",
    cat_title="Free checklists for Russian visas — Konsul-Bot",
-   cat_h1="Free checklists for Russian visas",
+   cat_h1="Free checklists: Russian visas and consular matters",
    cat_lede="Print a checklist and go through it before your visit to the consulate. Free, no sign-up, in Russian, English and Arabic.",
    dl="Download PDF", inside="What is inside", card_ready="Route card ready",
    card_soon="Route card in preparation", card_h="Route card for this topic",
@@ -65,7 +65,7 @@ T = {
  "ar": dict(dir="rtl", locale="ar_AR", home="الرئيسية", blog="المدونة", cl="قوائم التحقق", nv="أي تأشيرة؟", nvp="/navigator/ar/",
    logo="Consul-Bot", skip="انتقل إلى المحتوى", top_bot="بوت تيليغرام",
    cat_title="قوائم تحقق مجانية للتأشيرات الروسية — Consul-Bot",
-   cat_h1="قوائم تحقق مجانية للتأشيرات الروسية",
+   cat_h1="قوائم تحقق مجانية: التأشيرات الروسية والشؤون القنصلية",
    cat_lede="اطبع القائمة وراجع بنودها قبل زيارة القنصلية. مجانًا ودون تسجيل، بالروسية والإنجليزية والعربية.",
    dl="تحميل PDF", inside="ما في القائمة", card_ready="بطاقة المسار جاهزة",
    card_soon="بطاقة المسار قيد الإعداد", card_h="بطاقة المسار لهذا الموضوع",
