@@ -7,6 +7,8 @@
 """
 from __future__ import annotations
 
+import hashlib
+import hmac
 import json
 import logging
 import re
@@ -214,6 +216,19 @@ def create_order(data_root, body: dict) -> tuple[int, dict]:
     return 200, {"ok": True, "payment_url": url, "token": token}
 
 
+def token_by_return(data_root, inv, out_sum, sig):
+    """Возврат с Робокассы на SuccessURL: проверяем подпись md5(OutSum:InvId:Пароль1), отдаём токен заказа."""
+    pw = os.environ.get("ROBOKASSA_PASSWORD1", "")
+    if not pw or not is_card(inv):
+        return None
+    good = hashlib.md5(("%s:%s:%s" % (out_sum, inv, pw)).encode()).hexdigest()
+    if not hmac.compare_digest(good.lower(), str(sig).lower()):
+        return None
+    with _lock:
+        st = _load(data_root)
+    return st["inv"].get(str(int(str(inv))))
+
+
 def order_view(data_root, token: str) -> tuple[int, dict]:
     _data_root_for_files[0] = data_root
     now = time.time()
@@ -225,10 +240,11 @@ def order_view(data_root, token: str) -> tuple[int, dict]:
     fam = _family(st, o["root"])
     paid = [x for x in fam if x["status"] == "paid"]
     live = [x for x in paid if now < x["paid_at"] + TTL]
+    base = {"ok": True, "token": token, "ui": o.get("ui", "ru")}
     if not paid:
-        return 200, {"ok": True, "status": "pending"}
+        return 200, dict(base, status="pending")
     if not live:
-        return 200, {"ok": True, "status": "paid", "expired": True}
+        return 200, dict(base, status="paid", expired=True)
     cat = _catalog()
     items = []
     for x in sorted(live, key=lambda z: z["paid_at"]):
@@ -237,8 +253,8 @@ def order_view(data_root, token: str) -> tuple[int, dict]:
                       "title": cat.get(x["slug"], {}).get("title", {}).get(x["lang"], x["slug"])})
     left = int(max(x["paid_at"] + TTL for x in live) - now)
     waiting = o["status"] != "paid"
-    return 200, {"ok": True, "status": "paid", "items": items, "left": left, "waiting": waiting,
-                 "offers": [] if waiting else _offers(st, o["root"], now)}
+    return 200, dict(base, status="paid", items=items, left=left, waiting=waiting,
+                     offers=[] if waiting else _offers(st, o["root"], now))
 
 
 def mark_paid(data_root, inv_id, out_sum) -> dict | None:
@@ -398,7 +414,10 @@ def handle(h, method: str) -> bool:
         _install_wrap()
         qs = parse_qs(p.query)
         if method == "GET" and p.path == "/api/cards/order":
-            st, pl = order_view(root, (qs.get("t") or [""])[0])
+            tok = (qs.get("t") or [""])[0]
+            if not tok and qs.get("inv"):
+                tok = token_by_return(root, (qs.get("inv") or [""])[0], (qs.get("sum") or [""])[0], (qs.get("sig") or [""])[0]) or ""
+            st, pl = order_view(root, tok)
             h._send(st, pl)
         elif method == "GET" and p.path == "/api/cards/file":
             fp = file_path(root, (qs.get("o") or [""])[0])

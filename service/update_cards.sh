@@ -6,6 +6,12 @@ cp $CODE/cards.py /root/backups/cards.py.$TS && echo BACKUP_OK
 python3 -m py_compile /root/cl/service/cards.py && echo COMPILE_OK
 cp /root/cl/service/cards.py $CODE/cards.py
 docker cp $CODE/cards.py consul111bot-intake-1:/app/consulembassy/cards.py
+cp /var/www/consulembassy/payment-success.html /root/backups/payment-success.html.$TS
+cp /var/www/consulembassy/payment-failed.html /root/backups/payment-failed.html.$TS
+PAGE=/var/www/consulembassy/payment-success.html KIND=success python3 /root/cl/service/patch_return.py
+PAGE=/var/www/consulembassy/payment-failed.html KIND=failed python3 /root/cl/service/patch_return.py
+OUT=/var/www/consulembassy python3 /root/cl/site/build_site.py | tail -1
+OUT=/var/www/consulembassy python3 /root/cl/site/build_cards.py | tail -1
 docker restart consul111bot-intake-1 >/dev/null && echo RESTART_OK
 sleep 6
 docker commit consul111bot-intake-1 consul111bot-intake:latest >/dev/null && echo COMMIT_OK

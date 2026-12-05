@@ -331,15 +331,22 @@ def build_order(lang):
     js = """<script>
 (function(){
   var X=%s; var q=new URLSearchParams(location.search); var T=q.get('t')||'';
-  try{ if(!T){var o=JSON.parse(localStorage.getItem('cardOrder')||'{}'); T=o.t||''} }catch(e){}
+  var INV=q.get('inv'), SUM=q.get('sum'), SIG=q.get('sig');
+  try{ if(!T&&!INV){var o=JSON.parse(localStorage.getItem('cardOrder')||'{}'); T=o.t||''} }catch(e){}
+  var PREF={ru:'/cards/',en:'/cards/en/',ar:'/cards/ar/'};
   function $(s){return document.querySelector(s)}
   function msg(t){$('#co-msg').textContent=t}
   function fmt(sec){var h=Math.floor(sec/3600), m=Math.floor((sec%%3600)/60); return h+' '+X.h+' '+m+' '+X.m}
   var timer=null;
   function load(){
-    if(!T){msg(X.order_nf);return}
-    fetch('/api/cards/order?t='+encodeURIComponent(T)).then(function(r){return r.json()}).then(function(d){
-      if(!d||d.error){msg(X.order_nf);return}
+    if(!T&&!INV){msg(X.order_nf);return}
+    var url=INV?('/api/cards/order?inv='+encodeURIComponent(INV)+'&sum='+encodeURIComponent(SUM||'')+'&sig='+encodeURIComponent(SIG||'')):('/api/cards/order?t='+encodeURIComponent(T));
+    fetch(url).then(function(r){return r.json()}).then(function(d){
+      if(!d||d.error){
+        if(INV){try{var o2=JSON.parse(localStorage.getItem('cardOrder')||'{}'); if(o2.t){INV=null;T=o2.t;load();return}}catch(e){}}
+        msg(X.order_nf);return}
+      if(d.token){try{localStorage.setItem('cardOrder',JSON.stringify({t:d.token,ui:d.ui||X.lang,ts:Date.now()}))}catch(e){}}
+      if(d.ui&&d.ui!==X.lang&&!window.__redir){window.__redir=1; location.replace(PREF[d.ui]+'order/'+location.search); return}
       if(d.status==='pending'){msg(X.order_wait); if(!timer) timer=setInterval(load,4000); return}
       if(d.waiting){if(!timer) timer=setInterval(load,4000)} else if(timer){clearInterval(timer); timer=null}
       if(d.expired){msg(X.order_exp); $('#co-files').innerHTML=''; $('#co-more').innerHTML=''; $('#co-left').textContent=''; return}
