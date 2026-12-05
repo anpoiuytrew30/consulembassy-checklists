@@ -3,6 +3,7 @@
 Запуск: python3 -I linkify.py <папка_с_pdf> <папка_результата>
 Файлы называются <slug>.<lang>.pdf. Остальное содержимое файла не меняется."""
 import glob, logging, os, sys
+import json
 import pikepdf
 import pdfplumber
 
@@ -26,6 +27,9 @@ def urls(slug, lang):
 
 def find(pg, pat):
     return sorted(pg.search(pat), key=lambda m: (round(m["top"]), m["x0"]))
+
+
+SIDE = {}
 
 
 def process(src, dst):
@@ -63,6 +67,8 @@ def process(src, dst):
                 inline = [s for s in rest if not any(o["x0"] - 2 <= s["x0"] and s["x1"] <= o["x1"] + 2 and o["top"] - 2 <= s["top"] <= o["bottom"] for o in boxes)]
             elif bot or boxes:
                 report.append("p%d: блоков %d" % (i + 1, len(boxes)))
+            for zz in SIDE.get(os.path.basename(src), {}).get(str(i), []):
+                zones.append((zz[0], zz[1], zz[2], zz[3], U["card"]))
             for s in inline:
                 zones.append((s["x0"] - 1, s["top"] - 2, s["x1"] + 1, s["bottom"] + 2, U["card"]))
             for im in pg.images:
@@ -90,6 +96,9 @@ def process(src, dst):
 
 def main():
     a, b = sys.argv[1], sys.argv[2]
+    zp = os.path.join(a, "zones.json")
+    if os.path.exists(zp):
+        SIDE.update(json.load(open(zp)))
     os.makedirs(b, exist_ok=True)
     for f in sorted(glob.glob(os.path.join(a, "*.pdf"))):
         r = process(f, os.path.join(b, os.path.basename(f)))
