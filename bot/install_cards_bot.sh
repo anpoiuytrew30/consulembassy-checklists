@@ -1,0 +1,33 @@
+#!/bin/bash
+# Установка патча бота @Consul3_bot: бэкап, патч, перезапуск, проверка, откат при неудаче.
+R=$(cd "$(dirname "$0")/.." && pwd)
+TS=$(date +%Y%m%d-%H%M)
+Q=/opt/consul111bot-quiz
+C=consul111bot-quiz
+mkdir -p /root/backups
+cp $Q/quizbot.py /root/backups/quizbot.py.$TS-cl2 && echo BAK_OK
+tar -czf /root/backups/quiz-data-$TS-cl2.tar.gz -C $Q data && echo DATA_BAK_OK
+MOUNTS=$(docker inspect -f '{{range .Mounts}}{{.Source}}:{{.Destination}} {{end}}' $C 2>/dev/null)
+echo "MOUNTS: $MOUNTS"
+BIND=0
+case "$MOUNTS" in *"$Q/quizbot.py:"*|*"$Q:"*) BIND=1;; esac
+DEST=$(docker exec $C sh -c 'for p in /app/quizbot.py /quizbot.py /opt/consul111bot-quiz/quizbot.py; do if [ -f $p ]; then echo $p; break; fi; done' 2>/dev/null)
+echo "BIND=$BIND DEST=$DEST"
+if python3 $R/bot/patch_cards_bot.py $Q/quizbot.py; then
+  if [ "$BIND" = "0" ] && [ -n "$DEST" ]; then docker cp $Q/quizbot.py $C:$DEST && echo COPIED; fi
+  docker restart $C >/dev/null && sleep 8
+  OKN=$(docker logs --since 25s $C 2>&1 | grep -c "started as")
+  echo "STARTED_COUNT=$OKN"
+  docker logs --tail 6 $C 2>&1 | cut -c1-160
+  if [ "$OKN" = "0" ]; then
+    echo "ROLLBACK"
+    cp /root/backups/quizbot.py.$TS-cl2 $Q/quizbot.py
+    if [ "$BIND" = "0" ] && [ -n "$DEST" ]; then docker cp $Q/quizbot.py $C:$DEST; fi
+    docker restart $C >/dev/null
+    echo ROLLED_BACK
+  else
+    echo BOT_OK
+  fi
+else
+  echo PATCH_FAILED_NOTHING_CHANGED
+fi
