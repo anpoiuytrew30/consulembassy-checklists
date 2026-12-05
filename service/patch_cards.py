@@ -6,7 +6,7 @@ import os, re, sys
 def hook(text, name, method):
     if "cards-v1" in text and ("_cards.handle(self, \"%s\")" % method) in text:
         return text, "already"
-    rx = re.compile(r"(\n([ ]+)def %s\(self[^\n]*\)[^\n]*:[ ]*\n)" % name)
+    rx = re.compile(r"(\n([ ]+)def %s\(self[^\n]*\)[^\n]*:[ ]*(?:#[^\n]*)?\n)" % name)
     m = list(rx.finditer(text))
     if len(m) != 1:
         raise SystemExit("CARDS_PATCH_FAIL якорь %s найден %d раз" % (name, len(m)))
