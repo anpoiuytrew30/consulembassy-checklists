@@ -19,6 +19,7 @@ import ssl
 import threading
 import urllib.parse
 import urllib.request
+from urllib.parse import urlencode
 import time
 from email.message import EmailMessage
 from email.utils import formataddr
@@ -136,33 +137,31 @@ def _new_order(st, slug, lang, price, root, now, ui, method, contact="", utm="")
     return token, inv
 
 
-def _payment_url(method: str, price: int, inv: int, title: str) -> str:
+def _prodamus_url(amount, inv, desc, success_url, return_url) -> str:
+    """Та же ссылка, что собирает prodamus.build_payment_url, плюс адреса возврата (входят в подпись)."""
+    from . import prodamus as pm
+    payform = pm._env("PRODAMUS_PAYFORM_URL").replace("https://", "").replace("http://", "")
+    secret = pm._env("PRODAMUS_SECRET_KEY")
+    data: dict = {
+        "do": "pay", "sys": "consul", "callbackType": "json", "order_id": str(inv),
+        "products": [{"name": desc, "price": f"{amount:.2f}", "quantity": "1"}],
+        "urls_return": return_url, "urls_success": success_url,
+    }
+    if pm._env("PRODAMUS_TEST_MODE", "0") == "1":
+        data["demo_mode"] = "1"
+    data["signature"] = pm._sign(data, secret)
+    return "https://%s/?%s" % (payform, urlencode(pm._flatten(data)))
+
+
+def _payment_url(method: str, price: int, inv: int, title: str, success_url: str = "", return_url: str = "") -> str:
     desc = ("Маршрутная карта PDF: " + title)[:100]
     if method == "intl":
         try:
-            from . import prodamus
-            fn = getattr(prodamus, "build_payment_url", None)
-            if fn:
-                return fn(price, inv, desc, None)
+            return _prodamus_url(price, inv, desc, success_url, return_url)
         except Exception:
             log.exception("prodamus недоступен, используем робокассу")
     from . import robokassa
     return robokassa.build_payment_url(price, inv, desc, None)
-
-
-def _test_price(data_root, contact: str, now: float):
-    """Временная тестовая цена: действует, только если есть файл cards/test_price.json,
-    он не истёк и в поле контакта введён его секретный код. Без файла ничего не меняется."""
-    try:
-        p = _dir(data_root) / "test_price.json"
-        if not p.exists():
-            return None
-        t = json.loads(p.read_text(encoding="utf-8"))
-        if now < float(t["until"]) and contact.strip().split(" ")[0] == str(t["code"]):
-            return int(t["price"])
-    except Exception:
-        log.exception("test_price.json")
-    return None
 
 
 def create_order(data_root, body: dict) -> tuple[int, dict]:
@@ -214,7 +213,10 @@ def create_order(data_root, body: dict) -> tuple[int, dict]:
         _save(data_root, st)
     title = _catalog()[o["slug"]]["title"].get(o["lang"], o["slug"])
     try:
-        url = _payment_url(method, o["price"], inv, title)
+        pref = "/cards/" if o["ui"] == "ru" else "/cards/%s/" % o["ui"]
+        url = _payment_url(method, o["price"], inv, title,
+                           "https://consulembassy.ru%sorder/?t=%s" % (pref, token),
+                           "https://consulembassy.ru%scancel/" % pref)
     except Exception:
         log.exception("не удалось построить ссылку оплаты")
         return 500, {"ok": False, "error": "pay"}
