@@ -37,6 +37,7 @@ T = {
    card_soon="Маршрутная карта готовится", card_h="Маршрутная карта по этой теме",
    card_text_ready="Маршрутная карта по этой теме уже готова: пошаговый путь, образцы и нормы. Продажу на сайте откроем в ближайшее время, нажмите кнопку, и мы сообщим.",
    card_text_soon="Маршрутную карту по этой теме мы готовим: пошаговый путь, образцы и нормы. Нажмите кнопку, и мы сообщим, когда она выйдет.",
+   card_text_live="Маршрутная карта готова: пошаговый путь, образцы «верно / неверно» и нормы. PDF на русском, английском и арабском, 790 ₽.", card_btn_live="Открыть маршрутную карту",
    notify="Сообщить, когда выйдет", notify_ready="Сообщить об открытии продажи",
    check_h="Остались вопросы по Вашей ситуации?", check_text="Проверим Ваш случай индивидуально и скажем, что исправить до подачи.",
    check_btn="Проверка Вашей ситуации", bot_open="Открыть в боте", sub="Подписаться на канал",
@@ -54,6 +55,7 @@ T = {
    card_soon="Route card in preparation", card_h="Route card for this topic",
    card_text_ready="The route card for this topic is ready: step-by-step path, samples and legal basis. Sales on the website will open soon. Press the button and we will let you know.",
    card_text_soon="We are preparing the route card for this topic: step-by-step path, samples and legal basis. Press the button and we will tell you when it is out.",
+   card_text_live="The route card is ready: step-by-step path, right/wrong samples and legal basis. PDF in Russian, English and Arabic, 790 ₽.", card_btn_live="Open the route card",
    notify="Tell me when it is out", notify_ready="Tell me when sales open",
    check_h="Questions about your situation?", check_text="We check your case individually and tell you what to fix before you apply.",
    check_btn="Check my situation", bot_open="Open in the bot", sub="Subscribe to the channel",
@@ -71,6 +73,7 @@ T = {
    card_soon="بطاقة المسار قيد الإعداد", card_h="بطاقة المسار لهذا الموضوع",
    card_text_ready="بطاقة المسار لهذا الموضوع جاهزة: الخطوات والنماذج والأساس القانوني. سيُفتح البيع على الموقع قريبًا. اضغط الزر وسنخبرك.",
    card_text_soon="نعدّ بطاقة المسار لهذا الموضوع: الخطوات والنماذج والأساس القانوني. اضغط الزر وسنخبرك عند صدورها.",
+   card_text_live="بطاقة المسار جاهزة: الخطوات والنماذج الصحيحة والخاطئة والأساس القانوني. ملف PDF بالروسية والإنجليزية والعربية، 790 ₽.", card_btn_live="افتح بطاقة المسار",
    notify="أخبرني عند صدورها", notify_ready="أخبرني عند فتح البيع",
    check_h="هل لديك أسئلة عن وضعك؟", check_text="نفحص حالتك بشكل فردي ونقول ما يجب تصحيحه قبل التقديم.",
    check_btn="فحص وضعي", bot_open="افتح في البوت", sub="اشترك في القناة",
@@ -186,6 +189,12 @@ def page(lang, title, desc, canon_path, alts, h1, lede, body, meta_kind="website
 """
 
 
+CARD_LIVE = {s: s for s in ("turisticheskaya-viza", "turisticheskaya-viza-13-stran", "viza-rodstvenniku", "chastnaya-viza", "delovaya-viza",
+             "rabochaya-viza", "uchebnaya-viza", "gumanitarnaya-viza", "perenos-vizy", "obrazcy-dokumentov")}
+CARD_LIVE.update({"vizovaya-anketa": "obrazcy-dokumentov", "pasport-dlya-vizy": "obrazcy-dokumentov", "foto-na-vizu": "obrazcy-dokumentov",
+                  "kak-chitat-vizu": "obrazcy-dokumentov", "viza-v-rossiyu": "cards", "otkaz-v-vize": "cards"})
+
+
 def card_status(e):
     return e.get("card", {}).get("status", "soon")
 
@@ -215,6 +224,10 @@ def build_topic(lang, e):
     title = cap(e["title"][lang])
     ready = card_status(e) == "ready"
     pdf = "/checklists/pdf/%s.%s.pdf" % (slug, lang)
+    if slug in CARD_LIVE:
+        card_href = "/r/%s%s/?utm_source=checklist&utm_medium=page&utm_campaign=%s&utm_content=%s" % ("" if lang == "ru" else lang + "/", CARD_LIVE[slug], slug, lang)
+    else:
+        card_href = "%s?start=notify_%s_%s" % (BOT_LIB, slug, lang)
     inside = "".join("<li>%s</li>" % E(h) for h in e["sections"][lang])
     body = (
         '        <div class="cl-actions"><a class="btn btn--primary" href="%s" download>%s</a>'
@@ -222,13 +235,13 @@ def build_topic(lang, e):
         '        <p style="color:var(--muted);font-size:14px">%s</p>\n'
         '        <h2>%s</h2>\n        <ul>%s</ul>\n'
         '        <div class="cl-box"><h2>%s</h2><p>%s</p>'
-        '<p><a class="btn btn--primary" href="%s?start=notify_%s_%s">%s</a></p></div>\n'
+        '<p><a class="btn btn--primary" href="%s%s%s">%s</a></p></div>\n'
         '        <div class="cl-box"><h2>%s</h2><p>%s</p>'
         '<p><a class="btn" href="%s">%s</a> <a class="btn" href="%s">%s</a></p></div>\n'
         % (pdf, E(t["dl"]), BOT_LIB, slug, lang, E(t["bot_open"]), E(t["pdf_note"]),
            E(t["inside"]), inside,
-           E(t["card_h"]), E(t["card_text_ready"] if ready else t["card_text_soon"]),
-           BOT_LIB, slug, lang, E(t["notify_ready"] if ready else t["notify"]),
+           E(t["card_h"]), E(t["card_text_live"] if slug in CARD_LIVE else (t["card_text_ready"] if ready else t["card_text_soon"])),
+           card_href, "", "", E(t["card_btn_live"] if slug in CARD_LIVE else (t["notify_ready"] if ready else t["notify"])),
            E(t["check_h"]), E(t["check_text"]), SIT_URL % lang, E(t["check_btn"]), CHANNEL, E(t["sub"])))
     alts = {l: base(l) + slug + "/" for l in LANGS}
     return page(lang, "%s — %s" % (title, t["cl"]), "%s. %s" % (title, t["cat_lede"]),

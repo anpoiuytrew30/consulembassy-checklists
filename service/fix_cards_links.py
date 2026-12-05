@@ -17,7 +17,7 @@ for f in ([] if pikepdf is None else sorted(glob.glob(os.path.join(D, "*.pdf")))
     b = os.path.basename(f); slug, lang = b[:-4].rsplit(".", 1)
     try:
         pdf = pikepdf.open(f); n = 0; npages = len(pdf.pages)
-        for pg in pdf.pages:
+        for pi, pg in enumerate(pdf.pages):
             for a in pg.get("/Annots", []):
                 if a.get("/Subtype") == "/Link" and "/A" in a and "/URI" in a.A and "github.com" in str(a.A.URI):
                     if slug == "perenos-vizy":
@@ -32,7 +32,7 @@ for f in ([] if pikepdf is None else sorted(glob.glob(os.path.join(D, "*.pdf")))
                     r = [round(float(x)) for x in a.Rect]
                     rr = [float(x) for x in a.Rect]
                     # кнопки на обложке: увеличиваем зону нажатия для пальца
-                    if pg is pdf.pages[0] and 60 < rr[1] < 110 and (rr[3] - rr[1]) < 16:
+                    if pi == 0 and 60 < rr[1] < 110 and (rr[3] - rr[1]) < 16:
                         a.Rect = pikepdf.Array([round(rr[0] - 10, 2), round(rr[1] - 5, 2), round(rr[2] + 10, 2), round(rr[3] + 5, 2)]); n += 1
                     elif r == [44, 812, 118, 830] and float(pg.MediaBox[3]) > 800:
                         a.Rect = pikepdf.Array([44, 10, 118, 32]); n += 1
