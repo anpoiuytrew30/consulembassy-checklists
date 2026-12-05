@@ -164,6 +164,21 @@ def _payment_url(method: str, price: int, inv: int, title: str, success_url: str
     return robokassa.build_payment_url(price, inv, desc, None)
 
 
+def _test_price(data_root, contact: str, now: float):
+    """Временная тестовая цена: действует, только если есть файл cards/test_price.json,
+    он не истёк и в поле контакта первым словом введён его секретный код. Без файла ничего не меняется."""
+    try:
+        p = _dir(data_root) / "test_price.json"
+        if not p.exists():
+            return None
+        t = json.loads(p.read_text(encoding="utf-8"))
+        if now < float(t["until"]) and contact.strip().split(" ")[0] == str(t["code"]):
+            return int(t["price"])
+    except Exception:
+        log.exception("test_price.json")
+    return None
+
+
 def create_order(data_root, body: dict) -> tuple[int, dict]:
     _data_root_for_files[0] = data_root
     now = time.time()
