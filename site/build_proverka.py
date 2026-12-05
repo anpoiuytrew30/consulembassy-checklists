@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Страница услуги «Проверка Вашей ситуации»: /proverka/, /proverka/en/, /proverka/ar/. Идемпотентен."""
+"""Страница услуги «Проверка документов для визы в Россию»: /proverka/, /proverka/en/, /proverka/ar/. Идемпотентен."""
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_site as B
@@ -9,9 +9,9 @@ ORDER_URL = B.SITE + "/anketa.html?service=situation_check&utm_source=landing&ut
 
 P = {
  "ru": dict(
-  title="Проверка Вашей ситуации: письменный разбор документов до визита в консульство — Консул-бот",
+  title="Проверка документов для визы в Россию: письменный разбор документов до визита в консульство — Консул-бот",
   desc="Письменный разбор Ваших документов и ситуации до визита в консульство: что верно, чего не хватает и в каком порядке действовать. 1 499 ₽, ответ в течение суток, срочно за 5 часов.",
-  h1="Проверка Вашей ситуации",
+  h1="Проверка документов для визы в Россию",
   lede="Письменный разбор Ваших документов и ситуации до визита в консульство: что верно, чего не хватает и в каком порядке действовать.",
   who_h="Кому подойдёт",
   who=["Вы не уверены, что собрали полный комплект документов.",
@@ -34,9 +34,9 @@ P = {
   note="Проверка носит информационный характер. Решение о выдаче визы, паспорта или другого документа принимает консульское учреждение, исполнитель его не гарантирует. Условия оказания услуги — в <a href=\"/offer.html\">оферте</a>.",
   cta="Заказать проверку", free="Сначала посмотрите бесплатные чек-листы", free_url="/checklists/"),
  "en": dict(
-  title="Review of your situation: a written check of your documents before you visit the consulate — Konsul-Bot",
+  title="Review of your documents for a Russian visa: a written check of your documents before you visit the consulate — Konsul-Bot",
   desc="A written review of your documents and situation before you visit the consulate: what is correct, what is missing and what to do first. 17 USD, answer within a day, urgent in 5 hours.",
-  h1="Review of your situation",
+  h1="Review of your documents for a Russian visa",
   lede="A written review of your documents and situation before you visit the consulate: what is correct, what is missing and in what order to act.",
   who_h="Who it is for",
   who=["You are not sure your set of documents is complete.",
@@ -59,9 +59,9 @@ P = {
   note="The review is for information only. The decision on a visa, passport or other document is made by the consular office, and the service provider does not guarantee it. The terms of the service are in the <a href=\"/offer-en.html\">offer</a>.",
   cta="Order a review", free="First look at the free checklists", free_url="/checklists/en/"),
  "ar": dict(
-  title="مراجعة وضعكم: فحص مكتوب لمستنداتكم قبل زيارة القنصلية — بوت القنصلية",
+  title="مراجعة مستنداتكم لتأشيرة روسيا: فحص مكتوب لمستنداتكم قبل زيارة القنصلية — بوت القنصلية",
   desc="مراجعة مكتوبة لمستنداتكم ووضعكم قبل زيارة القنصلية: ما هو صحيح، وما الناقص، وبأي ترتيب تتصرفون. 17 دولارًا، الجواب خلال يوم، وبشكل عاجل خلال 5 ساعات.",
-  h1="مراجعة وضعكم",
+  h1="مراجعة مستنداتكم لتأشيرة روسيا",
   lede="مراجعة مكتوبة لمستنداتكم ووضعكم قبل زيارة القنصلية: ما هو صحيح، وما الناقص، وبأي ترتيب تتصرفون.",
   who_h="لمن هذه الخدمة",
   who=["لستم متأكدين من اكتمال مجموعة مستنداتكم.",

@@ -41,7 +41,7 @@ SECTIONS = [
          "checking the readiness of an international passport;",
          "preparation of a set of documents for consular registration;",
          "preparation of powers of attorney and consents;",
-         "written review of the Customer's documents and situation (“Review of your situation”);",
+         "written review of the Customer's documents and situation (“Review of your documents for a Russian visa”);",
          "personal consultation on consular matters;",
          "provision of digital materials (route cards and checklists) on the terms of section"+NB+"16."]),
  ("p", "Answers to other questions related to the preparation of documents, and feedback on a service provided, are given free of charge."),
@@ -84,7 +84,7 @@ SECTIONS = [
          "consular registration: RUB"+NB+"450;",
          "power of attorney or consent, text only (the Customer completes and submits it independently): RUB"+NB+"1,500;",
          "power of attorney in electronic form submitted through the website of the Ministry of Foreign Affairs of Russia (the Contractor submits the form): RUB"+NB+"3,000;",
-         "review of your situation (written review of documents): RUB"+NB+"1,499;",
+         "review of your documents for a Russian visa (written review of documents): RUB"+NB+"1,499;",
          "personal consultation: from RUB"+NB+"5,000 to RUB"+NB+"15,000 (the exact price is named in advance, before payment);",
          "route card (digital material): RUB"+NB+"790 per card in one language (Russian, English or Arabic, at the Customer's choice); the same card in a second language: RUB"+NB+"395, in a third language: RUB"+NB+"237 (the terms of section"+NB+"16)."]),
  ("p", "Answers to other questions and feedback on a service provided are free of charge."),
@@ -182,7 +182,7 @@ SECTIONS = [
  ("p", "The material is delivered in electronic form, as a file or a link in Telegram or on the Website, immediately after payment (free checklists, at the Customer's request). The material is considered delivered from the moment access to it is provided. The period in section"+NB+"6 does not apply to digital materials."),
  ("p", "**Language, price and download period.** A route card is provided in one language of the Customer's choice: Russian, English or Arabic. The price is stated in Russian roubles; if the payment is made with a card of a foreign bank, the amount in the payer's currency depends on the exchange rate of the payer's bank. The download link is valid for 24 hours from the moment of payment; during this period the file may be downloaded any number of times, after which the link ceases to be valid."),
  ("p", "**Discount for other languages.** If, within 24 hours of payment for a route card, the Customer orders the same card in a second language, its price is RUB"+NB+"395 (a 50% discount); if the Customer then orders it in a third language, the price is RUB"+NB+"237 (a 70% discount). The discount applies only within this period and only to the same route card."),
- ("note", "**Digital materials are for information only.** They are prepared on the basis of legislation and practice at the date of preparation, are not an individual consultation and do not take into account the particulars of the Customer's specific situation. The Contractor does not guarantee the decision of a consular office or another public authority (section"+NB+"9). To have a specific situation reviewed, the Customer may order the service “Review of your situation”."),
+ ("note", "**Digital materials are for information only.** They are prepared on the basis of legislation and practice at the date of preparation, are not an individual consultation and do not take into account the particulars of the Customer's specific situation. The Contractor does not guarantee the decision of a consular office or another public authority (section"+NB+"9). To have a specific situation reviewed, the Customer may order the service “Review of your documents for a Russian visa”."),
  ("p", "The Customer may use the material for personal purposes. Without the Contractor's written consent it is prohibited to resell the material, publish it, pass it to third parties for commercial use or distribute it for any other purpose. The exclusive rights to the materials belong to the Contractor."),
  ("p", "**Refund.** The material is delivered to the Customer in full immediately after payment, so once access has been provided the payment is not refunded, except where the file does not open or is damaged. In those cases the Contractor replaces the file free of charge within a reasonable time and, if it cannot be replaced, refunds the payment under section"+NB+"12. If payment has been received but access to the material has not been provided, the payment is refunded in full. The Customer's rights under consumer protection legislation are preserved."),
  ("p", "The provisions of sections 9, 10 and 12–15 apply to digital materials subject to this section."),
@@ -242,7 +242,7 @@ def build():
             </span>
         </a>
         <nav class="nav" aria-label="Main menu">
-            <a href="/proverka/en/">Review of your situation</a>
+            <a href="/proverka/en/">Review of your documents for a Russian visa</a>
             <a href="/checklists/en/">Free checklists</a>
             <a href="/offer.html">Русская версия</a>
         </nav>

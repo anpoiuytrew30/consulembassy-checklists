@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Патч: услуга «Проверка Вашей ситуации» в основной бот и на сайт.
+"""Патч: услуга «Проверка документов для визы в Россию» в основной бот и на сайт.
 
 Работает на КОПИИ (пути берутся из окружения), ничего не ставит сам.
 Каждый якорь должен встретиться ровно один раз, иначе СТОП без изменений.
@@ -84,9 +84,9 @@ i_path = os.path.join(CE, "i18n.py")
 tx = read(i_path)
 
 anchor = 'COMMON["ar"]["payment.client_confirmed_urgent"] = '
-block = '''# --- Проверка Вашей ситуации (01.12.2026)
-COMMON["ru"]["menu.situation_check"] = "Проверка Вашей ситуации"
-COMMON["en"]["menu.situation_check"] = "Review of your situation"
+block = '''# --- Проверка документов для визы в Россию (01.12.2026)
+COMMON["ru"]["menu.situation_check"] = "Проверка документов для визы в Россию"
+COMMON["en"]["menu.situation_check"] = "Review of your documents for a Russian visa"
 COMMON["ar"]["menu.situation_check"] = "\\u0645\\u0631\\u0627\\u062c\\u0639\\u0629 \\u0648\\u0636\\u0639\\u0643\\u0645"
 COMMON["ru"]["situation.closing"] = "Спасибо, заявка принята. После оплаты мы проверим Ваши документы и пришлём письменный разбор в течение суток. Мы отвечаем за качество разбора и его соответствие нормам, а решение по документам принимает консульство."
 COMMON["en"]["situation.closing"] = "Thank you, your request has been received. After payment we will review your documents and send you a written report within 24 hours. We are responsible for the quality of the review and its compliance with the rules; the decision on the documents is made by the consulate."
@@ -140,7 +140,7 @@ def add_footer(html: str, name: str) -> str:
     mo = FOOT_RE.search(html)
     old = mo.group(0)
     new = old.replace("invitation_check", "situation_check")
-    new = re.sub(r">[^<]*</a></li>$", ">Проверка Вашей ситуации</a></li>", new)
+    new = re.sub(r">[^<]*</a></li>$", ">Проверка документов для визы в Россию</a></li>", new)
     return html.replace(old, old + "\n                    " + new, 1)
 
 
@@ -161,7 +161,7 @@ mo = CARD_RE.search(ix)
 card = mo.group(0)
 new = card.replace("invitation_check", "situation_check")
 new = re.sub(r'alt="[^"]*"', 'alt="Проверка ситуации"', new, count=1)
-new = re.sub(r'(<h3 data-flow="situation_check">)[^<]*(</h3>)', r"\1Проверка Вашей ситуации\2", new, count=1)
+new = re.sub(r'(<h3 data-flow="situation_check">)[^<]*(</h3>)', r"\1Проверка документов для визы в Россию\2", new, count=1)
 new = re.sub(
     r'(<p data-i18n="card\.situation_check\.desc">)[^<]*(</p>)',
     r"\1Письменный разбор Ваших документов: что верно, что не так и как исправить, до визита в консульство.\2",
