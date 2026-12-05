@@ -132,7 +132,7 @@ X = {
    free_check="Проверка Ваших документов", free_check_t="Не хотите разбираться сами? Мы проверим Ваши документы.",
    popup_h="Меньше, чем две чашки кофе", popup_t="и Вы знаете весь путь до визы: шаги, документы, образцы и типичные ошибки. Без лишних поездок в консульство.",
    popup_btn="Вернуться к карте", popup_no="Закрыть",
-   order_title="Ваш заказ", order_h="Ваш заказ", order_wait="Ожидаем подтверждение оплаты. Страница обновится сама.",
+   order_title="Ваш заказ", order_h="Ваш заказ", order_wait="Оплатите заказ во вкладке с оплатой. Как только оплата пройдёт, здесь сама появится кнопка скачивания: страницу можно не обновлять.",
    order_ready="Оплата получена. Скачайте файл:", order_left="Ссылка действует ещё", order_exp="Срок скачивания истёк. Если Вам нужна карта снова, напишите в бот @Consul3_bot.",
    order_dl="Скачать PDF", order_more="Другие языки со скидкой", order_off=lambda p: f"скидка {p}%",
    order_nf="Заказ не найден или ссылка недействительна.", h="ч", m="мин",
@@ -159,7 +159,7 @@ X = {
    free_check="Document check", free_check_t="Do not want to work it out yourself? We will check your documents.",
    popup_h="Less than two cups of coffee", popup_t="and you know the whole way to your visa: steps, documents, samples and common mistakes. No extra trips to the consulate.",
    popup_btn="Back to the card", popup_no="Close",
-   order_title="Your order", order_h="Your order", order_wait="Waiting for the payment confirmation. The page will refresh by itself.",
+   order_title="Your order", order_h="Your order", order_wait="Complete the payment in the payment tab. As soon as it goes through, the download button will appear here by itself, no need to refresh.",
    order_ready="Payment received. Download the file:", order_left="The link is valid for another", order_exp="The download period has expired. If you need the card again, write to the bot @Consul3_bot.",
    order_dl="Download PDF", order_more="Other languages at a discount", order_off=lambda p: f"{p}% off",
    order_nf="Order not found or the link is no longer valid.", h="h", m="min",
@@ -186,7 +186,7 @@ X = {
    free_check="فحص مستنداتك", free_check_t="لا تريد التعمق بنفسك؟ سنفحص مستنداتك.",
    popup_h="أقل من فنجاني قهوة", popup_t="وتعرف الطريق كله إلى التأشيرة: الخطوات والمستندات والنماذج والأخطاء الشائعة. دون زيارات إضافية للقنصلية.",
    popup_btn="العودة إلى البطاقة", popup_no="إغلاق",
-   order_title="طلبك", order_h="طلبك", order_wait="ننتظر تأكيد الدفع. ستتحدث الصفحة تلقائيًا.",
+   order_title="طلبك", order_h="طلبك", order_wait="أكمل الدفع في علامة تبويب الدفع. بمجرد نجاحه سيظهر زر التنزيل هنا تلقائيًا دون الحاجة إلى تحديث الصفحة.",
    order_ready="تم استلام الدفع. نزّل الملف:", order_left="الرابط صالح لمدة", order_exp="انتهت مدة التنزيل. إذا احتجت البطاقة مرة أخرى فاكتب إلى البوت @Consul3_bot.",
    order_dl="تنزيل PDF", order_more="لغات أخرى بخصم", order_off=lambda p: f"خصم {p}%",
    order_nf="الطلب غير موجود أو الرابط لم يعد صالحًا.", h="س", m="د",
@@ -253,11 +253,15 @@ def store_js(slug, lang, ready):
   function $(s){return document.querySelector(s)}
   function err(m){var e=$('#cx-err'); if(e){e.textContent=m||X.err; e.style.display='block'}}
   function post(url,data){return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){return r.json()})}
+  var PREF={ru:'/cards/',en:'/cards/en/',ar:'/cards/ar/'};
   window.cxBuy=function(method){
+    var w=null; try{w=window.open('about:blank','_blank')}catch(e){}
     var r=document.querySelector('input[name=cl]:checked'); var lang=r?r.value:UI;
     var ct=$('#cx-contact'); post('/api/cards/order',{slug:SLUG,lang:lang,method:method,ui:UI,utm:location.search,contact:ct?ct.value:''}).then(function(d){
-      if(d&&d.payment_url){try{localStorage.setItem('cardOrder',JSON.stringify({t:d.token,ui:UI,ts:Date.now()}))}catch(e){} location.href=d.payment_url}
-      else err(d&&d.error)}).catch(function(){err()})};
+      if(d&&d.payment_url){try{localStorage.setItem('cardOrder',JSON.stringify({t:d.token,ui:UI,ts:Date.now()}))}catch(e){}
+        if(w){try{w.location.href=d.payment_url; location.href=PREF[UI]+'order/?t='+encodeURIComponent(d.token); return}catch(e){}}
+        location.href=d.payment_url}
+      else {try{if(w)w.close()}catch(e){} err(d&&d.error)}}).catch(function(){try{if(w)w.close()}catch(e){} err()})};
   window.cxSub=function(){
     var em=$('#cx-email').value.trim(), ok=$('#cx-consent').checked;
     if(!em||em.indexOf('@')<1||!ok){var e=$('#cx-suberr'); e.style.display='block'; return}
@@ -356,8 +360,11 @@ def build_order(lang):
       var m=(d.offers||[]).map(function(o){return '<button class="btn" type="button" data-l="'+o.lang+'" data-m="'+o.method+'">'+o.lang.toUpperCase()+' · '+o.price+' ₽ · '+X.off[String(o.off)]+'</button>'}).join(' ');
       $('#co-more').innerHTML=m?('<h2>'+X.order_more+'</h2><p>'+m+'</p>'):'';
       Array.prototype.forEach.call(document.querySelectorAll('#co-more button'),function(b){b.onclick=function(){
+        var w=null; try{w=window.open('about:blank','_blank')}catch(e){}
         fetch('/api/cards/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({parent:T,lang:b.getAttribute('data-l'),method:'ru',ui:X.lang})}).then(function(r){return r.json()}).then(function(d2){
-          if(d2&&d2.payment_url){try{localStorage.setItem('cardOrder',JSON.stringify({t:d2.token,ui:X.lang,ts:Date.now()}))}catch(e){} location.href=d2.payment_url} else msg(X.err)})}});
+          if(d2&&d2.payment_url){try{localStorage.setItem('cardOrder',JSON.stringify({t:d2.token,ui:X.lang,ts:Date.now()}))}catch(e){}
+            if(w){try{w.location.href=d2.payment_url; location.href=PREF[X.lang]+'order/?t='+encodeURIComponent(d2.token); return}catch(e){}}
+            location.href=d2.payment_url} else {try{if(w)w.close()}catch(e){} msg(X.err)}})}});
     }).catch(function(){msg(X.err)});
   }
   load();
