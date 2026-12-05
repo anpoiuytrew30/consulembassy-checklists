@@ -1,9 +1,9 @@
 /* Пункты меню «Чек-листы» и «Какая виза нужна?» на главной: подпись и адрес по языку интерфейса. */
 (function () {
     var L = {
-        ru: ["/checklists/", "Чек-листы", "/navigator/", "Какая виза нужна?"],
-        en: ["/checklists/en/", "Checklists", "/navigator/en/", "Which visa?"],
-        ar: ["/checklists/ar/", "قوائم التحقق", "/navigator/ar/", "أي تأشيرة؟"]
+        ru: ["/checklists/", "Чек-листы", "/navigator/", "Какая виза нужна?", "/r/cards/", "Маршрутные карты"],
+        en: ["/checklists/en/", "Checklists", "/navigator/en/", "Which visa?", "/r/en/cards/", "Route cards"],
+        ar: ["/checklists/ar/", "قوائم التحقق", "/navigator/ar/", "أي تأشيرة؟", "/r/ar/cards/", "بطاقات المسار"]
     };
     function update() {
         var lang = "ru";
@@ -11,7 +11,7 @@
         var v = L[lang] || L.ru;
         var a = document.querySelectorAll("a[data-nvlink]");
         Array.prototype.forEach.call(a, function (el) {
-            var k = el.getAttribute("data-nvlink") === "cl" ? 0 : 2;
+            var w = el.getAttribute("data-nvlink"); var k = w === "cl" ? 0 : (w === "rc" ? 4 : 2);
             el.setAttribute("href", v[k]);
             el.textContent = v[k + 1];
         });

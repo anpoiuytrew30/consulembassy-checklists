@@ -32,6 +32,9 @@ if [ "$N" != "30" ]; then echo "СТОП: сначала загрузите фа
     OUT=$WEBROOT python3 $R/site/build_cards.py | tail -1
     OUT=$WEBROOT python3 $R/site/build_proverka.py | tail -1
     OUT=$WEBROOT python3 $R/site/build_navigator.py | tail -1
+    cp $R/site/nvlink.js $WEBROOT/nvlink.js
+    cp $WEBROOT/index.html /tmp/cardsw/index.html && INDEX=/tmp/cardsw/index.html python3 $SVC/patch_menu.py | tee /tmp/cardsw/menu.log
+    if grep -q MENU_OK /tmp/cardsw/menu.log; then cp /tmp/cardsw/index.html $WEBROOT/index.html && echo MENU_INSTALLED; fi
     docker cp $CODE/cards.py consul111bot-intake-1:/app/consulembassy/cards.py
     docker cp $CODE/cards_catalog.json consul111bot-intake-1:/app/consulembassy/cards_catalog.json
     docker cp $CODE/web_intake.py consul111bot-intake-1:/app/consulembassy/web_intake.py
