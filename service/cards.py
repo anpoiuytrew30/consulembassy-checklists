@@ -14,10 +14,14 @@ import logging
 import re
 import os
 import secrets
+import smtplib
+import ssl
 import threading
 import urllib.parse
 import urllib.request
 import time
+from email.message import EmailMessage
+from email.utils import formataddr
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
@@ -273,7 +277,7 @@ def mark_paid(data_root, inv_id, out_sum) -> dict | None:
         res = {"slug": o["slug"], "lang": o["lang"], "price": o["price"], "sum": str(out_sum),
                "ok": ok_sum, "already": o["status"] == "paid", "contact": o.get("contact", ""),
                "utm": o.get("utm", ""), "ui": o.get("ui", ""), "method": o.get("method", ""), "inv": o["inv"],
-               "bought": sorted(x["lang"] for x in _family(st, o["root"]) if x["status"] == "paid" and x is not o)}
+               "token": token, "bought": sorted(x["lang"] for x in _family(st, o["root"]) if x["status"] == "paid" and x is not o)}
         if o["status"] != "paid":
             if ok_sum:
                 o["status"] = "paid"
@@ -331,6 +335,55 @@ def _notify(text: str) -> None:
         log.exception("cards: уведомление не отправлено")
 
 
+MAIL = {
+    "ru": ("Ваша маршрутная карта готова к скачиванию",
+           "Здравствуйте!\n\nСпасибо за покупку. Маршрутная карта «{title}» ({lang}) ждёт Вас по ссылке:\n{link}\n\n"
+           "Ссылка действует 24 часа с момента оплаты, скачивать можно сколько угодно раз. "
+           "В эти же сутки другой язык карты со скидкой 50%, третий со скидкой 70%: предложение на странице по ссылке.\n\n"
+           "Консул-бот, consulembassy.ru"),
+    "en": ("Your route card is ready to download",
+           "Hello!\n\nThank you for your purchase. The route card \"{title}\" ({lang}) is waiting for you at:\n{link}\n\n"
+           "The link is valid for 24 hours from payment, you can download the file as many times as you need. "
+           "During the same 24 hours another language of the card is 50% off and a third one 70% off: see the offer on the page.\n\n"
+           "Konsul-Bot, consulembassy.ru"),
+    "ar": ("بطاقة المسار جاهزة للتنزيل",
+           "مرحبًا!\n\nشكرًا لشرائك. بطاقة المسار «{title}» ({lang}) بانتظارك على الرابط:\n{link}\n\n"
+           "الرابط صالح لمدة 24 ساعة من وقت الدفع ويمكنك التنزيل أكثر من مرة. "
+           "وخلال اليوم نفسه لغة أخرى للبطاقة بخصم 50% والثالثة بخصم 70%: العرض في الصفحة.\n\n"
+           "Consul-Bot, consulembassy.ru"),
+}
+
+
+def _send_mail(data_root, to: str, subject: str, body: str) -> bool:
+    """Письмо через Яндекс. Данные входа лежат в <data>/cards/mail.json (user, password, from_name); в репозитории их нет."""
+    try:
+        cfg = json.loads((_dir(data_root) / "mail.json").read_text(encoding="utf-8"))
+        msg = EmailMessage()
+        msg["From"] = formataddr((cfg.get("from_name", "Консул-бот"), cfg["user"]))
+        msg["To"] = to
+        msg["Subject"] = subject
+        msg.set_content(body)
+        with smtplib.SMTP_SSL("smtp.yandex.ru", 465, context=ssl.create_default_context(), timeout=25) as sm:
+            sm.login(cfg["user"], cfg["password"])
+            sm.send_message(msg)
+        return True
+    except Exception:
+        log.exception("cards: письмо не отправлено")
+        return False
+
+
+def _mail_paid(data_root, res: dict) -> None:
+    to = (res.get("contact") or "").strip().lower()
+    if not EMAIL_RE.match(to):
+        return
+    ui = res.get("ui") if res.get("ui") in LANGS else "ru"
+    pref = "/cards/" if ui == "ru" else "/cards/%s/" % ui
+    link = "https://consulembassy.ru%sorder/?t=%s" % (pref, res["token"])
+    subj, tpl = MAIL[ui]
+    ok = _send_mail(data_root, to, subj, tpl.format(title=_title(res["slug"], res["lang"]), lang=res["lang"].upper(), link=link))
+    _notify("Письмо со ссылкой %s: %s" % ("отправлено" if ok else "НЕ отправлено", to))
+
+
 def _title(slug: str, lang: str = "ru") -> str:
     return _catalog().get(slug, {}).get("title", {}).get(lang, slug)
 
@@ -385,6 +438,7 @@ def _install_wrap() -> None:
                         pass
                     elif res["ok"]:
                         _notify(_paid_text(res))
+                        threading.Thread(target=_mail_paid, args=(root, res), daemon=True).start()
                     else:
                         _notify("ВНИМАНИЕ: сумма %s не совпала с ценой %s ₽, карта не выдана, заказ %s" % (res["sum"], res["price"], inv_id))
                 return None
