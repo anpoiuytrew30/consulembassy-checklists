@@ -1,0 +1,98 @@
+{
+ "turisticheskaya-viza": {
+  "ready": true,
+  "title": {
+   "ru": "Туристическая виза в Россию (обычный порядок)",
+   "en": "Tourist visa to Russia (ordinary procedure)",
+   "ar": "التأشيرة السياحية إلى روسيا (الإجراء العادي)"
+  }
+ },
+ "turisticheskaya-viza-13-stran": {
+  "ready": true,
+  "title": {
+   "ru": "Туристическая виза в Россию для граждан 13 стран",
+   "en": "Tourist visa to Russia for citizens of 13 countries",
+   "ar": "التأشيرة السياحية إلى روسيا لمواطني 13 دولة"
+  }
+ },
+ "viza-rodstvenniku": {
+  "ready": true,
+  "title": {
+   "ru": "Частная виза в Россию к близким родственникам",
+   "en": "Private visa to Russia for close relatives",
+   "ar": "التأشيرة الخاصة إلى روسيا للأقارب المقرّبين"
+  }
+ },
+ "chastnaya-viza": {
+  "ready": true,
+  "title": {
+   "ru": "Обыкновенная частная виза в Россию",
+   "en": "Ordinary private visa to Russia",
+   "ar": "التأشيرة الخاصة العادية إلى روسيا"
+  }
+ },
+ "delovaya-viza": {
+  "ready": true,
+  "title": {
+   "ru": "Деловая виза в Россию (приглашение МВД или МИД)",
+   "en": "Business visa to Russia (MVD or MFA invitation)",
+   "ar": "تأشيرة العمل التجاري إلى روسيا (دعوة وزارة الداخلية أو الخارجية)"
+  }
+ },
+ "rabochaya-viza": {
+  "ready": true,
+  "title": {
+   "ru": "Рабочая виза в Россию (приглашение МВД или МИД)",
+   "en": "Work visa to Russia (MVD or MFA invitation)",
+   "ar": "تأشيرة العمل إلى روسيا (دعوة وزارة الداخلية أو الخارجية)"
+  }
+ },
+ "uchebnaya-viza": {
+  "ready": true,
+  "title": {
+   "ru": "Учебная виза в Россию (приглашение МВД или МИД)",
+   "en": "Student visa to Russia (MVD or MFA invitation)",
+   "ar": "التأشيرة الدراسية إلى روسيا (دعوة وزارة الداخلية أو الخارجية)"
+  }
+ },
+ "gumanitarnaya-viza": {
+  "ready": true,
+  "title": {
+   "ru": "Гуманитарная виза в Россию (приглашение МВД или МИД)",
+   "en": "Humanitarian visa to Russia (invitation from the MVD or MFA)",
+   "ar": "التأشيرة الإنسانية إلى روسيا (دعوة من وزارة الداخلية أو وزارة الخارجية)"
+  }
+ },
+ "perenos-vizy": {
+  "ready": true,
+  "title": {
+   "ru": "Перенос российской визы в новый паспорт",
+   "en": "Transfer of a Russian visa to a new passport",
+   "ar": "نقل التأشيرة الروسية إلى جواز سفر جديد"
+  }
+ },
+ "obrazcy-dokumentov": {
+  "ready": true,
+  "title": {
+   "ru": "Образцы документов для визы в Россию",
+   "en": "Sample documents for a visa to Russia",
+   "ar": "نماذج المستندات للحصول على التأشيرة الروسية"
+  }
+ },
+ "viza-rvp": {
+  "ready": false,
+  "title": {
+   "ru": "Виза для получения РВП",
+   "en": "Visa for a temporary residence permit",
+   "ar": "التأشيرة للحصول على تصريح الإقامة المؤقتة"
+  }
+ },
+ "viza-ubezhishche": {
+  "ready": false,
+  "title": {
+   "ru": "Виза в целях убежища в Россию",
+   "en": "Asylum visa to Russia",
+   "ar": "تأشيرة اللجوء إلى روسيا"
+  }
+ }
+}
