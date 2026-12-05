@@ -7,6 +7,7 @@ import build_site as B
 
 E = B.E
 BOT = "https://t.me/Consul111bot"
+PRIV = "https://t.me/Consul_private"
 
 S = {
  "ru": dict(
@@ -118,7 +119,7 @@ def support_body(lang):
           <button class="fb-btn" type="submit">{E(s['psend'])}</button>
           <div id="sp-msg" role="status"></div>
         </form>
-        <p>{E(s['tg_note'])} <a href="{BOT}">@Consul111bot</a></p>
+        <p>{E(s['tg_note'])} <a href="{PRIV}">@Consul_private</a> · <a href="{BOT}">@Consul111bot</a></p>
 <script>(function(){{var C={cfg};var F=document.getElementById('sp-form'),M=document.getElementById('sp-msg');
 try{{var q=new URLSearchParams(location.search).get('order');if(q)F.elements.order.value=q.slice(0,40)}}catch(e){{}}
 F.addEventListener('submit',function(ev){{ev.preventDefault();M.className='';M.textContent='';var f=F.elements,b={{contact:f.contact.value,text:f.text.value,order:f.order.value,website:f.website.value,lang:C.lang}};
