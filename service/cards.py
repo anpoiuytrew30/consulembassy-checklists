@@ -158,7 +158,7 @@ def _test_price(data_root, contact: str, now: float):
         if not p.exists():
             return None
         t = json.loads(p.read_text(encoding="utf-8"))
-        if now < float(t["until"]) and contact.strip() == str(t["code"]):
+        if now < float(t["until"]) and contact.strip().split(" ")[0] == str(t["code"]):
             return int(t["price"])
     except Exception:
         log.exception("test_price.json")
@@ -205,6 +205,7 @@ def create_order(data_root, body: dict) -> tuple[int, dict]:
                 tp = _test_price(data_root, contact, now)
                 if tp:
                     price = tp
+                    contact = contact.partition(" ")[2].strip() or contact
             c = _catalog().get(slug)
             if not c or not c.get("ready") or not _dir_has_file(slug, lang):
                 return 400, {"ok": False, "error": "card"}
