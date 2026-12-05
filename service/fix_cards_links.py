@@ -27,6 +27,11 @@ for f in ([] if pikepdf is None else sorted(glob.glob(os.path.join(D, "*.pdf")))
                         pre = "/r/cards/" if lang == "ru" else "/r/%s/cards/" % lang
                         a.A.URI = pikepdf.String("https://consulembassy.ru" + pre + "?utm_source=card&utm_medium=pdf&utm_campaign=" + slug)
                     n += 1
+                # ссылка нижнего колонтитула стояла у верхнего края страницы: переносим к тексту колонтитула
+                elif a.get("/Subtype") == "/Link" and "/A" in a and "/URI" in a.A:
+                    r = [round(float(x)) for x in a.Rect]
+                    if r == [44, 812, 118, 830] and float(pg.MediaBox[3]) > 800:
+                        a.Rect = pikepdf.Array([44, 10, 118, 32]); n += 1
         if n:
             tmp = f + ".new"
             pdf.save(tmp)
