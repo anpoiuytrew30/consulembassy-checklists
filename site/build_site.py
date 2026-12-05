@@ -86,6 +86,11 @@ T = {
 E = html.escape
 
 
+FB = {"ru": ("/reviews/", "Отзывы", "/support/", "Сообщить о проблеме"),
+      "en": ("/reviews/en/", "Reviews", "/support/en/", "Report a problem"),
+      "ar": ("/reviews/ar/", "آراء العملاء", "/support/ar/", "الإبلاغ عن مشكلة")}
+
+
 def cap(x):
     return x[:1].upper() + x[1:]
 LANGS = ["ru", "en", "ar"]
@@ -180,7 +185,7 @@ def page(lang, title, desc, canon_path, alts, h1, lede, body, meta_kind="website
 
   <footer class="site-footer">
     <p>{E(t['foot1'])}</p>
-    <p><a href="{'/offer-en.html' if lang == 'en' else '/offer.html'}">{E(t['offer'])}</a> · <a href="/privacy.html">{E(t['privacy'])}</a></p>
+    <p><a href="{'/offer-en.html' if lang == 'en' else '/offer.html'}">{E(t['offer'])}</a> · <a href="/privacy.html">{E(t['privacy'])}</a> · <a href="{FB[lang][0]}">{E(FB[lang][1])}</a> · <a href="{FB[lang][2]}">{E(FB[lang][3])}</a></p>
   </footer>
 </div>
 {extra_body}
