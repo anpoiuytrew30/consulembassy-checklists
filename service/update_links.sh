@@ -5,6 +5,7 @@ mkdir -p /root/backups
 tar -czf /root/backups/checklists-pdf-$TS.tar.gz -C /var/www/consulembassy checklists/pdf && echo BACKUP_CHECKLISTS_OK
 tar -czf /root/backups/cards-files-$TS.tar.gz -C /opt/consul111bot/data/cards files && echo BACKUP_CARDS_OK
 OUT=/var/www/consulembassy python3 /root/cl/site/build_site.py | tail -1
+OUT=/var/www/consulembassy python3 /root/cl/site/build_cards.py | tail -1
 python3 -c "import pikepdf" 2>/dev/null || pip install pikepdf --break-system-packages -q 2>&1 | tail -1
 python3 -c "import pikepdf" 2>/dev/null || apt-get install -y -q python3-pikepdf 2>&1 | tail -1
 python3 /root/cl/service/fix_cards_links.py

@@ -30,7 +30,11 @@ for f in ([] if pikepdf is None else sorted(glob.glob(os.path.join(D, "*.pdf")))
                 # ссылка нижнего колонтитула стояла у верхнего края страницы: переносим к тексту колонтитула
                 elif a.get("/Subtype") == "/Link" and "/A" in a and "/URI" in a.A:
                     r = [round(float(x)) for x in a.Rect]
-                    if r == [44, 812, 118, 830] and float(pg.MediaBox[3]) > 800:
+                    rr = [float(x) for x in a.Rect]
+                    # кнопки на обложке: увеличиваем зону нажатия для пальца
+                    if pg is pdf.pages[0] and 60 < rr[1] < 110 and (rr[3] - rr[1]) < 16:
+                        a.Rect = pikepdf.Array([round(rr[0] - 10, 2), round(rr[1] - 5, 2), round(rr[2] + 10, 2), round(rr[3] + 5, 2)]); n += 1
+                    elif r == [44, 812, 118, 830] and float(pg.MediaBox[3]) > 800:
                         a.Rect = pikepdf.Array([44, 10, 118, 32]); n += 1
         if n:
             tmp = f + ".new"
