@@ -142,6 +142,7 @@ def page(lang, title, desc, canon_path, alts, h1, lede, body, meta_kind="website
 .cl-badges{{display:flex;gap:8px;flex-wrap:wrap;font-size:13px}}
 .cl-badge{{border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted)}}
 .cl-badge--ok{{border-color:var(--accent);color:var(--accent)}}
+a.cl-badge{{text-decoration:none;display:inline-flex;align-items:center;min-height:40px;padding:6px 16px}}
 .cl-actions{{display:flex;gap:10px;flex-wrap:wrap;margin:var(--s3) 0 var(--s4)}}
 .cl-box{{border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px;margin:var(--s4) 0}}
 .cl-box h2{{margin:0 0 var(--s2)}}
@@ -209,13 +210,17 @@ def build_catalog(lang, items):
     rows = []
     for e in items:
         slug = e["slug"]
-        ready = card_status(e) == "ready"
-        badge = '<span class="cl-badge cl-badge--ok">%s</span>' % E(t["card_ready"]) if ready else \
-                '<span class="cl-badge">%s</span>' % E(t["card_soon"])
+        live = slug in CARD_LIVE
+        if live:
+            href = "/r/%s%s/?utm_source=checklist&utm_medium=catalog&utm_campaign=%s&utm_content=%s" % (
+                "" if lang == "ru" else lang + "/", CARD_LIVE[slug], slug, lang)
+            badge = '<a class="cl-badge cl-badge--ok" href="%s">%s</a>' % (E(href), E(t["card_ready"]))
+        else:
+            badge = '<span class="cl-badge">%s</span>' % E(t["card_soon"])
         rows.append(
             '<li class="cl-item"><a class="cl-name" href="%s%s/">%s</a>'
-            '<span class="cl-badges"><span class="cl-badge cl-badge--ok">PDF</span>%s</span></li>'
-            % (base(lang), slug, E(cap(e["title"][lang])), badge))
+            '<span class="cl-badges"><a class="cl-badge cl-badge--ok cl-pdf" href="/checklists/pdf/%s.%s.pdf" download>PDF</a>%s</span></li>'
+            % (base(lang), slug, E(cap(e["title"][lang])), slug, lang, badge))
     body = '        <ul class="cl-list" id="cards">\n          %s\n        </ul>\n' % "\n          ".join(rows)
     body += ('        <div class="cl-actions"><a class="btn btn--primary" href="%s?start=catalog_%s">%s</a>'
              '<a class="btn" href="%s">%s</a></div>\n' % (BOT_LIB, lang, E(t["bot_open"]), CHANNEL, E(t["sub"])))
