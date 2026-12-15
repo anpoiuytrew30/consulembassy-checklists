@@ -11,9 +11,10 @@ mkdir -p $DATA/wait
 if [ ! -s $DATA/wait/key ]; then openssl rand -hex 16 > $DATA/wait/key; fi
 chmod 600 $DATA/wait/key
 KEY=$(cat $DATA/wait/key)
-ADM=$(docker exec $I printenv ADMIN_CHAT_ID 2>/dev/null)
-if [ -z "$ADM" ]; then ADM=$(docker exec $I printenv PAID_CHAT_ID 2>/dev/null); fi
-if [ -n "$ADM" ]; then echo ADMIN_FOUND; else echo "ADMIN_НЕ_НАЙДЕН (бот не будет изменён)"; fi
+ADM=$(docker exec $I env 2>/dev/null | grep -E '^[A-Z_]*CHAT_ID=-?[0-9]+$' | cut -d= -f2 | sort -u | tr '\n' ',' | sed 's/,$//')
+NP=$(echo "$ADM" | tr ',' '\n' | grep -vc '^-' || true)
+NG=$(echo "$ADM" | tr ',' '\n' | grep -c '^-' || true)
+if [ -n "$ADM" ]; then echo "ADMIN_FOUND: личных чатов $NP, групп $NG"; else echo "ADMIN_НЕ_НАЙДЕН (бот не будет изменён)"; fi
 rm -rf /tmp/wlx && mkdir -p /tmp/wlx
 cp $CODE/web_intake.py /tmp/wlx/web_intake.py
 cp $SVC/waitlist.py $SVC/wait_titles.json /tmp/wlx/

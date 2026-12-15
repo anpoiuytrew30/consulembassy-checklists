@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Патч бота @Consul3_bot: лист ожидания (wl-v1). Идемпотентен, якоря строго по одному разу.
-Использование: python3 patch_waitlist_bot.py <quizbot.py> <ADMIN_ID> <WAIT_KEY> [wait_titles.json]
+Использование: python3 patch_waitlist_bot.py <quizbot.py> <ADMIN_ID[,ADMIN_ID...]> <WAIT_KEY> [wait_titles.json]
 Требует cl-v1 (функция cl_start). Печатает WAITLIST_BOT_OK или WAITLIST_BOT_FAIL <причина>."""
 import json, os, sys
 
@@ -9,8 +9,10 @@ TIT = sys.argv[4] if len(sys.argv) > 4 else os.path.join(os.path.dirname(os.path
 text = open(SRC, encoding="utf-8").read()
 if "(wl-v1)" in text:
     print("ALREADY_PATCHED"); print("WAITLIST_BOT_OK"); sys.exit(0)
-if not ADMIN.isdigit() or not KEY:
-    print("WAITLIST_BOT_FAIL нет ADMIN_ID или ключа"); sys.exit(0)
+import re as _re
+ADMINS = [a for a in ADMIN.split(",") if a]
+if not ADMINS or not all(_re.match(r"^-?[0-9]+$", a) for a in ADMINS) or not KEY:
+    print("WAITLIST_BOT_FAIL нет корректных ADMIN_ID или ключа"); sys.exit(0)
 for need in ("(cl-v1)", "def cl_start("):
     if need not in text:
         print("WAITLIST_BOT_FAIL нет", need); sys.exit(0)
@@ -26,7 +28,7 @@ TITLES = json.load(open(TIT, encoding="utf-8"))
 
 BLOCK = r'''
 # ---------- лист ожидания (wl-v1) ----------
-WL_ADMIN = __ADMIN__
+WL_ADMINS = {__ADMIN__}
 WL_KEY = "__KEY__"
 WL_API = "https://consulembassy.ru/api/wait/"
 WL_TITLES = __TITLES__
@@ -305,7 +307,7 @@ def wl_command(cmd, text, chat_id, lang):
             send(chat_id, esc(WL[lang]["removed_all"]))
             return True
         return False
-    if cmd in ("/wait", "/wait_send") and chat_id == WL_ADMIN:
+    if cmd in ("/wait", "/wait_send") and chat_id in WL_ADMINS:
         if cmd == "/wait":
             wl_stats(chat_id)
         else:
@@ -327,7 +329,7 @@ def wl_callback(cb, chat_id, mid, lang, parts):
             edit(chat_id, mid, esc(WL[lang]["declined"]), [[{"text": WL[lang]["menu"], "callback_data": "m"}]])
         elif k == "x":
             wl_remove(cb, chat_id, mid, lang, arg)
-        elif k == "go" and chat_id == WL_ADMIN:
+        elif k == "go" and chat_id in WL_ADMINS:
             wl_send_go(chat_id, mid, arg)
         elif k == "c":
             edit(chat_id, mid, esc("Отменено."), [])
@@ -339,7 +341,7 @@ def wl_callback(cb, chat_id, mid, lang, parts):
             pass
 
 
-'''.replace("__ADMIN__", ADMIN).replace("__KEY__", KEY).replace("__TITLES__", json.dumps(TITLES, ensure_ascii=False))
+'''.replace("__ADMIN__", ", ".join(ADMINS)).replace("__KEY__", KEY).replace("__TITLES__", json.dumps(TITLES, ensure_ascii=False))
 
 text = sub1(text, '    p = payload.split("_")\n',
             '    p = payload.split("_")\n    if p[0] == "wait" and wl_start(chat_id, lang, payload):\n        return True\n', "cl_start")
