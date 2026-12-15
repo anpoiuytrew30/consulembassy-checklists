@@ -9,6 +9,7 @@ API:
   GET  /api/wait/confirm  ?e=&s=&l=                       подтверждение адреса
   GET  /api/wait/unsub    ?e=&s=&l=[&t=тема]              отписка (от темы или от всего)
   GET  /api/wait/stats    заголовок X-Wait-Key            счётчики по темам
+  GET  /api/wait/list     заголовок X-Wait-Key [?topic=]  записи (для администратора)
   POST /api/wait/send     заголовок X-Wait-Key            рассылка подтверждённым (dry: только число)
 """
 from __future__ import annotations
@@ -284,6 +285,16 @@ def stats(root) -> dict:
     return out
 
 
+def rows(root, topic: str = "") -> list:
+    """Записи для администратора: адрес, язык, подтверждён ли, темы с датой."""
+    out = []
+    for e, u in _read(root)["u"].items():
+        t = {k: v for k, v in u["t"].items() if not topic or k == topic}
+        if t:
+            out.append({"e": e, "lang": u.get("lang", "ru"), "ok": bool(u["ok"]), "t": t})
+    return out
+
+
 def _html_mail(text: str) -> str:
     esc = _html.escape(text)
     esc = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", lambda m: '<a href="%s">%s</a>' % (m.group(2), m.group(1)), esc)
@@ -378,13 +389,16 @@ def handle(h, method: str) -> bool:
             kind = p.path.rsplit("/", 1)[1]
             ok = bool(e) and (confirm(root, e, q.get("s", "")) if kind == "confirm" else unsub(root, e, q.get("s", ""), q.get("t", "")))
             _page(h, kind if ok else "bad", lang)
-        elif p.path in ("/api/wait/stats", "/api/wait/send"):
+        elif p.path in ("/api/wait/stats", "/api/wait/send", "/api/wait/list"):
             k = _key(root)
             if not k or not hmac.compare_digest(h.headers.get("X-Wait-Key", ""), k):
                 h._send(403, {"ok": False, "error": "key"})
                 return True
             if method == "GET" and p.path.endswith("/stats"):
                 h._send(200, {"ok": True, "topics": stats(root)})
+            elif method == "GET" and p.path.endswith("/list"):
+                tq = parse_qs(p.query).get("topic", [""])[0]
+                h._send(200, {"ok": True, "rows": rows(root, tq if TOPIC_RE.match(tq) else "")})
             elif method == "POST" and p.path.endswith("/send"):
                 body = h._read_json()
                 if not isinstance(body, dict):

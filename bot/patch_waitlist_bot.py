@@ -218,6 +218,50 @@ def wl_stats(chat_id):
     send(chat_id, esc("Лист ожидания, всего подписок: %d\n\n" % total + "\n".join(rows) + note))
 
 
+def wl_list(chat_id, topic):
+    import time as _t
+    d = wl_load()
+    day = lambda ts: _t.strftime("%d.%m", _t.localtime(ts))
+    items = {}
+    for key, u in d["u"].items():
+        who = ("@" + u["un"]) if u.get("un") else "id " + key
+        for t, ts in u["t"].items():
+            if not topic or t == topic:
+                items.setdefault(t, []).append("• %s %s (Telegram, %s, %s)" % (who, u.get("nm", ""), u.get("lang", "ru"), day(ts)))
+    note = ""
+    try:
+        r = wl_api("list" + ("?topic=" + topic if topic else ""))
+        for row in r.get("rows", []):
+            for t, ts in row["t"].items():
+                if topic and t != topic:
+                    continue
+                items.setdefault(t, []).append("• %s (e-mail, %s, %s, %s)" % (
+                    row["e"], row["lang"], day(ts), "подтверждён" if row["ok"] else "ждёт подтверждения"))
+    except Exception as e:
+        note = "\nE-mail сейчас недоступен: %s" % type(e).__name__
+    if not items:
+        send(chat_id, esc("Пока записей нет." + note))
+        return
+    lines, n = [], 0
+    for t in sorted(items):
+        lines.append("")
+        lines.append("%s: %d" % (wl_name(t, "ru"), len(items[t])))
+        for row in items[t]:
+            n += 1
+            if n <= 400:
+                lines.append(row)
+    if n > 400:
+        lines.append("\nПоказаны первые 400 из %d. Уточните тему: /wait_list тема" % n)
+    chunk = ""
+    for line in lines + [note]:
+        if len(chunk) + len(line) > 3300:
+            send(chat_id, esc(chunk.strip()))
+            chunk = ""
+        chunk += line + "\n"
+    if chunk.strip():
+        send(chat_id, esc(chunk.strip()))
+
+
 def wl_texts(raw):
     import re as _re
     parts = _re.split(r"\s*\|\s*(en|ar)\s*:\s*", raw.strip())
@@ -307,9 +351,12 @@ def wl_command(cmd, text, chat_id, lang):
             send(chat_id, esc(WL[lang]["removed_all"]))
             return True
         return False
-    if cmd in ("/wait", "/wait_send") and chat_id in WL_ADMINS:
+    if cmd in ("/wait", "/wait_send", "/wait_list") and chat_id in WL_ADMINS:
         if cmd == "/wait":
             wl_stats(chat_id)
+        elif cmd == "/wait_list":
+            parts = text.split()
+            wl_list(chat_id, parts[1] if len(parts) > 1 and wl_ok_topic(parts[1]) else "")
         else:
             parts = text.split(None, 2)
             wl_send_prepare(chat_id, parts[1] if len(parts) > 1 else "", parts[2] if len(parts) > 2 else "")
