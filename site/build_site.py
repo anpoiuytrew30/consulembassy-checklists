@@ -139,6 +139,9 @@ def page(lang, title, desc, canon_path, alts, h1, lede, body, meta_kind="website
 .cl-item{{border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}}
 .cl-item a.cl-name{{font-weight:600;color:var(--ink);text-decoration:none}}
 .cl-item a.cl-name:hover{{color:var(--accent)}}
+.cl-item{{position:relative;transition:border-color .15s,box-shadow .15s}}.cl-item:hover{{border-color:var(--accent);box-shadow:0 2px 10px rgba(0,0,0,.08)}}
+.cl-item a.cl-name::after{{content:"";position:absolute;inset:0;border-radius:inherit}}.cl-item a.cl-name:focus-visible::after{{outline:2px solid var(--accent);outline-offset:2px}}
+.cl-badges a.cl-badge{{position:relative;z-index:1}}
 .cl-badges{{display:flex;gap:8px;flex-wrap:wrap;font-size:13px}}
 .cl-badge{{border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted)}}
 .cl-badge--ok{{border-color:var(--accent);color:var(--accent)}}
