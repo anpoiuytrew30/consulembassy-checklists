@@ -14,6 +14,7 @@ NVCSS = """        <style>
         .nv-opts .btn{background:#fff}
         .nv-step{display:inline-block;margin:0 0 10px;padding:4px 14px;border-radius:999px;background:#c9a85c;color:#10285c;font-weight:700;font-size:14px}
         .nv-res{background:#dfe8f6;border-radius:22px;padding:26px 30px;margin:4px 0 18px;display:flex;flex-direction:column;gap:8px;border-inline-start:8px solid #c9a85c}
+        .nv-hl{background:#fbf3dc;border:1.5px solid #c9a85c;border-radius:16px;padding:14px 18px;margin:0 0 18px}.nv-hl b{display:block;color:#8a6a24;margin-bottom:4px}.nv-hl p{margin:0;color:#10285c}
         .nv-res__lead{color:#5c1a28;font-weight:700;font-size:16px}
         .nv-res__t{color:#10285c;font-size:34px;line-height:1.15}
         .nv-q{font-size:30px;line-height:1.2;color:#10285c;margin:4px 0 14px}
@@ -80,7 +81,7 @@ function step(){
 }
 function checkBand(){
  var c=el("div","cta cta--check"),t=el("div","cta__t"),b=el("div","cta__b");
- t.appendChild(el("b","",D.t.check_btn.replace(" — ","\u00a0— ").replace(/[\d,. \u00a0]+(₽|RUB)( \/ \d+ \$)?|\d+ \$ \/ [\d,]+ RUB|\d+ دولارًا \/ \d+ روبلًا/g,function(m){return m.replace(/ /g,"\u00a0");})));t.appendChild(el("span","",D.t.check_text));
+ t.appendChild(el("b","",D.t.check_btn.replace(" — ","\u00a0– ").replace(/[\d,. \u00a0]+(₽|RUB)( \/ \d+ \$)?|\d+ \$ \/ [\d,]+ RUB|\d+ دولارًا \/ \d+ روبلًا/g,function(m){return m.replace(/ /g,"\u00a0");})));t.appendChild(el("span","",D.t.check_text));
  b.appendChild(link(X.order,"btn btn--gold",D.t.order_note));c.appendChild(t);c.appendChild(b);return c;
 }
 function ul(items){var u=el("ul");items.forEach(function(x){u.appendChild(el("li","",x));});return u;}
@@ -93,13 +94,15 @@ function result(){
   nav(root,false,true);return;
  }
  var main=p==="tour"?(q2==="c13"?D.t13:"turisticheskaya-viza"):D.slugs[p];
- var notes=[],extra=[];
+ var shown=p==="rel"?"chastnaya-viza":(p==="tour"?"turisticheskaya-viza":main);
+ var notes=[],extra=[],hl=null;
  if(p==="tour"&&q2==="c13"){extra.push("turisticheskaya-viza");}
  extra.push("pasport-dlya-vizy","foto-na-vizu","vizovaya-anketa");
  if(q2==="no"){notes.push(p==="rel"?"rel_no":"inv_no");}
  if(p==="rvp"){notes.push("rvp");}
- if(pl==="res"){notes.push(p==="rel"?"place_rel":"place");}
- var rc=el("div","nv-res");rc.appendChild(el("span","nv-res__lead",D.t.res_lead));rc.appendChild(el("b","nv-res__t",D.titles[main]));root.appendChild(rc);
+ if(pl==="res"){if(p==="rel"){hl=N.place_rel;}else{notes.push("place");}}
+ var rc=el("div","nv-res");rc.appendChild(el("span","nv-res__lead",D.t.res_lead));rc.appendChild(el("b","nv-res__t",D.titles[shown]));;root.appendChild(rc);
+ if(hl){var hb=el("div","nv-hl");hb.appendChild(el("b","",D.t.hl_h));hb.appendChild(el("p","",hl));root.appendChild(hb);}
  if(notes.length){root.appendChild(el("h3","",D.t.notes_h));root.appendChild(ul(notes.map(function(k){return N[k];})));}
  root.appendChild(el("h3","",D.t.useful_h));
  var pr=el("p","cl-actions");pr.appendChild(link(cl(main),"btn",D.t.main.replace("%s",D.titles[main])));pr.appendChild(link(cl(main),"btn btn--primary",D.ready[main]?D.t.card_ready:D.t.card_soon));root.appendChild(pr);

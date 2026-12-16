@@ -115,3 +115,8 @@ NV2["ar"]["useful_h"] = "قد يفيدك"
 NV2["ru"]["n"]["place"] = "Вам необходимо будет иметь действующий ВНЖ или иное право проживания в стране подачи. Подробности в чек-листе."
 NV2["en"]["n"]["place"] = "You will need a valid residence permit or other right of residence in the country of application. Details are in the checklist."
 NV2["ar"]["n"]["place"] = "ستحتاج إلى إقامة سارية أو حق إقامة آخر في بلد التقديم. التفاصيل في قائمة التحقق."
+
+NV2["ru"]["n"]["place_rel"] = "Для близкого родственника документ о праве проживания в стране подачи не требуется. Если сотрудник консульства требует его у Вас, у него нет на это оснований: сошлитесь на это."
+NV2["en"]["n"]["place_rel"] = "A close relative does not need a document on the right of residence in the country of application. If a consulate employee asks you for it, there are no grounds for that: point this out."
+NV2["ar"]["n"]["place_rel"] = "القريب المقرّب لا يحتاج إلى وثيقة حق الإقامة في بلد التقديم. إذا طلبها منك موظف القنصلية فلا أساس لذلك: أشِر إلى هذا."
+NV2["ru"]["hl_h"] = "Важно"; NV2["en"]["hl_h"] = "Important"; NV2["ar"]["hl_h"] = "مهم"
