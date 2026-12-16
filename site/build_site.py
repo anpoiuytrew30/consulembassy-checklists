@@ -295,8 +295,8 @@ def build_catalog(lang, items):
             badge = '<span class="cl-badge">%s</span>' % E(t["card_soon"])
         rows.append(
             '<li class="cl-item"><a class="cl-name" href="%s%s/">%s</a>'
-            '<span class="cl-badges"><a class="cl-badge cl-badge--ok cl-pdf" href="/checklists/pdf/%s.%s.pdf" download>PDF</a>%s</span></li>'
-            % (base(lang), slug, E(cap(e["title"][lang])), slug, lang, badge))
+            '<span class="cl-badges"><span class="cl-badge cl-badge--ok cl-pdf">PDF</span>%s</span></li>'
+            % (base(lang), slug, E(cap(e["title"][lang])), badge))
     body = '        <ul class="cl-list" id="cards">\n          %s\n        </ul>\n' % "\n          ".join(rows)
     body += ('        <div class="cl-actions"><a class="btn btn--primary" href="%s?start=catalog_%s">%s</a>'
              '<a class="btn" href="%s">%s</a></div>\n' % (BOT_LIB, lang, E(t["bot_open"]), CHANNEL, E(t["sub"])))

@@ -70,7 +70,7 @@ def build(page,l):
 <html lang="{l}" dir="{dirn}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{names}</title>{robots}
 {alts}<link rel="preconnect" href="https://fonts.googleapis.com">{fonts}<style>{css}</style><link rel="stylesheet" href="{PRE}/assets/site.css?v=1"></head><body>
 <div class="dsk" data-w="1280">{D}</div><div class="mob" data-w="390">{M}</div>
-<script src="{PRE}/assets/site.js?v=1"></script></body></html>'''
+<script src="{PRE}/assets/site.js?v=2"></script></body></html>'''
     od=OUT+PRE+path; os.makedirs(od,exist_ok=True); open(od+'/index.html','w',encoding='utf-8').write(html)
     return od
 if os.path.exists(OUT): shutil.rmtree(OUT)

@@ -34,3 +34,24 @@ var mn=document.getElementById('mn');if(mn){document.body.appendChild(mn);
  b.onclick=op;mn.querySelector('.mn__x').onclick=cl;mn.onclick=function(e){if(e.target===mn||e.target.closest('a'))cl()};
  document.addEventListener('keydown',function(e){if(e.key==='Escape')cl()})}
 })();
+
+/* карточки целиком кликабельны: если в карточке одна ссылка-кнопка, клик по любому месту карточки ведёт туда же */
+(function(){
+  function init(){
+    var cards=document.querySelectorAll('div[style*="border-radius:24px"],div[style*="border-radius: 24px"]');
+    for(var i=0;i<cards.length;i++){
+      (function(c){
+        var links=c.querySelectorAll('a[href]');
+        if(links.length!==1) return;
+        var a=links[0];
+        if(!/border-radius:\s*999px/.test(a.getAttribute('style')||'')) return;
+        c.style.cursor='pointer';
+        c.addEventListener('click',function(e){
+          if(e.target.closest('a')) return;
+          if(a.target==='_blank'){window.open(a.href,'_blank','noopener');}else{location.href=a.href;}
+        });
+      })(cards[i]);
+    }
+  }
+  if(document.readyState!=='loading') init(); else document.addEventListener('DOMContentLoaded',init);
+})();
