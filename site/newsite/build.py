@@ -35,7 +35,8 @@ def menu_html(l,page):
     M=MENU[l]; its=''
     for it in M['items']:
         href=it[1]
-        if href.startswith('#'): href=(href+'-m') if page=='main' else lp(l)+href   # на главной — якоря мобильной копии; со страницы «Виза» — на главную
+        if href=='#visa': href=vp(l)
+        elif href.startswith('#'): href=(href+'-m') if page=='main' else lp(l)+href   # на главной — якоря мобильной копии; со страницы «Виза» — на главную
         badge=f'<em class="mn__b">{it[2]}</em>' if len(it)>2 else ''
         its+=f'<a href="{href}" class="mn__i"><span>{it[0]}{badge}</span><i>›</i></a>'
     pills=''.join(f'<a href="{lp(x)}" class="mn__l{" on" if x==l else ""}" hreflang="{x}">{x.upper()}</a>' for x in LANGS)

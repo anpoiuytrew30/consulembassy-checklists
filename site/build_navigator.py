@@ -70,13 +70,18 @@ function step(){
  if(S.length===(needQ2(p)?2:1)){ask(D.t.place_t,D.t.place_o,function(k){push(k===0?"home":"res");});return;}
  result();
 }
+function checkBand(){
+ var c=el("div","cta cta--check"),t=el("div","cta__t"),b=el("div","cta__b");
+ t.appendChild(el("b","",D.t.check_btn));t.appendChild(el("span","",D.t.check_text));
+ b.appendChild(link(X.order,"btn btn--gold",D.t.order_note));c.appendChild(t);c.appendChild(b);return c;
+}
 function ul(items){var u=el("ul");items.forEach(function(x){u.appendChild(el("li","",x));});return u;}
 function result(){
  var p=S[0],q2=needQ2(p)?S[1]:null,pl=S[S.length-1];
  if(p==="other"){
   root.appendChild(el("h2","nv-q",D.t.complex_h));
   root.appendChild(el("p","",D.t.complex));
-  var b0=el("div","cl-box");b0.appendChild(el("p","",D.t.check_text));var bp0=el("p");bp0.appendChild(link(X.order,"btn btn--check",D.t.check_btn));b0.appendChild(bp0);root.appendChild(b0);
+  root.appendChild(checkBand());
   root.appendChild(el("p","",D.t.disc));nav(root,false,true);return;
  }
  var main=p==="tour"?(q2==="c13"?D.t13:"turisticheskaya-viza"):D.slugs[p];
@@ -94,8 +99,7 @@ function result(){
  var ex=el("ul");extra.forEach(function(s){var li=el("li");li.appendChild(link(cl(s),"",D.titles[s]));ex.appendChild(li);});
  var old=el("li");old.appendChild(document.createTextNode(D.t.extra_old+": "));old.appendChild(link(cl("otkaz-v-vize"),"",D.titles["otkaz-v-vize"]));ex.appendChild(old);
  root.appendChild(ex);
- var box=el("div","cl-box");box.appendChild(el("p","",D.t.check_text));
- var bp=el("p");bp.appendChild(link(X.order,"btn btn--check",D.t.check_btn));box.appendChild(bp);root.appendChild(box);
+ root.appendChild(checkBand());
  root.appendChild(el("p","",D.t.disc));
  nav(root,false,true);
 }
@@ -119,7 +123,7 @@ def build(lang):
     n2 = D2.NV2[lang]
     t2 = dict(n2); t2.pop("n")
     t2.update({k: t[k] for k in ("back", "home", "restart", "open_bot", "res_head", "main", "extra_h", "card_ready", "card_soon",
-                                 "check_btn", "check_text", "complex_h", "complex", "notes_h", "disc")})
+                                 "check_btn", "check_text", "order_note", "complex_h", "complex", "notes_h", "disc")})
     t2["notes_h"] = t["notes_h"]
     data = {"t": t2, "n2": n2["n"], "keys": D2.KEYS, "titles": titles, "ready": ready, "slugs": D2.SLUG, "t13": "turisticheskaya-viza-13-stran"}
     x = {"home": "/", "bot": BOT % lang, "cl": B.base(lang),

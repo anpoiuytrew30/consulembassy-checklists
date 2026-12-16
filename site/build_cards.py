@@ -303,10 +303,10 @@ def build_store(lang, c):
             '          <p style="color:var(--muted);font-size:13px;margin:0">%s</p>\n'
             '          <p id="cx-err" style="display:none;color:#b3261e;margin:10px 0 0"></p></div>\n'
             '        <h2>%s</h2><ul>%s</ul>\n'
-            '        <div class="cl-box"><h2>%s</h2><p>%s</p><p><a class="btn btn--check" href="%s">%s</a></p></div>\n'
+            '        <div class="cta cta--check"><div class="cta__t"><b>%s</b><span>%s</span></div><div class="cta__b"><a class="btn btn--gold" href="%s">%s</a></div></div>\n'
             % (E(x["buy_h"]), E(x["price"]), E(x["pdf"](c["pages"][lang])), E(x["edition"]),
                E(x["lang_h"]), langs_html, E(x["contact_ph"]), E(x["contact_note"]), E(x["pay_h"]), E(x["pay_ru"]), E(x["pay_intl"]), E(x["price_note"]), E(x["after"]),
-               E(x["inside_h"]), inside, E(x["free_check"]), E(x["free_check_t"]), bs.SIT_URL % lang, E(x["free_check"])))
+               E(x["inside_h"]), inside, E(x["free_check"]), E(x["free_check_t"]), bs.SIT_URL % lang, E(bs.ORDERB[lang])))
         extra = popup_html(lang) + store_js(slug, lang, True)
     else:
         tg = "%s?start=notify_%s_%s" % (bs.BOT_LIB, slug, lang)

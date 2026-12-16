@@ -99,13 +99,13 @@ def build(lang):
     alts = {l: path(l) for l in B.LANGS}
     body = ('        <h2>%s</h2>\n        %s\n        <h2>%s</h2>\n        <ol>%s</ol>\n'
             '        <h2>%s</h2>\n        %s\n        <h2>%s</h2>\n        %s\n'
-            '        <p class="cl-actions"><a class="btn btn--check" href="%s">%s</a> '
-            '<a class="btn" href="%s">%s</a></p>\n'
+            '        <div class="cta cta--check"><div class="cta__t"><b>%s</b><span>%s</span></div><div class="cta__b"><a class="btn btn--gold" href="%s">%s</a> '
+            '<a class="btn btn--ghost" href="%s">%s</a></div></div>\n'
             '        <div class="cl-box"><h2>%s</h2><p>%s</p></div>\n') % (
         E(p["who_h"]), li(p["who"]), E(p["how_h"]),
         "".join("<li>%s</li>" % E(x) for x in p["how"]),
         E(p["get_h"]), li(p["get"]), E(p["price_h"]), li(p["price"]),
-        E(ORDER_URL % lang), E(p["cta"]), E(p["free_url"]), E(p["free"]),
+        E(p["h1"]), E(p["lede"]), E(ORDER_URL % lang), E(p["cta"]), E(p["free_url"]), E(p["free"]),
         E(p["note_h"]), p["note"])
     html = B.page(lang, p["title"], p["desc"], path(lang), alts, p["h1"], p["lede"], body)
     html = re.sub(r'\s*<nav class="breadcrumbs breadcrumbs--bottom">.*?</nav>', "", html, flags=re.S)

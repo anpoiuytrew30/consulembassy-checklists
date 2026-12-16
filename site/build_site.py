@@ -27,6 +27,10 @@ BOT_LIB = "https://t.me/Consul3_bot"
 SIT_URL = SITE + "/anketa.html?service=situation_check&utm_source=checklist&utm_medium=button&lang=%s"
 BOT_MAIN = "https://t.me/Consul111bot"
 CHANNEL = "https://t.me/consulembassy"
+ORDERB = {"ru": "Заказать проверку", "en": "Order a review", "ar": "اطلب الفحص"}
+ASKB = {"ru": ("Остались вопросы по Вашей ситуации?", "Напишите консулу, он подскажет, что делать дальше", "✍ Написать консулу"),
+        "en": ("Still have questions about your situation?", "Write to the consul and he will tell you what to do next", "✍ Write to the consul"),
+        "ar": ("هل بقيت لديك أسئلة عن وضعك؟", "اكتب إلى القنصل وسيخبرك بما يجب فعله بعد ذلك", "✍ اكتب إلى القنصل")}
 
 T = {
  "ru": dict(dir="ltr", locale="ru_RU", home="Главная", blog="Блог", cl="Чек-листы", nv="Какая виза нужна?", nvp="/navigator/", rc="Маршрутные карты", rcp="/r/cards/",
@@ -231,7 +235,7 @@ def page_new(lang, title, desc, canon_path, alt_tags, langbar, h1, lede, body, b
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=Caveat:wght@700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{PRE}/assets/pages.css?v=1">
+<link rel="stylesheet" href="{PRE}/assets/pages.css?v=20261216b">
 {extra_head}
 </head>
 <body class="np">
@@ -251,6 +255,7 @@ def page_new(lang, title, desc, canon_path, alt_tags, langbar, h1, lede, body, b
     <article class="article"><div class="article__body">
 {body}
     </div></article>
+    <div class="cta cta--ask"><div class="cta__t"><b>{E(ASKB[lang][0])}</b><span>{E(ASKB[lang][1])}</span></div><div class="cta__b"><a class="btn btn--gold" href="https://t.me/Consul3_bot?start=consul">{E(ASKB[lang][2])}</a></div></div>
     <nav class="breadcrumbs breadcrumbs--bottom"><a href="{back_href}">&larr; {E(back_label)}</a></nav>
   </main>
   <footer class="np__foot">
@@ -316,13 +321,13 @@ def build_topic(lang, e):
         '        <h2>%s</h2>\n        <ul>%s</ul>\n'
         '        <div class="cl-box"><h2>%s</h2><p>%s</p>'
         '<p><a class="btn btn--primary" href="%s%s%s">%s</a></p></div>\n'
-        '        <div class="cl-box"><h2>%s</h2><p>%s</p>'
-        '<p><a class="btn btn--check" href="%s">%s</a> <a class="btn" href="%s">%s</a></p></div>\n'
+        '        <div class="cta cta--check"><div class="cta__t"><b>%s</b><span>%s</span></div>'
+        '<div class="cta__b"><a class="btn btn--gold" href="%s">%s</a></div></div>\n'
         % (pdf, E(t["dl"]), BOT_LIB, slug, lang, E(t["bot_open"]), E(t["pdf_note"]),
            E(t["inside"]), inside,
            E(t["card_h"]), E(t["card_text_live"] if slug in CARD_LIVE else (t["card_text_ready"] if ready else t["card_text_soon"])),
            card_href, "", "", E(t["card_btn_live"] if slug in CARD_LIVE else (t["notify_ready"] if ready else t["notify"])),
-           E(t["check_h"]), E(t["check_text"]), SIT_URL % lang, E(t["check_btn"]), CHANNEL, E(t["sub"])))
+           E(t["check_btn"]), E(t["check_text"]), SIT_URL % lang, E(ORDERB[lang])))
     alts = {l: base(l) + slug + "/" for l in LANGS}
     return page(lang, "%s — %s" % (title, t["cl"]), "%s. %s" % (title, t["cat_lede"]),
                 base(lang) + slug + "/", alts, title, t["cat_lede"], body)
