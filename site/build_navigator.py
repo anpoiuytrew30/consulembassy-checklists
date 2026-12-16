@@ -9,6 +9,22 @@ E = B.E
 BOT = "https://t.me/Consul3_bot?start=navigator_%s"
 PROVERKA = {"ru": "/proverka/", "en": "/proverka/en/", "ar": "/proverka/ar/"}
 
+NVCSS = """        <style>
+        .nv-step{display:inline-block;margin:0 0 10px;padding:4px 14px;border-radius:999px;background:#c9a85c;color:#10285c;font-weight:700;font-size:14px}
+        .nv-q{font-size:30px;line-height:1.2;color:#10285c;margin:4px 0 14px}
+        .nv-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 8px}
+        .nv-opts .btn{width:100%%;min-height:56px;justify-content:flex-start;text-align:start;border-radius:16px;padding:12px 18px;line-height:1.25}
+        .nv-opts .btn:hover{border-color:#c9a85c;background:#fbf6ea}
+        .nv-nav{margin-top:26px;padding-top:18px;border-top:1px solid #d8deec;display:flex;flex-wrap:wrap;gap:12px}
+        .nv-nav .btn{color:#fff!important;border-color:transparent}
+        .nv-back{background:#1b4388!important}.nv-home{background:#1f6b4f!important}.nv-tg{background:#229ed9!important}
+        .nv-nav .btn:hover{filter:brightness(1.1)}
+        .btn--check{background:#5c1a28!important;color:#fff!important;border-color:#5c1a28!important}
+        .btn--check:hover{background:#7a2436!important}
+        @media(max-width:700px){.nv-opts{grid-template-columns:1fr}.nv-q{font-size:24px}}
+        </style>
+"""
+
 JS = r"""
 (function(){
 var D=__DATA__, X=__X__, root=document.getElementById("nv"), a=[];
@@ -34,20 +50,24 @@ function resolve(a){
 window.__nvResolve=resolve;
 function btn(txt,fn,cls){var b=el("button","btn"+(cls?" "+cls:""),txt);b.type="button";b.onclick=fn;return b;}
 function nav(box){
- var row=el("p","cl-actions");
- if(a.length>0&&a.length<5){row.appendChild(btn(D.t.back,function(){a.pop();draw();}));}
- if(a.length>=5){row.appendChild(btn(D.t.restart,function(){a=[];draw();}));}
- row.appendChild(link(X.home,"btn",D.t.home));
+ var row=el("p","cl-actions nv-nav");
+ if(a.length>0&&a.length<5){row.appendChild(btn(D.t.back,function(){a.pop();draw();},"nv-back"));}
+ if(a.length>=5){row.appendChild(btn(D.t.restart,function(){a=[];draw();},"nv-back"));}
+ row.appendChild(link(X.home,"btn nv-home",D.t.home));
+ row.appendChild(link(X.bot,"btn nv-tg",D.t.open_bot));
  box.appendChild(row);
 }
+var ORD=[1,2,0,3,4,5];
 function question(){
  var n=a.length,q=D.t.q[n];
- root.appendChild(el("p","",D.t.step.replace("%d",n+1)));
- root.appendChild(el("h2","",q.t));
+ root.appendChild(el("p","nv-step",D.t.step.replace("%d",n+1)));
+ root.appendChild(el("h2","nv-q",q.t));
  if(n===0){root.appendChild(el("p","",D.t.intro));}
  if(q.hint){root.appendChild(el("p","",q.hint));}
- var box=el("div","cl-list");
- q.o.forEach(function(o,k){var li=el("div");li.appendChild(btn(o,function(){a.push(k);draw();}));box.appendChild(li);});
+ var box=el("div","nv-opts");
+ var idx=q.o.map(function(o,k){return k;});
+ if(n===2&&q.o.length===6){idx=ORD;}
+ idx.forEach(function(k){box.appendChild(btn(q.o[k],function(){a.push(k);draw();},"nv-opt"));});
  root.appendChild(box);
  nav(root);
 }
@@ -82,7 +102,7 @@ function result(){
  }
  var box=el("div","cl-box");
  box.appendChild(el("p","",t.check_text));
- var bp=el("p");bp.appendChild(link(X.order,"btn btn--primary",t.check_btn));
+ var bp=el("p");bp.appendChild(link(X.order,"btn btn--check",t.check_btn));
  box.appendChild(bp);root.appendChild(box);
  root.appendChild(el("p","",t.disc));
  nav(root);
@@ -103,22 +123,21 @@ def build(lang):
     titles = {s: B.cap(by[s]["title"][lang]) for s in by}
     ready = {s: by[s].get("card", {}).get("status") == "ready" for s in by}
     t = D.NV[lang]
-    data = {"t": {k: v for k, v in t.items() if k in ("intro", "step", "back", "home", "restart", "q", "res_head", "main",
+    data = {"t": {k: v for k, v in t.items() if k in ("intro", "step", "back", "home", "restart", "open_bot", "q", "res_head", "main",
                                                       "extra_h", "card_ready", "card_soon", "check_btn", "check_text",
                                                       "complex_h", "complex", "notes_h", "notes", "disc")},
             "titles": titles, "ready": ready,
             "slugs": {str(k): v for k, v in D.SLUG_BY_PURPOSE.items()}}
-    x = {"home": "/", "cl": B.base(lang),
+    x = {"home": "/", "bot": BOT % lang, "cl": B.base(lang),
          "order": B.SITE + "/anketa.html?service=situation_check&utm_source=navigator&utm_medium=button&lang=" + lang}
     js = JS.replace("__DATA__", json.dumps(data, ensure_ascii=False)).replace("__X__", json.dumps(x, ensure_ascii=False))
     title = "%s — %s" % (t["title"], B.T[lang]["logo"])
     desc = t["intro"]
     alts = {l: path(l) for l in B.LANGS}
-    body = ('        <div id="nv"></div>\n'
+    body = (NVCSS + '        <div id="nv"></div>\n'
             '        <noscript><p><a href="%s">%s</a></p></noscript>\n'
-            '        <p class="cl-actions"><a class="btn" href="%s">%s</a> <a class="btn" href="%s">%s</a></p>\n'
             '        <script>%s</script>\n') % (
-        E(B.base(lang)), E(t["open_catalog"]), E(BOT % lang), E(t["open_bot"]), E(B.base(lang)), E(t["open_catalog"]), js)
+        E(B.base(lang)), E(t["open_catalog"]), js)
     html = B.page(lang, title, desc, path(lang), alts, t["title"], desc, body)
     html = re.sub(r'\s*<nav class="breadcrumbs breadcrumbs--bottom">.*?</nav>', "", html, flags=re.S)
     return html

@@ -317,7 +317,7 @@ def build_topic(lang, e):
         '        <div class="cl-box"><h2>%s</h2><p>%s</p>'
         '<p><a class="btn btn--primary" href="%s%s%s">%s</a></p></div>\n'
         '        <div class="cl-box"><h2>%s</h2><p>%s</p>'
-        '<p><a class="btn" href="%s">%s</a> <a class="btn" href="%s">%s</a></p></div>\n'
+        '<p><a class="btn btn--check" href="%s">%s</a> <a class="btn" href="%s">%s</a></p></div>\n'
         % (pdf, E(t["dl"]), BOT_LIB, slug, lang, E(t["bot_open"]), E(t["pdf_note"]),
            E(t["inside"]), inside,
            E(t["card_h"]), E(t["card_text_live"] if slug in CARD_LIVE else (t["card_text_ready"] if ready else t["card_text_soon"])),

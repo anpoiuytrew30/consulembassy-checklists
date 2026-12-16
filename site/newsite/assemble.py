@@ -62,3 +62,25 @@ for dp,_,fs in os.walk(OUT):
                 if q.endswith('/'): q+='index.html'
                 if not os.path.exists(q): bad.add(h)
 print('внутренних ссылок',tot,'битых',len(bad),sorted(bad)[:25])
+
+# --- скрины карт на страницах магазина карт ---
+COVER={'ru':{'turisticheskaya-viza':'2b7c6207','viza-rodstvenniku':'75e04e4a','delovaya-viza':'88794972','turisticheskaya-viza-13-stran':'b6f6627e','rabochaya-viza':'cec055fb','chastnaya-viza':'f72c6bca'},
+ 'en':{'viza-rodstvenniku':'0f21c577','chastnaya-viza':'3578770f','turisticheskaya-viza-13-stran':'59680ad1','turisticheskaya-viza':'92473e59','delovaya-viza':'b0113238','rabochaya-viza':'c9854138'},
+ 'ar':{'chastnaya-viza':'4036bcc8','viza-rodstvenniku':'4450eacc','delovaya-viza':'6783f7c5','turisticheskaya-viza-13-stran':'7d334950','turisticheskaya-viza':'acebbaa6','rabochaya-viza':'c68b1273'}}
+INSIDE={'ru':['8deb7db3','b9cd3a9f','10fac805'],'en':['fdff4158','4ff70df2','ea1d1cb5'],'ar':['ef0c8bf4','2e5dcf5b','cc93ca78']}
+ALT={'ru':('Обложка маршрутной карты','Страница карты'),'en':('Route card cover','Route card page'),'ar':('غلاف بطاقة المسار','صفحة من البطاقة')}
+FULL={}
+for _p in os.listdir(OUT+'/assets/img'):
+    FULL[_p[:8]]=_p
+cnt=0
+for lang in ('ru','en','ar'):
+    for slug,cv in COVER[lang].items():
+        f=OUT+('/r/%s/'%slug if lang=='ru' else '/r/%s/%s/'%(lang,slug))+'index.html'
+        if not os.path.exists(f): print('NOCARD',f); continue
+        t=open(f,encoding='utf-8').read()
+        mark='<div class="cl-box" id="cx-buy">'
+        if mark not in t or 'mapshots' in t: continue
+        im=lambda k,a:'<img src="%s/assets/img/%s" alt="%s" loading="lazy">'%(PRE,FULL[k],a)
+        g='<div class="mapshots"><div class="mapshots__cover">%s</div><div class="mapshots__in">%s</div></div>\n        '%(im(cv,ALT[lang][0]),''.join(im(k,ALT[lang][1]) for k in INSIDE[lang]))
+        open(f,'w',encoding='utf-8').write(t.replace(mark,g+mark,1)); cnt+=1
+print('gallery pages',cnt)

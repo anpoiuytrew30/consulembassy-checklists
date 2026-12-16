@@ -99,7 +99,7 @@ def build(lang):
     alts = {l: path(l) for l in B.LANGS}
     body = ('        <h2>%s</h2>\n        %s\n        <h2>%s</h2>\n        <ol>%s</ol>\n'
             '        <h2>%s</h2>\n        %s\n        <h2>%s</h2>\n        %s\n'
-            '        <p class="cl-actions"><a class="btn btn--primary" href="%s">%s</a> '
+            '        <p class="cl-actions"><a class="btn btn--check" href="%s">%s</a> '
             '<a class="btn" href="%s">%s</a></p>\n'
             '        <div class="cl-box"><h2>%s</h2><p>%s</p></div>\n') % (
         E(p["who_h"]), li(p["who"]), E(p["how_h"]),
