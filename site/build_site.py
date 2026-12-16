@@ -16,6 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.environ.get("OUT", "/var/www/consulembassy")
 SITE = "https://consulembassy.ru"
+PRE = os.environ.get("NEWPRE", "")   # непустой => новое оформление для пробной папки (например /new-home)
 CH = OUT + "/checklists"
 ORDER = ["viza-v-rossiyu", "pasport-dlya-vizy", "foto-na-vizu", "vizovaya-anketa",
          "otkaz-v-vize", "turisticheskaya-viza", "turisticheskaya-viza-13-stran",
@@ -104,7 +105,23 @@ def utm(lang, slug):
     return "?utm_source=checklist&utm_medium=qr&utm_campaign=%s&utm_content=%s" % (slug, lang)
 
 
+def rewrite(text, lang="ru"):
+    """Для пробной папки: внутренние ссылки ведут на пробные страницы, а не на живой сайт."""
+    import re
+    if not PRE:
+        return text
+    text = re.sub(r'(["\'=(])/(checklists|r|navigator|proverka|reviews|support)/(?!pdf/)', lambda m: m.group(1) + PRE + "/" + m.group(2) + "/", text)
+    blog = {"ru": "ru", "en": "en", "ar": "ar"}.get(lang, "ru")
+    text = text.replace('href="/blog/"', 'href="%s/blog/%s/"' % (PRE, blog))
+    text = text.replace('href="/"', 'href="%s/%s"' % (PRE, "" if lang == "ru" else lang + "/"))
+    return text
+
+
 def write(path, text):
+    if PRE:
+        import re
+        m = re.search(r'<html lang="(ru|en|ar)"', text)
+        text = rewrite(text, m.group(1) if m else "ru")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         f.write(text)
@@ -116,6 +133,8 @@ def page(lang, title, desc, canon_path, alts, h1, lede, body, meta_kind="website
     alt_tags = "\n".join('<link rel="alternate" hreflang="%s" href="%s%s">' % (l, SITE, p) for l, p in alts.items())
     langbar = " · ".join('<a href="%s" hreflang="%s" lang="%s">%s</a>' % (p, l, l, t["lang_names"][l])
                           for l, p in alts.items() if l != lang)
+    if PRE:
+        return page_new(lang, title, desc, canon_path, alt_tags, langbar, h1, lede, body, back_href, back_label, extra_head, extra_body)
     return f"""<!DOCTYPE html>
 <html lang="{lang}" dir="{t['dir']}">
 <head>
@@ -192,6 +211,54 @@ a.cl-badge{{text-decoration:none;display:inline-flex;align-items:center;min-heig
     <p><a href="{'/offer-en.html' if lang == 'en' else '/offer.html'}">{E(t['offer'])}</a> · <a href="/privacy.html">{E(t['privacy'])}</a> · <a href="{FB[lang][0]}">{E(FB[lang][1])}</a> · <a href="{FB[lang][2]}">{E(FB[lang][3])}</a></p>
   </footer>
 </div>
+{extra_body}
+</body>
+</html>
+"""
+
+
+def page_new(lang, title, desc, canon_path, alt_tags, langbar, h1, lede, body, back_href, back_label, extra_head, extra_body):
+    t = T[lang]
+    home = PRE + ("/" if lang == "ru" else "/%s/" % lang)
+    nav_items = [(home, t["home"]), (PRE + "/blog/" + lang + "/", t["blog"]), (PRE + base(lang), t["cl"]), (PRE + t["nvp"], t["nv"]), (PRE + t["rcp"], t["rc"])]
+    nav = "".join('<a href="%s"%s>%s</a>' % (h, ' class="on"' if h.rstrip("/") == (PRE + canon_path).rstrip("/") else "", E(n)) for h, n in nav_items)
+    return f"""<!DOCTYPE html>
+<html lang="{lang}" dir="{t['dir']}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>{E(title)}</title>
+<meta name="description" content="{E(desc)}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=Caveat:wght@700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{PRE}/assets/pages.css?v=1">
+{extra_head}
+</head>
+<body class="np">
+<a href="#top" class="skip-link">{E(t['skip'])}</a>
+<div class="np__wrap" id="top">
+  <header class="np__hero">
+    <div class="np__bar">
+      <a href="{home}" class="np__logo"><img src="{PRE}/assets/img/baa8be0306076d689db024ea1250786f.jpg" alt="Consulembassy" width="48" height="48"><span>{E(t['logo'])}</span></a>
+      <nav class="np__nav">{nav}</nav>
+      <a class="np__cta" href="https://t.me/Consul3_bot?start=consul">{'✍ Написать консулу' if lang=='ru' else ('✍ Write to the consul' if lang=='en' else '✍ اكتب إلى القنصل')}</a>
+    </div>
+    <p class="np__langs">{E(t['lang_other'])} {langbar}</p>
+    <h1>{E(h1)}</h1>
+    <p class="np__lede">{E(lede)}</p>
+  </header>
+  <main class="np__main">
+    <article class="article"><div class="article__body">
+{body}
+    </div></article>
+    <nav class="breadcrumbs breadcrumbs--bottom"><a href="{back_href}">&larr; {E(back_label)}</a></nav>
+  </main>
+  <footer class="np__foot">
+    <p>{E(t['foot1'])}</p>
+    <p><a href="{'/offer-en.html' if lang == 'en' else '/offer.html'}">{E(t['offer'])}</a> · <a href="/privacy.html">{E(t['privacy'])}</a> · <a href="{FB[lang][0]}">{E(FB[lang][1])}</a> · <a href="{FB[lang][2]}">{E(FB[lang][3])}</a></p>
+  </footer>
+</div>
+<script src="{PRE}/assets/site.js?v=1"></script>
 {extra_body}
 </body>
 </html>
