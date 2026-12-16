@@ -221,3 +221,24 @@ for _l, _d in {
  }
 }.items():
     NV2[_l].update(_d)
+
+# Правки 16.12 (20:35): название визы одной строкой с кратностью; туризм без вопроса о сроке
+_ADJ = {
+ "ru": {"tour": "туристическая", "private": "частная", "biz": "деловая", "work": "рабочая", "study": "учебная", "hum": "гуманитарная"},
+ "en": {"tour": "tourist", "private": "private", "biz": "business", "work": "work", "study": "study", "hum": "humanitarian"},
+ "ar": {"tour": "سياحية", "private": "خاصة", "biz": "عمل تجاري", "work": "عمل", "study": "دراسية", "hum": "إنسانية"},
+}
+_ENT = {"ru": ["однократная", "двукратная", "многократная"], "en": ["single-entry", "double-entry", "multiple-entry"],
+        "ar": ["بدخول مرة واحدة", "بدخولين", "متعددة الدخول"]}
+NV2["ru"]["title_fmt"] = "Обыкновенная %a %e виза"
+NV2["en"]["title_fmt"] = "Ordinary %e %a visa"
+NV2["ar"]["title_fmt"] = "تأشيرة %a عادية %e"
+for _l in ("ru", "en", "ar"):
+    NV2[_l]["adj"] = _ADJ[_l]
+    NV2[_l]["ent_adj"] = _ENT[_l]
+NV2["ru"]["long"] = "Вы планируете остаться больше 3 месяцев: на такой срок выдаётся только многократная виза. Подробности в чек-листе."
+NV2["en"]["long"] = "You plan to stay for more than 3 months: only a multiple-entry visa is issued for such a period. Details are in the checklist."
+NV2["ar"]["long"] = "تخطط للبقاء أكثر من 3 أشهر: لهذه المدة تُصدر تأشيرة متعددة الدخول فقط. التفاصيل في قائمة التحقق."
+NV2["ru"]["tour_multi"] = "Многократная туристическая виза выдаётся на срок до 6 месяцев; находиться в России по ней можно не более 90 дней из каждых 180. Однократная и двукратная выдаются на срок до 3 месяцев."
+NV2["en"]["tour_multi"] = "A multiple-entry tourist visa is issued for up to 6 months; you may stay in Russia on it for no more than 90 days in any 180. Single- and double-entry visas are issued for up to 3 months."
+NV2["ar"]["tour_multi"] = "تُصدر التأشيرة السياحية المتعددة الدخول لمدة تصل إلى 6 أشهر، ولا يجوز البقاء في روسيا بموجبها أكثر من 90 يومًا من كل 180 يومًا. أما التأشيرة بدخول مرة واحدة أو مرتين فتُصدر لمدة تصل إلى 3 أشهر."

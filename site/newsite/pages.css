@@ -78,15 +78,15 @@ a.cl-badge{text-decoration:none;display:inline-flex;align-items:center;min-heigh
 
 /* карта: форма слева, обложка и веер справа */
 .buy__vis{order:2}
-.buy{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;align-items:center;margin:0 0 26px}
+.buy{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:28px;align-items:center;margin:0 0 26px}
 .buy .cl-box{margin:0}
-.buyvis{position:relative;width:360px;height:330px;margin:0 auto}
+.buyvis{position:relative;width:440px;height:410px;margin:0 auto}
 .buyvis img{position:absolute;display:block;height:auto;border-radius:7px}
-.buyvis__c{width:196px;right:0;top:0;z-index:3;box-shadow:0 18px 36px rgba(16,40,92,.4);border-radius:10px!important}
-.buyvis__p{width:140px;border:3px solid #fff;box-shadow:0 10px 24px rgba(16,40,92,.3)}
-.buyvis .p1{left:0;top:96px;transform:rotate(-9deg);z-index:1}.buyvis .p3{left:70px;top:150px;transform:rotate(8deg);z-index:1}.buyvis .p2{left:36px;top:60px;z-index:2}
+.buyvis__c{width:244px;right:0;top:0;z-index:3;box-shadow:0 18px 36px rgba(16,40,92,.4);border-radius:10px!important}
+.buyvis__p{width:172px;border:3px solid #fff;box-shadow:0 10px 24px rgba(16,40,92,.3)}
+.buyvis .p1{left:0;top:118px;transform:rotate(-9deg);z-index:1}.buyvis .p3{left:86px;top:186px;transform:rotate(8deg);z-index:1}.buyvis .p2{left:44px;top:74px;z-index:2}
 @media(max-width:900px){.buy{grid-template-columns:1fr}.buy__vis{order:-1}}
-@media(max-width:420px){.buyvis{transform:scale(.9);transform-origin:top center;height:300px;margin-bottom:-10px}}
+@media(max-width:480px){.buyvis{transform:scale(.8);transform-origin:top center;height:340px;margin-bottom:-60px}}
 /* страница чек-листа: что внутри слева, загрузка справа */
 .cl-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:26px;align-items:start;margin:0 0 26px}
 .cl-in{background:#f4efe6;border:1px solid #e8dfcb;border-radius:20px;padding:22px 26px}
@@ -100,3 +100,8 @@ a.cl-badge{text-decoration:none;display:inline-flex;align-items:center;min-heigh
 .cl-dl .btn{width:100%}.cl-dl .btn--primary{background:#c9a85c!important;color:#10285c!important;border-color:#c9a85c!important}
 .cl-dl .btn:not(.btn--primary){background:transparent;color:#fff!important;border-color:rgba(255,255,255,.7)}
 @media(max-width:900px){.cl-grid{grid-template-columns:1fr}.cl-dl{position:static;order:-1}.cl-in__list{grid-template-columns:1fr}}
+
+/* плашки целиком кликабельны: ссылка первой кнопки растягивается на всю плашку */
+.cta{position:relative}
+.cta__b a:first-child::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.cta{cursor:pointer}
