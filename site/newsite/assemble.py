@@ -10,7 +10,7 @@ shutil.rmtree(OUT+'/checklists/pdf',ignore_errors=True)
 # главная и «Виза»
 subprocess.run([sys.executable,'build.py',PRE],check=True,capture_output=True)
 shutil.copytree('out'+PRE,OUT,dirs_exist_ok=True)
-for f in ['pages.css']: shutil.copy(f,OUT+'/assets/'+f)
+for f in ['pages.css','globe.svg']: shutil.copy(f,OUT+'/assets/'+f)
 print('files',sum(len(f) for _,_,f in os.walk(OUT)))
 
 # --- блог в новом виде кладём внутрь пробной папки и переводим ссылки на пробные страницы ---

@@ -105,3 +105,6 @@ a.cl-badge{text-decoration:none;display:inline-flex;align-items:center;min-heigh
 .cta{position:relative}
 .cta__b a:first-child::after{content:"";position:absolute;inset:0;border-radius:inherit}
 .cta{cursor:pointer}
+
+.np__globe{position:absolute;inset-inline-end:60px;top:96px;width:180px;height:180px;z-index:1;pointer-events:none}
+@media(max-width:900px){.np__globe{display:none}}

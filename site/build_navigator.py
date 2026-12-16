@@ -43,8 +43,9 @@ var KEYS=D.keys, N=D.n2;
 // шаги: S = [ключ цели, ответ2 (если есть), место]
 function needQ2(p){return p==="tour"||p==="biz"||p==="work"||p==="study"||p==="hum"||p==="rel";}
 function F(){var g=S[0];if(g===undefined)return [];if(g==="tour")return ["tour"].concat(S.slice(1));return S.slice(1);}
-function elig(p){return p==="tour"||p==="rel"||p==="guest"||p==="biz"||p==="work"||p==="study"||p==="hum";}
-function total(){var g=S[0],f=F();if(g===undefined||f.length===0)return "3–5";var p=f[0];if(p==="other")return 2;var b0=needQ2(p)?2:1,n=(g==="tour"?1:2)+(needQ2(p)?1:0)+1;if(elig(p)){n+=1;var e=f[b0];if(p!=="tour"&&e!==2)n+=1;}return n;}
+function elig(p){return p==="tour"||p==="rel"||p==="guest"||p==="biz"||p==="work"||p==="hum";}
+function askStay(p){return p==="rel"||p==="guest"||p==="work";}
+function total(){var g=S[0],f=F();if(g===undefined||f.length===0)return "3–5";var p=f[0];if(p==="other")return 2;var b0=needQ2(p)?2:1,n=(g==="tour"?1:2)+(needQ2(p)?1:0)+1;if(elig(p)){n+=1;var e=f[b0];if(askStay(p)&&e!==2)n+=1;}return n;}
 function nav(box,first,last){
  var row=el("p","cl-actions nv-nav");
  if(S.length>0&&!last){row.appendChild(btn(D.t.back,function(){S.pop();draw();},"nv-back"));}
@@ -80,8 +81,8 @@ function step(){
  }
  var b0=needQ2(p)?2:1;
  if(elig(p)&&f.length===b0){ask(D.t.ent_t,D.t.ent_o,function(k){push(k);});return;}
- if(elig(p)&&p!=="tour"&&f[b0]!==2&&f.length===b0+1){ask(f[b0]>0?D.t.stay_tn:D.t.stay_t1,D.t.stay_o,function(k){push(k);});return;}
- if(f.length===b0+(elig(p)?(p!=="tour"&&f[b0]!==2?2:1):0)){ask(D.t.place_t,D.t.place_o,function(k){push(k===0?"home":"res");});return;}
+ if(elig(p)&&askStay(p)&&f[b0]!==2&&f.length===b0+1){ask(f[b0]>0?D.t.stay_tn:D.t.stay_t1,D.t.stay_o,function(k){push(k);});return;}
+ if(f.length===b0+(elig(p)?(askStay(p)&&f[b0]!==2?2:1):0)){ask(D.t.place_t,D.t.place_o,function(k){push(k===0?"home":"res");});return;}
  result();
 }
 function checkBand(){
@@ -91,7 +92,8 @@ function checkBand(){
 }
 function ul(items){var u=el("ul");items.forEach(function(x){u.appendChild(el("li","",x));});return u;}
 function result(){
- var f=F(),p=f[0],q2=needQ2(p)?f[1]:null,pl=f[f.length-1],b0=needQ2(p)?2:1,ent=elig(p)?f[b0]:null,stay=(elig(p)&&p!=="tour"&&f[b0]!==2)?f[b0+1]:null;
+ var f=F(),p=f[0],q2=needQ2(p)?f[1]:null,pl=f[f.length-1],b0=needQ2(p)?2:1,ent=elig(p)?f[b0]:null,stay=(elig(p)&&askStay(p)&&f[b0]!==2)?f[b0+1]:null;
+ if(p==="study")ent=0;
  if(ent!==null&&(stay===1))ent=2;
  if(p==="other"){
   root.appendChild(el("h2","nv-q",D.t.complex_h));
@@ -106,8 +108,11 @@ function result(){
  extra.push("pasport-dlya-vizy","foto-na-vizu","vizovaya-anketa");
  if(q2==="no"){notes.push(p==="rel"?"rel_no":"inv_no");}
  if(p==="rvp"){notes.push("rvp");}
- if(stay===1){notes.push("long");}
+ if(stay===1&&p!=="guest"){notes.push("long");}
  if(p==="tour"&&ent===2){notes.push("tour_multi");}
+ if((p==="biz"||p==="hum")&&ent===2){notes.push("multi_year");}
+ if(p==="guest"&&ent===2){notes.push("guest_note");}
+ if(p==="study"){notes.push("study_note");}
  if(pl==="res"){if(p==="rel"){hl=N.place_rel;}else{notes.push("place");}}
  var rc=el("div","nv-res");rc.appendChild(el("span","nv-res__lead",D.t.res_lead));rc.appendChild(el("b","nv-res__t",tk?D.t.title_fmt.replace("%a",D.t.adj[tk]).replace("%e",D.t.ent_adj[ent]):D.titles[main]));;root.appendChild(rc);
  if(hl){var hb=el("div","nv-hl");hb.appendChild(el("b","",D.t.hl_h));hb.appendChild(el("p","",hl));root.appendChild(hb);}
@@ -143,6 +148,7 @@ def build(lang):
                                  "check_btn", "check_text", "order_note", "complex_h", "complex", "notes_h", "disc")})
     t2["notes_h"] = t["notes_h"]
     n2["n"]["long"] = n2["long"]; n2["n"]["tour_multi"] = n2["tour_multi"]
+    for k_ in ("multi_year", "guest_note", "study_note"): n2["n"][k_] = n2[k_]
     data = {"t": t2, "n2": n2["n"], "gkeys": D2.GKEYS, "keys": D2.KEYS, "titles": titles, "ready": ready, "slugs": D2.SLUG, "t13": "turisticheskaya-viza-13-stran"}
     x = {"home": "/", "bot": BOT % lang, "cl": B.base(lang),
          "order": B.SITE + "/anketa.html?service=situation_check&utm_source=navigator&utm_medium=button&lang=" + lang}
@@ -156,6 +162,7 @@ def build(lang):
         E(B.base(lang)), E(t["open_catalog"]), js)
     html = B.page(lang, title, desc, path(lang), alts, t["title"], desc, body)
     html = re.sub(r'\s*<nav class="breadcrumbs breadcrumbs--bottom">.*?</nav>', "", html, flags=re.S)
+    html = html.replace('<header class="np__hero">', '<header class="np__hero"><img class="np__globe" src="%s/assets/globe.svg" alt="">' % B.PRE, 1)
     return html
 
 
