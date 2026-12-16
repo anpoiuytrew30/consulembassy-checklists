@@ -10,6 +10,8 @@ BOT = "https://t.me/Consul3_bot?start=navigator_%s"
 PROVERKA = {"ru": "/proverka/", "en": "/proverka/en/", "ar": "/proverka/ar/"}
 
 NVCSS = """        <style>
+        #nv{background:#f6f1e7;border-radius:22px;padding:26px 30px}
+        .nv-opts .btn{background:#fff}
         .nv-step{display:inline-block;margin:0 0 10px;padding:4px 14px;border-radius:999px;background:#c9a85c;color:#10285c;font-weight:700;font-size:14px}
         .nv-res{background:linear-gradient(135deg,#f6e8bf,#ead08a);border-radius:22px;padding:26px 30px;margin:4px 0 18px;display:flex;flex-direction:column;gap:8px;border-inline-start:8px solid #10285c;box-shadow:0 8px 22px rgba(201,168,92,.3)}
         .nv-res__lead{color:#5c1a28;font-weight:700;font-size:16px}
