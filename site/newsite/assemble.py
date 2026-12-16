@@ -81,6 +81,9 @@ for lang in ('ru','en','ar'):
         mark='<div class="cl-box" id="cx-buy">'
         if mark not in t or 'mapshots' in t: continue
         im=lambda k,a:'<img src="%s/assets/img/%s" alt="%s" loading="lazy">'%(PRE,FULL[k],a)
-        g='<div class="mapshots"><div class="mapshots__cover">%s</div><div class="mapshots__in">%s</div></div>\n        '%(im(cv,ALT[lang][0]),''.join(im(k,ALT[lang][1]) for k in INSIDE[lang]))
+        d,st,er=INSIDE[lang]
+        g=('<div class="mapshots"><img class="mapshots__cover" src="%s/assets/img/%s" alt="%s">'
+           '<div class="mapshots__fan"><img src="%s/assets/img/%s" alt="%s" class="f1"><img src="%s/assets/img/%s" alt="%s" class="f3"><img src="%s/assets/img/%s" alt="%s" class="f2"></div></div>\n        ')%(
+           PRE,FULL[cv],ALT[lang][0],PRE,FULL[st],ALT[lang][1],PRE,FULL[er],ALT[lang][1],PRE,FULL[d],ALT[lang][1])
         open(f,'w',encoding='utf-8').write(t.replace(mark,g+mark,1)); cnt+=1
 print('gallery pages',cnt)
