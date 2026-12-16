@@ -111,3 +111,7 @@ for _l, _g in {
 NV2["ru"]["useful_h"] = "Вам может пригодиться"
 NV2["en"]["useful_h"] = "You may find useful"
 NV2["ar"]["useful_h"] = "قد يفيدك"
+
+NV2["ru"]["n"]["place"] = "Вам необходимо будет иметь действующий ВНЖ или иное право проживания в стране подачи. Подробности в чек-листе."
+NV2["en"]["n"]["place"] = "You will need a valid residence permit or other right of residence in the country of application. Details are in the checklist."
+NV2["ar"]["n"]["place"] = "ستحتاج إلى إقامة سارية أو حق إقامة آخر في بلد التقديم. التفاصيل في قائمة التحقق."

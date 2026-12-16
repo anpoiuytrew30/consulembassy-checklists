@@ -13,7 +13,7 @@ NVCSS = """        <style>
         #nv{background:#f6f1e7;border-radius:22px;padding:26px 30px}
         .nv-opts .btn{background:#fff}
         .nv-step{display:inline-block;margin:0 0 10px;padding:4px 14px;border-radius:999px;background:#c9a85c;color:#10285c;font-weight:700;font-size:14px}
-        .nv-res{background:linear-gradient(135deg,#f6e8bf,#ead08a);border-radius:22px;padding:26px 30px;margin:4px 0 18px;display:flex;flex-direction:column;gap:8px;border-inline-start:8px solid #10285c;box-shadow:0 8px 22px rgba(201,168,92,.3)}
+        .nv-res{background:#dfe8f6;border-radius:22px;padding:26px 30px;margin:4px 0 18px;display:flex;flex-direction:column;gap:8px;border-inline-start:8px solid #c9a85c}
         .nv-res__lead{color:#5c1a28;font-weight:700;font-size:16px}
         .nv-res__t{color:#10285c;font-size:34px;line-height:1.15}
         .nv-q{font-size:30px;line-height:1.2;color:#10285c;margin:4px 0 14px}
@@ -80,7 +80,7 @@ function step(){
 }
 function checkBand(){
  var c=el("div","cta cta--check"),t=el("div","cta__t"),b=el("div","cta__b");
- t.appendChild(el("b","",D.t.check_btn));t.appendChild(el("span","",D.t.check_text));
+ t.appendChild(el("b","",D.t.check_btn.replace(" — ","\u00a0— ").replace(/[\d,. \u00a0]+(₽|RUB)( \/ \d+ \$)?|\d+ \$ \/ [\d,]+ RUB|\d+ دولارًا \/ \d+ روبلًا/g,function(m){return m.replace(/ /g,"\u00a0");})));t.appendChild(el("span","",D.t.check_text));
  b.appendChild(link(X.order,"btn btn--gold",D.t.order_note));c.appendChild(t);c.appendChild(b);return c;
 }
 function ul(items){var u=el("ul");items.forEach(function(x){u.appendChild(el("li","",x));});return u;}
@@ -102,7 +102,7 @@ function result(){
  var rc=el("div","nv-res");rc.appendChild(el("span","nv-res__lead",D.t.res_lead));rc.appendChild(el("b","nv-res__t",D.titles[main]));root.appendChild(rc);
  if(notes.length){root.appendChild(el("h3","",D.t.notes_h));root.appendChild(ul(notes.map(function(k){return N[k];})));}
  root.appendChild(el("h3","",D.t.useful_h));
- var pr=el("p","cl-actions");pr.appendChild(link(cl(main),"btn",D.t.main.replace("%s",D.titles[main])));pr.appendChild(link(cl(main),"btn btn--gold",D.ready[main]?D.t.card_ready:D.t.card_soon));root.appendChild(pr);
+ var pr=el("p","cl-actions");pr.appendChild(link(cl(main),"btn",D.t.main.replace("%s",D.titles[main])));pr.appendChild(link(cl(main),"btn btn--primary",D.ready[main]?D.t.card_ready:D.t.card_soon));root.appendChild(pr);
  var ex=el("ul");extra.forEach(function(s){var li=el("li");li.appendChild(link(cl(s),"",D.titles[s]));ex.appendChild(li);});
  var old=el("li");old.appendChild(document.createTextNode(D.t.extra_old+": "));old.appendChild(link(cl("otkaz-v-vize"),"",D.titles["otkaz-v-vize"]));ex.appendChild(old);
  root.appendChild(ex);

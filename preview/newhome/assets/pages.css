@@ -65,9 +65,7 @@ a.cl-badge{text-decoration:none;display:inline-flex;align-items:center;min-heigh
 .cta__t{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1 1 280px}
 .cta__t b{font-size:20px;line-height:1.25;color:#fff}.cta__t span{font-size:15px;line-height:1.45;color:rgba(255,255,255,.85)}
 .cta__b{display:flex;flex-wrap:wrap;gap:10px}
-.cta--ask{background:#eadfca;color:#10285c;box-shadow:0 10px 26px rgba(16,40,92,.12)}
-.cta--ask .cta__t b{color:#10285c}.cta--ask .cta__t span{color:#4a5675}
-.cta--ask .btn--gold{border:2px solid #10285c!important}
+.cta--ask{background:#1b4388;box-shadow:0 14px 34px rgba(27,67,136,.35)}
 .cta--check{background:#5c1a28;box-shadow:0 14px 34px rgba(92,26,40,.28)}
 .cta--consult{background:#c9a85c;color:#10285c}.cta--consult .cta__t b{color:#10285c}.cta--consult .cta__t span{color:#3a3a2a}
 .btn--gold{background:#c9a85c!important;color:#10285c!important;border-color:#c9a85c!important}.btn--gold:hover{background:#d8b96c!important}

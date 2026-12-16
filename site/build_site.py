@@ -236,7 +236,7 @@ def page_new(lang, title, desc, canon_path, alt_tags, langbar, h1, lede, body, b
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=Caveat:wght@700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{PRE}/assets/pages.css?v=20261216d">
+<link rel="stylesheet" href="{PRE}/assets/pages.css?v=20261216e">
 {extra_head}
 </head>
 <body class="np">
