@@ -42,6 +42,7 @@
 .fb-item b{display:block}.fb-item .st{color:#d4a63e;letter-spacing:2px}.fb-item small{color:var(--muted)}
 .fb-item p{margin:8px 0 0;white-space:pre-wrap;word-break:break-word}
 </style>
+        <p class="fb-sort" id="fb-sort" hidden><label>Sort <select id="fb-sortsel"></select></label></p>
         <ul class="fb-list" id="fb-list"></ul>
         <h2>Leave a review</h2>
         <form class="fb-form" id="fb-form" novalidate>
@@ -51,16 +52,21 @@
           <label>Order number or card name (optional, not shown on the site)<input type="text" name="order" maxlength="40"></label>
           <div class="fb-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
           <label class="chk"><input type="checkbox" name="consent"><span>I agree to the publication of my name and review text on the site</span></label>
-          <button class="fb-btn" type="submit">Send for review</button>
+          <button class="fb-btn" type="submit">Publish</button>
           <div id="fb-msg" role="status"></div>
         </form>
-<script>(function(){var C={"lang": "en", "empty": "No published reviews yet. Be the first.", "ok": "Thank you. Your review has been sent and will appear after it is checked.", "e": {"short": "Please write at least a few words (10 characters or more).", "consent": "Please tick the consent to publish.", "limit": "Too many submissions. Please try later.", "gen": "Could not send. Please try again or write to us in the bot."}};
+<script>(function(){var C={"lang": "en", "empty": "No published reviews yet. Be the first.", "sorts": ["Newest first", "Oldest first", "Highest rated first", "Lowest rated first"], "ok": "Sent for moderation. Your review will appear on the page after it is checked.", "e": {"short": "Please write at least a few words (10 characters or more).", "consent": "Please tick the consent to publish.", "limit": "Too many submissions. Please try later.", "gen": "Could not send. Please try again or write to us in the bot."}};
 var L=document.getElementById('fb-list');
 function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
 fetch('/api/feedback/reviews',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
  var a=(d&&d.items)||[]; if(!a.length){L.innerHTML='<li class="fb-item"><small>'+esc(C.empty)+'</small></li>';return}
- L.innerHTML=a.map(function(x){var dt=new Date(x.created*1000).toLocaleDateString(C.lang==='ar'?'ar':C.lang==='en'?'en-GB':'ru-RU');
-  return '<li class="fb-item"><b>'+esc(x.name)+'</b>'+(x.rating?'<span class="st">'+'★'.repeat(x.rating)+'</span> ':'')+'<small>'+dt+'</small><p>'+esc(x.text)+'</p></li>'}).join('')
+ var SS=document.getElementById('fb-sortsel'),SP=document.getElementById('fb-sort');
+ function draw(){var m=+SS.value,b=a.slice();
+  b.sort(function(x,y){return m===0?y.created-x.created:m===1?x.created-y.created:m===2?((y.rating||0)-(x.rating||0))||(y.created-x.created):((x.rating||0)-(y.rating||0))||(y.created-x.created)});
+  L.innerHTML=b.map(function(x){var dt=new Date(x.created*1000).toLocaleDateString(C.lang==='ar'?'ar':C.lang==='en'?'en-GB':'ru-RU');
+   return '<li class="fb-item"><b>'+esc(x.name)+'</b>'+(x.rating?'<span class="st">'+'★'.repeat(x.rating)+'</span> ':'')+'<small>'+dt+'</small><p>'+esc(x.text)+'</p></li>'}).join('')}
+ SS.innerHTML=C.sorts.map(function(t,i){return '<option value="'+i+'">'+esc(t)+'</option>'}).join('');SS.onchange=draw;
+ if(a.length>1){SP.hidden=false}draw();
 }).catch(function(){});
 var F=document.getElementById('fb-form'),M=document.getElementById('fb-msg');
 F.addEventListener('submit',function(ev){ev.preventDefault();M.className='';M.textContent='';

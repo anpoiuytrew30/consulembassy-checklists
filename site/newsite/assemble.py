@@ -87,8 +87,10 @@ for lang in ('ru','en','ar'):
         if mark not in t or 'mapshots' in t: continue
         im=lambda k,a:'<img src="%s/assets/img/%s" alt="%s" loading="lazy">'%(PRE,FULL[k],a)
         d,st,er=INSIDE[lang]
-        g=('<div class="mapshots"><img class="mapshots__cover" src="%s/assets/img/%s" alt="%s">'
-           '<div class="mapshots__fan"><img src="%s/assets/img/%s" alt="%s" class="f1"><img src="%s/assets/img/%s" alt="%s" class="f3"><img src="%s/assets/img/%s" alt="%s" class="f2"></div></div>\n        ')%(
-           PRE,FULL[cv],ALT[lang][0],PRE,FULL[st],ALT[lang][1],PRE,FULL[er],ALT[lang][1],PRE,FULL[d],ALT[lang][1])
-        open(f,'w',encoding='utf-8').write(t.replace(mark,g+mark,1)); cnt+=1
+        vis=('<div class="buy__vis"><div class="buyvis"><img class="buyvis__c" src="%s/assets/img/%s" alt="%s">'
+             '<img class="buyvis__p p1" src="%s/assets/img/%s" alt="%s"><img class="buyvis__p p3" src="%s/assets/img/%s" alt="%s"><img class="buyvis__p p2" src="%s/assets/img/%s" alt="%s"></div></div>\n        ')%(
+             PRE,FULL[cv],ALT[lang][0],PRE,FULL[st],ALT[lang][1],PRE,FULL[er],ALT[lang][1],PRE,FULL[d],ALT[lang][1])
+        i=t.index(mark); j=t.index('</div>\n        <h2>',i)
+        t=t[:i]+'<div class="buy">'+vis+mark+t[i+len(mark):j]+'</div></div>'+t[j+6:]
+        open(f,'w',encoding='utf-8').write(t); cnt+=1
 print('gallery pages',cnt)

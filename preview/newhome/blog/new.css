@@ -90,3 +90,6 @@ h1{font-size:28px;max-width:100%}.pill{padding:12px 16px;gap:12px;border-radius:
 .t1{background:#10285c;color:#fff}.t1 i{color:#c9a85c}.t1 span{color:#c9d3ea}.t1 a{background:#c9a85c;color:#10285c}
 .foot p{font-size:10px;line-height:1.4;color:#8d97b2}
 .t2 img{object-position:center 12%}
+
+.rl{background:#10285c;border-left:6px solid #c9a85c;transition:transform .15s}.rl:hover{transform:translateY(-2px)}.rl b{color:#fff}.rl span{color:rgba(255,255,255,.78)}
+[dir=rtl] .rl{border-left:0;border-right:6px solid #c9a85c}

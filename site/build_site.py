@@ -27,6 +27,7 @@ BOT_LIB = "https://t.me/Consul3_bot"
 SIT_URL = SITE + "/anketa.html?service=situation_check&utm_source=checklist&utm_medium=button&lang=%s"
 BOT_MAIN = "https://t.me/Consul111bot"
 CHANNEL = "https://t.me/consulembassy"
+PDFTAG = {"ru": ("PDF, формат A4", "Бесплатный чек-лист"), "en": ("PDF, A4", "Free checklist"), "ar": ("PDF بحجم A4", "قائمة تحقق مجانية")}
 ORDERB = {"ru": "Заказать проверку", "en": "Order a review", "ar": "اطلب الفحص"}
 ASKB = {"ru": ("Остались вопросы по Вашей ситуации?", "Напишите консулу, он подскажет, что делать дальше", "✍ Написать консулу"),
         "en": ("Still have questions about your situation?", "Write to the consul and he will tell you what to do next", "✍ Write to the consul"),
@@ -315,16 +316,16 @@ def build_topic(lang, e):
         card_href = "%s?start=notify_%s_%s" % (BOT_LIB, slug, lang)
     inside = "".join("<li>%s</li>" % E(h) for h in e["sections"][lang])
     body = (
-        '        <div class="cl-actions"><a class="btn btn--primary" href="%s" download>%s</a>'
-        '<a class="btn" href="%s?start=cl_%s_%s">%s</a></div>\n'
-        '        <p style="color:var(--muted);font-size:14px">%s</p>\n'
-        '        <h2>%s</h2>\n        <ul>%s</ul>\n'
+        '        <div class="cl-grid"><div class="cl-in"><h2>%s</h2><ul class="cl-in__list">%s</ul></div>\n'
+        '        <aside class="cl-dl"><span class="cl-dl__tag">%s</span><b>%s</b>'
+        '<a class="btn btn--primary" href="%s" download>%s</a>'
+        '<a class="btn" href="%s?start=cl_%s_%s">%s</a></aside></div>\n'
         '        <div class="cl-box"><h2>%s</h2><p>%s</p>'
         '<p><a class="btn btn--primary" href="%s%s%s">%s</a></p></div>\n'
         '        <div class="cta cta--check"><div class="cta__t"><b>%s</b><span>%s</span></div>'
         '<div class="cta__b"><a class="btn btn--gold" href="%s">%s</a></div></div>\n'
-        % (pdf, E(t["dl"]), BOT_LIB, slug, lang, E(t["bot_open"]), E(t["pdf_note"]),
-           E(t["inside"]), inside,
+        % (E(t["inside"]), inside, E(PDFTAG[lang][0]), E(PDFTAG[lang][1]),
+           pdf, E(t["dl"]), BOT_LIB, slug, lang, E(t["bot_open"]),
            E(t["card_h"]), E(t["card_text_live"] if slug in CARD_LIVE else (t["card_text_ready"] if ready else t["card_text_soon"])),
            card_href, "", "", E(t["card_btn_live"] if slug in CARD_LIVE else (t["notify_ready"] if ready else t["notify"])),
            E(t["check_btn"]), E(t["check_text"]), SIT_URL % lang, E(ORDERB[lang])))

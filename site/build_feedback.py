@@ -13,9 +13,10 @@ S = {
  "ru": dict(
   rv_title="Отзывы — Консул-бот", rv_desc="Отзывы клиентов о сервисе «Консул-бот»: анкеты, проверки, маршрутные карты. Оставьте свой отзыв.",
   rv_h1="Отзывы", rv_lede="Что пишут о сервисе. Отзыв появляется на странице после проверки.",
+  sort_l="Сортировка", sorts=["Сначала новые", "Сначала старые", "Сначала высокие оценки", "Сначала низкие оценки"],
   empty="Пока нет опубликованных отзывов. Станьте первым.",
   form_h="Оставить отзыв", name="Ваше имя (как показать на сайте)", text="Ваш отзыв", rating="Оценка", order="Номер заявки или название карты (по желанию, на сайте не показывается)",
-  consent="Согласен(на) на публикацию имени и текста отзыва на сайте", send="Отправить на проверку", ok="Спасибо. Отзыв отправлен и появится на странице после проверки.",
+  consent="Согласен(на) на публикацию имени и текста отзыва на сайте", send="Опубликовать", ok="Отправлено на модерацию. Отзыв появится на странице после проверки.",
   e_short="Напишите хотя бы несколько слов (не менее 10 знаков).", e_consent="Отметьте согласие на публикацию.", e_limit="Слишком много отправок. Попробуйте позже.", e_gen="Не удалось отправить. Попробуйте ещё раз или напишите нам в боте.",
   sp_title="Сообщить о проблеме — Консул-бот", sp_desc="Оплатили, но карта не скачалась, не пришли документы или что-то не работает на сайте? Напишите нам: ответим в Telegram или на почту.",
   sp_h1="Сообщить о проблеме", sp_lede="Оплатили, а карта не скачалась? Не пришло письмо? Что-то не работает? Опишите, что случилось: сообщение сразу приходит владельцу сервиса.",
@@ -26,9 +27,10 @@ S = {
  "en": dict(
   rv_title="Reviews — Konsul-Bot", rv_desc="Customer reviews of Konsul-Bot: forms, document checks, route cards. Leave your own review.",
   rv_h1="Reviews", rv_lede="What people write about the service. A review appears on this page after it has been checked.",
+  sort_l="Sort", sorts=["Newest first", "Oldest first", "Highest rated first", "Lowest rated first"],
   empty="No published reviews yet. Be the first.",
   form_h="Leave a review", name="Your name (as shown on the site)", text="Your review", rating="Rating", order="Order number or card name (optional, not shown on the site)",
-  consent="I agree to the publication of my name and review text on the site", send="Send for review", ok="Thank you. Your review has been sent and will appear after it is checked.",
+  consent="I agree to the publication of my name and review text on the site", send="Publish", ok="Sent for moderation. Your review will appear on the page after it is checked.",
   e_short="Please write at least a few words (10 characters or more).", e_consent="Please tick the consent to publish.", e_limit="Too many submissions. Please try later.", e_gen="Could not send. Please try again or write to us in the bot.",
   sp_title="Report a problem — Konsul-Bot", sp_desc="Paid but the card did not download, documents did not arrive, or something does not work on the site? Write to us.",
   sp_h1="Report a problem", sp_lede="Paid but the card did not download? No email? Something does not work? Describe what happened: the message goes straight to the owner of the service.",
@@ -39,9 +41,10 @@ S = {
  "ar": dict(
   rv_title="آراء العملاء — Konsul-Bot", rv_desc="آراء العملاء عن خدمة Konsul-Bot: الاستمارات وفحص المستندات وبطاقات المسار. اترك رأيك.",
   rv_h1="آراء العملاء", rv_lede="ما يكتبه الناس عن الخدمة. يظهر الرأي في هذه الصفحة بعد مراجعته.",
+  sort_l="الترتيب", sorts=["الأحدث أولًا", "الأقدم أولًا", "الأعلى تقييمًا أولًا", "الأدنى تقييمًا أولًا"],
   empty="لا توجد آراء منشورة بعد. كن أول من يكتب.",
   form_h="اترك رأيك", name="اسمك (كما سيظهر في الموقع)", text="رأيك", rating="التقييم", order="رقم الطلب أو اسم البطاقة (اختياري، لا يظهر في الموقع)",
-  consent="أوافق على نشر اسمي ونص رأيي في الموقع", send="إرسال للمراجعة", ok="شكرًا لك. تم إرسال رأيك وسيظهر بعد مراجعته.",
+  consent="أوافق على نشر اسمي ونص رأيي في الموقع", send="نشر", ok="أُرسل إلى الإشراف. سيظهر رأيك في الصفحة بعد مراجعته.",
   e_short="اكتب بضع كلمات على الأقل (10 أحرف فأكثر).", e_consent="يرجى الموافقة على النشر.", e_limit="عدد كبير من الإرسالات. حاول لاحقًا.", e_gen="تعذّر الإرسال. حاول مرة أخرى أو راسلنا في البوت.",
   sp_title="الإبلاغ عن مشكلة — Konsul-Bot", sp_desc="دفعت ولم تُنزَّل البطاقة، أو لم تصل المستندات، أو شيء لا يعمل في الموقع؟ اكتب لنا.",
   sp_h1="الإبلاغ عن مشكلة", sp_lede="دفعت ولم تُنزَّل البطاقة؟ لم تصل الرسالة؟ شيء لا يعمل؟ صف ما حدث: تصل الرسالة مباشرة إلى صاحب الخدمة.",
@@ -73,8 +76,9 @@ CSS = """<style>
 def review_body(lang):
     s = S[lang]
     opts = "".join('<option value="%d">%s</option>' % (i, "★" * i) for i in (5, 4, 3, 2, 1))
-    cfg = json.dumps({"lang": lang, "empty": s["empty"], "ok": s["ok"], "e": {"short": s["e_short"], "consent": s["e_consent"], "limit": s["e_limit"], "gen": s["e_gen"]}}, ensure_ascii=False)
+    cfg = json.dumps({"lang": lang, "empty": s["empty"], "sorts": s["sorts"], "ok": s["ok"], "e": {"short": s["e_short"], "consent": s["e_consent"], "limit": s["e_limit"], "gen": s["e_gen"]}}, ensure_ascii=False)
     return CSS + f"""
+        <p class="fb-sort" id="fb-sort" hidden><label>{E(s['sort_l'])} <select id="fb-sortsel"></select></label></p>
         <ul class="fb-list" id="fb-list"></ul>
         <h2>{E(s['form_h'])}</h2>
         <form class="fb-form" id="fb-form" novalidate>
@@ -92,8 +96,13 @@ var L=document.getElementById('fb-list');
 function esc(t){{var d=document.createElement('div');d.textContent=t;return d.innerHTML}}
 fetch('/api/feedback/reviews',{{cache:'no-store'}}).then(function(r){{return r.json()}}).then(function(d){{
  var a=(d&&d.items)||[]; if(!a.length){{L.innerHTML='<li class="fb-item"><small>'+esc(C.empty)+'</small></li>';return}}
- L.innerHTML=a.map(function(x){{var dt=new Date(x.created*1000).toLocaleDateString(C.lang==='ar'?'ar':C.lang==='en'?'en-GB':'ru-RU');
-  return '<li class="fb-item"><b>'+esc(x.name)+'</b>'+(x.rating?'<span class="st">'+'★'.repeat(x.rating)+'</span> ':'')+'<small>'+dt+'</small><p>'+esc(x.text)+'</p></li>'}}).join('')
+ var SS=document.getElementById('fb-sortsel'),SP=document.getElementById('fb-sort');
+ function draw(){{var m=+SS.value,b=a.slice();
+  b.sort(function(x,y){{return m===0?y.created-x.created:m===1?x.created-y.created:m===2?((y.rating||0)-(x.rating||0))||(y.created-x.created):((x.rating||0)-(y.rating||0))||(y.created-x.created)}});
+  L.innerHTML=b.map(function(x){{var dt=new Date(x.created*1000).toLocaleDateString(C.lang==='ar'?'ar':C.lang==='en'?'en-GB':'ru-RU');
+   return '<li class="fb-item"><b>'+esc(x.name)+'</b>'+(x.rating?'<span class="st">'+'★'.repeat(x.rating)+'</span> ':'')+'<small>'+dt+'</small><p>'+esc(x.text)+'</p></li>'}}).join('')}}
+ SS.innerHTML=C.sorts.map(function(t,i){{return '<option value="'+i+'">'+esc(t)+'</option>'}}).join('');SS.onchange=draw;
+ if(a.length>1){{SP.hidden=false}}draw();
 }}).catch(function(){{}});
 var F=document.getElementById('fb-form'),M=document.getElementById('fb-msg');
 F.addEventListener('submit',function(ev){{ev.preventDefault();M.className='';M.textContent='';
