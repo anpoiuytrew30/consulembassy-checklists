@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Модерация отзыва</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:560px;margin:24px auto;padding:0 16px;color:#16213e}
+.card{border:1px solid #d9dde8;border-radius:12px;padding:16px;white-space:pre-wrap;word-break:break-word}
+button{font:inherit;font-weight:600;padding:12px 20px;border-radius:10px;border:0;margin:12px 8px 0 0;cursor:pointer}
+.y{background:#1a7a3a;color:#fff}.n{background:#a02626;color:#fff}#r{margin-top:14px;font-weight:600}</style></head><body>
+<h1>Модерация отзыва</h1><div id="c" class="card">Загрузка…</div><div id="b" hidden>
+<button class="y" data-a="approve">Опубликовать</button><button class="n" data-a="reject">Отклонить</button></div><div id="r"></div>
+<script>(function(){var p=new URLSearchParams(location.search),id=p.get('id'),k=p.get('k'),C=document.getElementById('c'),R=document.getElementById('r');
+function call(a){return fetch('/api/feedback/moderate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:id,k:k,act:a})}).then(function(r){return r.json()})}
+var NAME={ok:'Опубликован',no:'Отклонён',new:'Ожидает решения'};
+call('view').then(function(d){if(!d.ok){C.textContent='Ссылка недействительна.';return}var v=d.review;
+ C.textContent=v.name+'  '+(v.rating?'★'.repeat(v.rating):'')+'\n\n'+v.text+(v.order?'\n\nЗаявка/карта: '+v.order:'')+'\n\nСтатус: '+NAME[d.status];document.getElementById('b').hidden=false})
+.catch(function(){C.textContent='Ошибка загрузки.'});
+document.querySelectorAll('button[data-a]').forEach(function(b){b.addEventListener('click',function(){call(b.getAttribute('data-a')).then(function(d){R.textContent=d.ok?('Готово: '+NAME[d.status]):'Не удалось'})})})})();</script></body></html>

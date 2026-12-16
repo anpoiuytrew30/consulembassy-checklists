@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Reviews — Konsul-Bot</title>
+<meta name="description" content="Customer reviews of Konsul-Bot: forms, document checks, route cards. Leave your own review.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=Caveat:wght@700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/new-home/assets/pages.css?v=1">
+
+</head>
+<body class="np">
+<a href="#top" class="skip-link">Skip to content</a>
+<div class="np__wrap" id="top">
+  <header class="np__hero">
+    <div class="np__bar">
+      <a href="/new-home/en/" class="np__logo"><img src="/new-home/assets/img/baa8be0306076d689db024ea1250786f.jpg" alt="Consulembassy" width="48" height="48"><span>Konsul-Bot</span></a>
+      <nav class="np__nav"><a href="/new-home/en/">Home</a><a href="/new-home/blog/en/">Blog</a><a href="/new-home/checklists/en/">Checklists</a><a href="/new-home/navigator/en/">Which visa?</a><a href="/new-home/r/en/cards/">Route cards</a></nav>
+      <a class="np__cta" href="https://t.me/Consul3_bot?start=consul">✍ Write to the consul</a>
+    </div>
+    <p class="np__langs">Also in: <a href="/new-home/reviews/" hreflang="ru" lang="ru">Русский</a> · <a href="/new-home/reviews/ar/" hreflang="ar" lang="ar">العربية</a></p>
+    <h1>Reviews</h1>
+    <p class="np__lede">What people write about the service. A review appears on this page after it has been checked.</p>
+  </header>
+  <main class="np__main">
+    <article class="article"><div class="article__body">
+<style>
+.fb-form{display:grid;gap:12px;margin:16px 0;max-width:640px}
+.fb-form label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.fb-form input[type=text],.fb-form textarea,.fb-form select{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink,#111);width:100%;box-sizing:border-box}
+.fb-form textarea{min-height:130px;resize:vertical}
+.fb-form .chk{display:flex;gap:8px;align-items:flex-start;font-size:14px}
+.fb-form .chk input{margin-top:3px}
+.fb-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fb-btn{font:inherit;font-weight:600;padding:12px 20px;border-radius:10px;border:0;background:#16265a;color:#fff;cursor:pointer;justify-self:start}
+.fb-btn:disabled{opacity:.6}
+.fb-msg{padding:12px 14px;border-radius:10px;font-size:15px}
+.fb-msg.ok{background:#e8f5ec;color:#1a5a2e}.fb-msg.err{background:#fdecec;color:#8a1f1f}
+.fb-list{display:grid;gap:14px;margin:16px 0;padding:0;list-style:none}
+.fb-item{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.fb-item b{display:block}.fb-item .st{color:#d4a63e;letter-spacing:2px}.fb-item small{color:var(--muted)}
+.fb-item p{margin:8px 0 0;white-space:pre-wrap;word-break:break-word}
+</style>
+        <ul class="fb-list" id="fb-list"></ul>
+        <h2>Leave a review</h2>
+        <form class="fb-form" id="fb-form" novalidate>
+          <label>Your name (as shown on the site)<input type="text" name="name" maxlength="60" autocomplete="name"></label>
+          <label>Rating<select name="rating"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></label>
+          <label>Your review<textarea name="text" maxlength="2000" required></textarea></label>
+          <label>Order number or card name (optional, not shown on the site)<input type="text" name="order" maxlength="40"></label>
+          <div class="fb-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <label class="chk"><input type="checkbox" name="consent"><span>I agree to the publication of my name and review text on the site</span></label>
+          <button class="fb-btn" type="submit">Send for review</button>
+          <div id="fb-msg" role="status"></div>
+        </form>
+<script>(function(){var C={"lang": "en", "empty": "No published reviews yet. Be the first.", "ok": "Thank you. Your review has been sent and will appear after it is checked.", "e": {"short": "Please write at least a few words (10 characters or more).", "consent": "Please tick the consent to publish.", "limit": "Too many submissions. Please try later.", "gen": "Could not send. Please try again or write to us in the bot."}};
+var L=document.getElementById('fb-list');
+function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+fetch('/api/feedback/reviews',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+ var a=(d&&d.items)||[]; if(!a.length){L.innerHTML='<li class="fb-item"><small>'+esc(C.empty)+'</small></li>';return}
+ L.innerHTML=a.map(function(x){var dt=new Date(x.created*1000).toLocaleDateString(C.lang==='ar'?'ar':C.lang==='en'?'en-GB':'ru-RU');
+  return '<li class="fb-item"><b>'+esc(x.name)+'</b>'+(x.rating?'<span class="st">'+'★'.repeat(x.rating)+'</span> ':'')+'<small>'+dt+'</small><p>'+esc(x.text)+'</p></li>'}).join('')
+}).catch(function(){});
+var F=document.getElementById('fb-form'),M=document.getElementById('fb-msg');
+F.addEventListener('submit',function(ev){ev.preventDefault();M.className='';M.textContent='';
+ var f=F.elements,b={name:f.name.value,text:f.text.value,rating:+f.rating.value,order:f.order.value,website:f.website.value,consent:f.consent.checked,lang:C.lang};
+ if(b.text.trim().length<10){M.className='fb-msg err';M.textContent=C.e.short;return}
+ if(!b.consent){M.className='fb-msg err';M.textContent=C.e.consent;return}
+ var btn=F.querySelector('button');btn.disabled=true;
+ fetch('/api/feedback/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(d){return [r.status,d]})}).then(function(x){
+  btn.disabled=false;if(x[1]&&x[1].ok){M.className='fb-msg ok';M.textContent=C.ok;F.reset()}else{var k=x[1]&&x[1].error;M.className='fb-msg err';M.textContent=C.e[k]||C.e.gen}
+ }).catch(function(){btn.disabled=false;M.className='fb-msg err';M.textContent=C.e.gen});
+});})();</script>
+    </div></article>
+    <nav class="breadcrumbs breadcrumbs--bottom"><a href="/new-home/checklists/en/">&larr; All checklists</a></nav>
+  </main>
+  <footer class="np__foot">
+    <p>© 2026 Konsul-Bot. A private service, not affiliated with government bodies.</p>
+    <p><a href="/offer-en.html">Offer</a> · <a href="/privacy.html">Privacy policy</a> · <a href="/new-home/reviews/en/">Reviews</a> · <a href="/new-home/support/en/">Report a problem</a></p>
+  </footer>
+</div>
+<script src="/new-home/assets/site.js?v=1"></script>
+
+</body>
+</html>

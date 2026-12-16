@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>الإبلاغ عن مشكلة — Konsul-Bot</title>
+<meta name="description" content="دفعت ولم تُنزَّل البطاقة، أو لم تصل المستندات، أو شيء لا يعمل في الموقع؟ اكتب لنا.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=Caveat:wght@700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/new-home/assets/pages.css?v=1">
+
+</head>
+<body class="np">
+<a href="#top" class="skip-link">انتقل إلى المحتوى</a>
+<div class="np__wrap" id="top">
+  <header class="np__hero">
+    <div class="np__bar">
+      <a href="/new-home/ar/" class="np__logo"><img src="/new-home/assets/img/baa8be0306076d689db024ea1250786f.jpg" alt="Consulembassy" width="48" height="48"><span>Consul-Bot</span></a>
+      <nav class="np__nav"><a href="/new-home/ar/">الرئيسية</a><a href="/new-home/blog/ar/">المدونة</a><a href="/new-home/checklists/ar/">قوائم التحقق</a><a href="/new-home/navigator/ar/">أي تأشيرة؟</a><a href="/new-home/r/ar/cards/">بطاقات المسار</a></nav>
+      <a class="np__cta" href="https://t.me/Consul3_bot?start=consul">✍ اكتب إلى القنصل</a>
+    </div>
+    <p class="np__langs">متوفر أيضًا بـ: <a href="/new-home/support/" hreflang="ru" lang="ru">Русский</a> · <a href="/new-home/support/en/" hreflang="en" lang="en">English</a></p>
+    <h1>الإبلاغ عن مشكلة</h1>
+    <p class="np__lede">دفعت ولم تُنزَّل البطاقة؟ لم تصل الرسالة؟ شيء لا يعمل؟ صف ما حدث: تصل الرسالة مباشرة إلى صاحب الخدمة.</p>
+  </header>
+  <main class="np__main">
+    <article class="article"><div class="article__body">
+<style>
+.fb-form{display:grid;gap:12px;margin:16px 0;max-width:640px}
+.fb-form label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.fb-form input[type=text],.fb-form textarea,.fb-form select{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink,#111);width:100%;box-sizing:border-box}
+.fb-form textarea{min-height:130px;resize:vertical}
+.fb-form .chk{display:flex;gap:8px;align-items:flex-start;font-size:14px}
+.fb-form .chk input{margin-top:3px}
+.fb-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fb-btn{font:inherit;font-weight:600;padding:12px 20px;border-radius:10px;border:0;background:#16265a;color:#fff;cursor:pointer;justify-self:start}
+.fb-btn:disabled{opacity:.6}
+.fb-msg{padding:12px 14px;border-radius:10px;font-size:15px}
+.fb-msg.ok{background:#e8f5ec;color:#1a5a2e}.fb-msg.err{background:#fdecec;color:#8a1f1f}
+.fb-list{display:grid;gap:14px;margin:16px 0;padding:0;list-style:none}
+.fb-item{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.fb-item b{display:block}.fb-item .st{color:#d4a63e;letter-spacing:2px}.fb-item small{color:var(--muted)}
+.fb-item p{margin:8px 0 0;white-space:pre-wrap;word-break:break-word}
+</style>
+        <form class="fb-form" id="sp-form" novalidate>
+          <label>كيف نتواصل معك (تيليجرام @الاسم أو البريد أو الهاتف)<input type="text" name="contact" maxlength="120" autocomplete="off"></label>
+          <label>ماذا حدث<textarea name="text" maxlength="2000" required></textarea></label>
+          <label>رقم الطلب أو اسم البطاقة (إن وجد)<input type="text" name="order" maxlength="40"></label>
+          <div class="fb-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <button class="fb-btn" type="submit">إرسال الرسالة</button>
+          <div id="sp-msg" role="status"></div>
+        </form>
+        <p>أو اكتب لنا مباشرة في تيليجرام: <a href="https://t.me/Consul_private">@Consul_private</a> · <a href="https://t.me/Consul111bot">@Consul111bot</a></p>
+<script>(function(){var C={"lang": "ar", "ok": "شكرًا لك. وصلتنا رسالتك وسنرد عليك في تيليجرام أو بالبريد.", "e": {"short": "اكتب بضع كلمات على الأقل (10 أحرف فأكثر).", "contact": "يرجى كتابة طريقة التواصل معك.", "limit": "عدد كبير من الإرسالات. حاول لاحقًا.", "gen": "تعذّر الإرسال. حاول مرة أخرى أو راسلنا في البوت."}};var F=document.getElementById('sp-form'),M=document.getElementById('sp-msg');
+try{var q=new URLSearchParams(location.search).get('order');if(q)F.elements.order.value=q.slice(0,40)}catch(e){}
+F.addEventListener('submit',function(ev){ev.preventDefault();M.className='';M.textContent='';var f=F.elements,b={contact:f.contact.value,text:f.text.value,order:f.order.value,website:f.website.value,lang:C.lang};
+ if(b.contact.trim().length<3){M.className='fb-msg err';M.textContent=C.e.contact;return}
+ if(b.text.trim().length<10){M.className='fb-msg err';M.textContent=C.e.short;return}
+ var btn=F.querySelector('button');btn.disabled=true;
+ fetch('/api/feedback/problem',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(d){return [r.status,d]})}).then(function(x){
+  btn.disabled=false;if(x[1]&&x[1].ok){M.className='fb-msg ok';M.textContent=C.ok;F.reset()}else{var k=x[1]&&x[1].error;M.className='fb-msg err';M.textContent=C.e[k]||C.e.gen}
+ }).catch(function(){btn.disabled=false;M.className='fb-msg err';M.textContent=C.e.gen});
+});})();</script>
+    </div></article>
+    <nav class="breadcrumbs breadcrumbs--bottom"><a href="/new-home/checklists/ar/">&larr; كل القوائم</a></nav>
+  </main>
+  <footer class="np__foot">
+    <p>© 2026 Consul-Bot. خدمة خاصة غير تابعة لجهات حكومية.</p>
+    <p><a href="/offer.html">العقد</a> · <a href="/privacy.html">سياسة الخصوصية</a> · <a href="/new-home/reviews/ar/">آراء العملاء</a> · <a href="/new-home/support/ar/">الإبلاغ عن مشكلة</a></p>
+  </footer>
+</div>
+<script src="/new-home/assets/site.js?v=1"></script>
+
+</body>
+</html>

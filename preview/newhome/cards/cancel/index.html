@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Оплата не завершена — Консул-бот</title>
+<meta name="description" content="Оплата не завершена">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=Caveat:wght@700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/new-home/assets/pages.css?v=1">
+<meta name="robots" content="noindex">
+</head>
+<body class="np">
+<a href="#top" class="skip-link">Перейти к содержимому</a>
+<div class="np__wrap" id="top">
+  <header class="np__hero">
+    <div class="np__bar">
+      <a href="/new-home/" class="np__logo"><img src="/new-home/assets/img/baa8be0306076d689db024ea1250786f.jpg" alt="Consulembassy" width="48" height="48"><span>Консул-бот</span></a>
+      <nav class="np__nav"><a href="/new-home/">Главная</a><a href="/new-home/blog/ru/">Блог</a><a href="/new-home/checklists/">Чек-листы</a><a href="/new-home/navigator/">Какая виза нужна?</a><a href="/new-home/r/cards/">Маршрутные карты</a></nav>
+      <a class="np__cta" href="https://t.me/Consul3_bot?start=consul">✍ Написать консулу</a>
+    </div>
+    <p class="np__langs">Также на: <a href="/cards/en/cancel/" hreflang="en" lang="en">English</a> · <a href="/cards/ar/cancel/" hreflang="ar" lang="ar">العربية</a></p>
+    <h1>Оплата не завершена</h1>
+    <p class="np__lede"></p>
+  </header>
+  <main class="np__main">
+    <article class="article"><div class="article__body">
+        <div class="cl-box"><p>Вы остановились на последнем шаге. Карта стоит меньше, чем две чашки кофе, и экономит поездки и время в консульстве.</p><p class="cl-actions"><button class="btn btn--primary" id="cc-go" type="button">Вернуться к оплате</button><a class="btn" href="/new-home/r/cards/">Все маршрутные карты</a></p><p id="cc-err" style="display:none;color:#b3261e"></p></div>
+
+    </div></article>
+    <nav class="breadcrumbs breadcrumbs--bottom"><a href="/new-home/r/cards/">&larr; Все маршрутные карты</a></nav>
+  </main>
+  <footer class="np__foot">
+    <p>© 2026 Консул-бот. Частный сервис, не аффилирован с государственными органами.</p>
+    <p><a href="/offer.html">Оферта</a> · <a href="/privacy.html">Политика конфиденциальности</a> · <a href="/new-home/reviews/">Отзывы</a> · <a href="/new-home/support/">Сообщить о проблеме</a></p>
+  </footer>
+</div>
+<script src="/new-home/assets/site.js?v=1"></script>
+<script>
+(function(){
+  var ERR="Не получилось создать заказ. Попробуйте ещё раз или напишите в бот @Consul3_bot."; var o={}; try{o=JSON.parse(localStorage.getItem('cardOrder')||'{}')}catch(e){}
+  var go=document.getElementById('cc-go');
+  if(!o.t){go.style.display='none'}
+  go.onclick=function(){
+    fetch('/api/cards/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({resume:o.t,method:'ru',ui:"ru"})}).then(function(r){return r.json()}).then(function(d){
+      if(d&&d.payment_url){location.href=d.payment_url} else {var e=document.getElementById('cc-err'); e.textContent=ERR; e.style.display='block'}});
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ваш заказ — Консул-бот</title>
+<meta name="description" content="Ваш заказ">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=Caveat:wght@700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/new-home/assets/pages.css?v=1">
+<meta name="robots" content="noindex">
+</head>
+<body class="np">
+<a href="#top" class="skip-link">Перейти к содержимому</a>
+<div class="np__wrap" id="top">
+  <header class="np__hero">
+    <div class="np__bar">
+      <a href="/new-home/" class="np__logo"><img src="/new-home/assets/img/baa8be0306076d689db024ea1250786f.jpg" alt="Consulembassy" width="48" height="48"><span>Консул-бот</span></a>
+      <nav class="np__nav"><a href="/new-home/">Главная</a><a href="/new-home/blog/ru/">Блог</a><a href="/new-home/checklists/">Чек-листы</a><a href="/new-home/navigator/">Какая виза нужна?</a><a href="/new-home/r/cards/">Маршрутные карты</a></nav>
+      <a class="np__cta" href="https://t.me/Consul3_bot?start=consul">✍ Написать консулу</a>
+    </div>
+    <p class="np__langs">Также на: <a href="/cards/en/order/" hreflang="en" lang="en">English</a> · <a href="/cards/ar/order/" hreflang="ar" lang="ar">العربية</a></p>
+    <h1>Ваш заказ</h1>
+    <p class="np__lede"></p>
+  </header>
+  <main class="np__main">
+    <article class="article"><div class="article__body">
+        <div id="co-box" class="cl-box"><p id="co-msg">…</p><div id="co-files"></div><p id="co-left" style="color:var(--muted);font-size:14px"></p><div id="co-more"></div></div>
+
+    </div></article>
+    <nav class="breadcrumbs breadcrumbs--bottom"><a href="/new-home/r/cards/">&larr; Все маршрутные карты</a></nav>
+  </main>
+  <footer class="np__foot">
+    <p>© 2026 Консул-бот. Частный сервис, не аффилирован с государственными органами.</p>
+    <p><a href="/offer.html">Оферта</a> · <a href="/privacy.html">Политика конфиденциальности</a> · <a href="/new-home/reviews/">Отзывы</a> · <a href="/new-home/support/">Сообщить о проблеме</a></p>
+  </footer>
+</div>
+<script src="/new-home/assets/site.js?v=1"></script>
+<script>
+(function(){
+  var X={"order_wait": "Оплатите заказ во вкладке с оплатой. Как только оплата пройдёт, здесь сама появится кнопка скачивания: страницу можно не обновлять.", "order_ready": "Оплата получена. Скачайте файл:", "order_left": "Ссылка действует ещё", "order_exp": "Срок скачивания истёк. Если Вам нужна карта снова, напишите в бот @Consul3_bot.", "order_dl": "Скачать PDF", "order_more": "Другие языки со скидкой", "order_nf": "Заказ не найден или ссылка недействительна.", "h": "ч", "m": "мин", "err": "Не получилось создать заказ. Попробуйте ещё раз или напишите в бот @Consul3_bot.", "off": {"50": "скидка 50%", "70": "скидка 70%"}, "lang": "ru"}; var q=new URLSearchParams(location.search); var T=q.get('t')||'';
+  var INV=q.get('inv'), SUM=q.get('sum'), SIG=q.get('sig');
+  try{ if(!T&&!INV){var o=JSON.parse(localStorage.getItem('cardOrder')||'{}'); T=o.t||''} }catch(e){}
+  var PREF={ru:'/cards/',en:'/cards/en/',ar:'/cards/ar/'};
+  function $(s){return document.querySelector(s)}
+  function msg(t){$('#co-msg').textContent=t}
+  function fmt(sec){var h=Math.floor(sec/3600), m=Math.floor((sec%3600)/60); return h+' '+X.h+' '+m+' '+X.m}
+  var timer=null;
+  function load(){
+    if(!T&&!INV){msg(X.order_nf);return}
+    var url=INV?('/api/cards/order?inv='+encodeURIComponent(INV)+'&sum='+encodeURIComponent(SUM||'')+'&sig='+encodeURIComponent(SIG||'')):('/api/cards/order?t='+encodeURIComponent(T));
+    fetch(url).then(function(r){return r.json()}).then(function(d){
+      if(!d||d.error){
+        if(INV){try{var o2=JSON.parse(localStorage.getItem('cardOrder')||'{}'); if(o2.t){INV=null;T=o2.t;load();return}}catch(e){}}
+        msg(X.order_nf);return}
+      if(d.token){try{localStorage.setItem('cardOrder',JSON.stringify({t:d.token,ui:d.ui||X.lang,ts:Date.now()}))}catch(e){}}
+      if(d.ui&&d.ui!==X.lang&&!window.__redir){window.__redir=1; location.replace(PREF[d.ui]+'order/'+location.search); return}
+      if(d.status==='pending'){msg(X.order_wait); if(!timer) timer=setInterval(load,4000); return}
+      if(d.waiting){if(!timer) timer=setInterval(load,4000)} else if(timer){clearInterval(timer); timer=null}
+      if(d.expired){msg(X.order_exp); $('#co-files').innerHTML=''; $('#co-more').innerHTML=''; $('#co-left').textContent=''; return}
+      msg(X.order_ready);
+      $('#co-files').innerHTML=(d.items||[]).map(function(i){return '<p><a class="btn btn--primary" href="'+i.url+'" download>'+X.order_dl+' · '+i.title+' ('+i.lang.toUpperCase()+')</a></p>'}).join('');
+      $('#co-left').textContent=X.order_left+' '+fmt(d.left||0);
+      var m=(d.offers||[]).map(function(o){return '<button class="btn" type="button" data-l="'+o.lang+'" data-m="'+o.method+'">'+o.lang.toUpperCase()+' · '+o.price+' ₽ · '+X.off[String(o.off)]+'</button>'}).join(' ');
+      $('#co-more').innerHTML=m?('<h2>'+X.order_more+'</h2><p>'+m+'</p>'):'';
+      Array.prototype.forEach.call(document.querySelectorAll('#co-more button'),function(b){b.onclick=function(){
+        var w=null; try{w=window.open('about:blank','_blank')}catch(e){}
+        fetch('/api/cards/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({parent:T,lang:b.getAttribute('data-l'),method:'ru',ui:X.lang})}).then(function(r){return r.json()}).then(function(d2){
+          if(d2&&d2.payment_url){try{localStorage.setItem('cardOrder',JSON.stringify({t:d2.token,ui:X.lang,ts:Date.now()}))}catch(e){}
+            if(w){try{w.location.href=d2.payment_url; location.href=PREF[X.lang]+'order/?t='+encodeURIComponent(d2.token); return}catch(e){}}
+            location.href=d2.payment_url} else {try{if(w)w.close()}catch(e){} msg(X.err)}})}});
+    }).catch(function(){msg(X.err)});
+  }
+  load();
+})();
+</script>
+</body>
+</html>
