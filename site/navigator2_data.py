@@ -7,7 +7,7 @@ SLUG = {"rel": "viza-rodstvenniku", "guest": "chastnaya-viza", "biz": "delovaya-
 
 NV2 = {
  "ru": {
-  "intro": "Ответьте на два-три коротких вопроса, и я подскажу, какой чек-лист Вам нужен и что делать дальше. Это справочная подсказка, а не юридическая консультация.",
+  "intro": "Ответьте на два-три коротких вопроса, и я подскажу, какой чек-лист Вам нужен и что делать дальше.",
   "step": "Вопрос %d из %d",
   "purpose_t": "Зачем Вы едете в Россию?",
   "purpose": ["Туризм", "К близким родственникам", "В гости к другу или знакомому", "Деловая поездка", "Работа", "Учёба",
@@ -31,7 +31,7 @@ NV2 = {
   },
  },
  "en": {
-  "intro": "Answer two or three short questions and I will tell you which checklist you need and what to do next. This is a reference tip, not legal advice.",
+  "intro": "Answer two or three short questions and I will tell you which checklist you need and what to do next.",
   "step": "Question %d of %d",
   "purpose_t": "Why are you going to Russia?",
   "purpose": ["Tourism", "To visit close relatives", "To visit a friend or acquaintance", "Business trip", "Work", "Study",
@@ -55,7 +55,7 @@ NV2 = {
   },
  },
  "ar": {
-  "intro": "أجب عن سؤالين أو ثلاثة قصيرة وسأخبرك أي قائمة تحقق تناسبك وماذا تفعل بعد ذلك. هذه نصيحة إرشادية وليست استشارة قانونية.",
+  "intro": "أجب عن سؤالين أو ثلاثة قصيرة وسأخبرك أي قائمة تحقق تناسبك وماذا تفعل بعد ذلك.",
   "step": "السؤال %d من %d",
   "purpose_t": "لماذا تسافر إلى روسيا؟",
   "purpose": ["سياحة", "لزيارة أقارب من الدرجة الأولى", "لزيارة صديق أو معارف", "رحلة عمل تجارية", "عمل", "دراسة",
@@ -83,19 +83,19 @@ NV2 = {
 
 # Новая схема (16.12.2026, вечер): сначала крупная группа цели, затем уточнение
 for _l, _g in {
- "ru": dict(intro="Ответьте на несколько коротких вопросов, и я подскажу, какая виза Вам нужна и что делать дальше. Это справочная подсказка, а не юридическая консультация.", lead="Судя по Вашим ответам, Вам нужна:", gt="Зачем Вы едете в Россию?", g=["Туризм", "В гости", "Работа, учёба или деловая поездка", "Остаться в России", "Другая цель"], r={
+ "ru": dict(intro="Ответьте на несколько коротких вопросов, и я подскажу, какая виза Вам нужна и что делать дальше.", lead="Судя по Вашим ответам, Вам нужна:", gt="Зачем Вы едете в Россию?", g=["Туризм", "В гости", "Работа, учёба или деловая поездка", "Остаться в России", "Другая цель"], r={
    "visit": {"t": "К кому Вы едете?", "o": ["К близким родственникам", "К другу или знакомому"], "k": ["rel", "guest"]},
    "do": {"t": "Что именно Вы будете делать в России?", "o": ["Деловая поездка: встречи, переговоры, без трудоустройства", "Работа по трудовому договору", "Учёба"], "k": ["biz", "work", "study"]},
    "stay": {"t": "Что Вы хотите получить?", "o": ["РВП или ВНЖ", "Защиту, убежище"], "k": ["rvp", "asyl"]},
    "other": {"t": "Какая у Вас цель?", "o": ["Гуманитарная: научные, культурные, спортивные, религиозные связи", "Мероприятие или другое"], "k": ["hum", "other"]},
  }),
- "en": dict(intro="Answer a few short questions and I will tell you which visa you need and what to do next. This is a reference tip, not legal advice.", lead="Judging by your answers, you most likely need:", gt="Why are you going to Russia?", g=["Tourism", "To visit someone", "Work, study or a business trip", "To stay in Russia", "Another purpose"], r={
+ "en": dict(intro="Answer a few short questions and I will tell you which visa you need and what to do next.", lead="Judging by your answers, you most likely need:", gt="Why are you going to Russia?", g=["Tourism", "To visit someone", "Work, study or a business trip", "To stay in Russia", "Another purpose"], r={
    "visit": {"t": "Whom are you going to visit?", "o": ["Close relatives", "A friend or acquaintance"], "k": ["rel", "guest"]},
    "do": {"t": "What exactly will you do in Russia?", "o": ["A business trip: meetings and negotiations, no employment", "Work under an employment contract", "Study"], "k": ["biz", "work", "study"]},
    "stay": {"t": "What do you want to obtain?", "o": ["A temporary or permanent residence permit", "Protection, asylum"], "k": ["rvp", "asyl"]},
    "other": {"t": "What is your purpose?", "o": ["Humanitarian: scientific, cultural, sports or religious ties", "An event or something else"], "k": ["hum", "other"]},
  }),
- "ar": dict(intro="أجب عن بعض الأسئلة القصيرة وسأخبرك أي تأشيرة تحتاج وماذا تفعل بعد ذلك. هذه نصيحة إرشادية وليست استشارة قانونية.", lead="بحسب إجاباتك، فأنت على الأرجح تحتاج إلى:", gt="لماذا تسافر إلى روسيا؟", g=["سياحة", "لزيارة أحد", "عمل أو دراسة أو رحلة عمل تجارية", "للبقاء في روسيا", "غرض آخر"], r={
+ "ar": dict(intro="أجب عن بعض الأسئلة القصيرة وسأخبرك أي تأشيرة تحتاج وماذا تفعل بعد ذلك.", lead="بحسب إجاباتك، فأنت على الأرجح تحتاج إلى:", gt="لماذا تسافر إلى روسيا؟", g=["سياحة", "لزيارة أحد", "عمل أو دراسة أو رحلة عمل تجارية", "للبقاء في روسيا", "غرض آخر"], r={
    "visit": {"t": "من ستزور؟", "o": ["أقارب من الدرجة الأولى", "صديق أو معارف"], "k": ["rel", "guest"]},
    "do": {"t": "ماذا ستفعل في روسيا تحديدًا؟", "o": ["رحلة عمل تجارية: اجتماعات ومفاوضات دون توظيف", "عمل بموجب عقد عمل", "دراسة"], "k": ["biz", "work", "study"]},
    "stay": {"t": "ماذا تريد أن تحصل عليه؟", "o": ["إقامة مؤقتة أو دائمة", "حماية أو لجوء"], "k": ["rvp", "asyl"]},
@@ -107,3 +107,7 @@ for _l, _g in {
     NV2[_l]["group_t"] = _g["gt"]
     NV2[_l]["group"] = _g["g"]
     NV2[_l]["refine"] = _g["r"]
+
+NV2["ru"]["useful_h"] = "Вам может пригодиться"
+NV2["en"]["useful_h"] = "You may find useful"
+NV2["ar"]["useful_h"] = "قد يفيدك"

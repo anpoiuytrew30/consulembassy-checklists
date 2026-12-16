@@ -70,6 +70,8 @@ def polish(s):
         t=re.sub(r'font-size:1[0-9]px','font-size:17px',t,1)
         return t
     s=re.sub(r'<a href="[^"]*/reviews/"[^>]*>',rv,s)
+    for x,y in (('>Проверка Вашей готовности<','>Проверка документов на паспорт<'),('>Check your readiness<','>Passport document check<'),('>التحقق من جاهزيتكم<','>فحص مستندات جواز السفر<')):
+        s=s.replace(x,y)
     s=re.sub(r'(<a href="https://t\.me/consulembassy"[^>]*style=")background:rgba\(255,255,255,0\.14\);color:#ffffff',r'\1background:#229ed9;color:#ffffff',s)
     return s
 def build(page,l):
