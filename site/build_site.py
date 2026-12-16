@@ -236,7 +236,7 @@ def page_new(lang, title, desc, canon_path, alt_tags, langbar, h1, lede, body, b
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=Caveat:wght@700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{PRE}/assets/pages.css?v=20261216f">
+<link rel="stylesheet" href="{PRE}/assets/pages.css?v=20261216g">
 {extra_head}
 </head>
 <body class="np">
@@ -244,7 +244,7 @@ def page_new(lang, title, desc, canon_path, alt_tags, langbar, h1, lede, body, b
 <div class="np__wrap" id="top">
   <header class="np__hero">
     <div class="np__bar">
-      <a href="{home}" class="np__logo"><img src="{PRE}/assets/img/baa8be0306076d689db024ea1250786f.jpg" alt="Consulembassy" width="48" height="48"><span>{E(t['logo'])}</span></a>
+      <a href="{home}" class="np__logo"><img src="{PRE}/assets/img/baa8be0306076d689db024ea1250786f.jpg" alt="Consulembassy" width="48" height="48" title="{E(t['home'])}"></a>
       <nav class="np__nav">{nav}</nav>
       <a class="np__cta" href="https://t.me/Consul3_bot?start=consul">{'✍ Написать консулу' if lang=='ru' else ('✍ Write to the consul' if lang=='en' else '✍ اكتب إلى القنصل')}</a>
     </div>

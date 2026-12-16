@@ -120,3 +120,104 @@ NV2["ru"]["n"]["place_rel"] = "Для близкого родственника 
 NV2["en"]["n"]["place_rel"] = "A close relative does not need a document on the right of residence in the country of application. If a consulate employee asks you for it, there are no grounds for that: point this out."
 NV2["ar"]["n"]["place_rel"] = "القريب المقرّب لا يحتاج إلى وثيقة حق الإقامة في بلد التقديم. إذا طلبها منك موظف القنصلية فلا أساس لذلك: أشِر إلى هذا."
 NV2["ru"]["hl_h"] = "Важно"; NV2["en"]["hl_h"] = "Important"; NV2["ar"]["hl_h"] = "مهم"
+
+# Обыкновенные визы, кратность и срок пребывания (16.12.2026, вечер)
+for _l, _d in {
+ "ru": {
+  "tit": {
+   "tour": "Обыкновенная туристическая виза",
+   "private": "Обыкновенная частная виза",
+   "biz": "Обыкновенная деловая виза",
+   "work": "Обыкновенная рабочая виза",
+   "study": "Обыкновенная учебная виза",
+   "hum": "Обыкновенная гуманитарная виза"
+  },
+  "ent_t": "Сколько раз Вы планируете въезжать в Россию за срок действия визы?",
+  "ent_o": [
+   "Один раз",
+   "Два раза",
+   "Несколько раз (больше двух)"
+  ],
+  "stay_t1": "Сколько Вы планируете пробыть в России?",
+  "stay_tn": "Сколько Вы планируете пробыть в России за каждый заезд?",
+  "stay_o": [
+   "До 3 месяцев",
+   "Больше 3 месяцев"
+  ],
+  "chip_e": [
+   "Однократная",
+   "Двукратная",
+   "Многократная"
+  ],
+  "chip_s": [
+   "Пребывание до 3 месяцев",
+   "Пребывание больше 3 месяцев"
+  ],
+  "long": "Вы планируете остаться больше 3 месяцев: срок визы и условия пребывания зависят от цели поездки. Подробности в чек-листе."
+ },
+ "en": {
+  "tit": {
+   "tour": "Ordinary tourist visa",
+   "private": "Ordinary private visa",
+   "biz": "Ordinary business visa",
+   "work": "Ordinary work visa",
+   "study": "Ordinary study visa",
+   "hum": "Ordinary humanitarian visa"
+  },
+  "ent_t": "How many times do you plan to enter Russia during the validity of the visa?",
+  "ent_o": [
+   "Once",
+   "Twice",
+   "Several times (more than twice)"
+  ],
+  "stay_t1": "How long do you plan to stay in Russia?",
+  "stay_tn": "How long do you plan to stay in Russia on each trip?",
+  "stay_o": [
+   "Up to 3 months",
+   "More than 3 months"
+  ],
+  "chip_e": [
+   "Single entry",
+   "Double entry",
+   "Multiple entry"
+  ],
+  "chip_s": [
+   "Stay up to 3 months",
+   "Stay of more than 3 months"
+  ],
+  "long": "You plan to stay for more than 3 months: the validity of the visa and the conditions of stay depend on the purpose of the trip. Details are in the checklist."
+ },
+ "ar": {
+  "tit": {
+   "tour": "تأشيرة سياحية عادية",
+   "private": "تأشيرة خاصة عادية",
+   "biz": "تأشيرة عمل تجاري عادية",
+   "work": "تأشيرة عمل عادية",
+   "study": "تأشيرة دراسية عادية",
+   "hum": "تأشيرة إنسانية عادية"
+  },
+  "ent_t": "كم مرة تخطط لدخول روسيا خلال مدة صلاحية التأشيرة؟",
+  "ent_o": [
+   "مرة واحدة",
+   "مرتان",
+   "عدة مرات (أكثر من مرتين)"
+  ],
+  "stay_t1": "كم تخطط للبقاء في روسيا؟",
+  "stay_tn": "كم تخطط للبقاء في روسيا في كل زيارة؟",
+  "stay_o": [
+   "حتى 3 أشهر",
+   "أكثر من 3 أشهر"
+  ],
+  "chip_e": [
+   "دخول مرة واحدة",
+   "دخول مرتين",
+   "دخول متعدد"
+  ],
+  "chip_s": [
+   "إقامة حتى 3 أشهر",
+   "إقامة أكثر من 3 أشهر"
+  ],
+  "long": "تخطط للبقاء أكثر من 3 أشهر: مدة التأشيرة وشروط الإقامة تعتمد على غرض السفر. التفاصيل في قائمة التحقق."
+ }
+}.items():
+    NV2[_l].update(_d)
