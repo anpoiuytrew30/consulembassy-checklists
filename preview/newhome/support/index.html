@@ -45,12 +45,12 @@
         <form class="fb-form" id="sp-form" novalidate>
           <label>Как с Вами связаться (Telegram @имя, почта или телефон)<input type="text" name="contact" maxlength="120" autocomplete="off"></label>
           <label>Что случилось<textarea name="text" maxlength="2000" required></textarea></label>
-          <label>Номер заявки или название карты (если есть)<input type="text" name="order" maxlength="40"></label>
+          <label>Номер заявки (если есть)<input type="text" name="order" maxlength="40"></label>
           <div class="fb-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
           <button class="fb-btn" type="submit">Отправить сообщение</button>
           <div id="sp-msg" role="status"></div>
         </form>
-        <p>Или напишите сразу в Telegram: <a href="https://t.me/Consul_private">@Consul_private</a> · <a href="https://t.me/Consul111bot">@Consul111bot</a></p>
+        <p>Или напишите сразу в <a href="https://t.me/Consul3_bot?start=consul">Telegram</a></p>
 <script>(function(){var C={"lang": "ru", "ok": "Спасибо. Сообщение получено, ответим в Telegram или на указанную почту.", "e": {"short": "Напишите хотя бы несколько слов (не менее 10 знаков).", "contact": "Укажите, как с Вами связаться.", "limit": "Слишком много отправок. Попробуйте позже.", "gen": "Не удалось отправить. Попробуйте ещё раз или напишите нам в боте."}};var F=document.getElementById('sp-form'),M=document.getElementById('sp-msg');
 try{var q=new URLSearchParams(location.search).get('order');if(q)F.elements.order.value=q.slice(0,40)}catch(e){}
 F.addEventListener('submit',function(ev){ev.preventDefault();M.className='';M.textContent='';var f=F.elements,b={contact:f.contact.value,text:f.text.value,order:f.order.value,website:f.website.value,lang:C.lang};

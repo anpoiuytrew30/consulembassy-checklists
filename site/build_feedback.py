@@ -8,6 +8,7 @@ import build_site as B
 E = B.E
 BOT = "https://t.me/Consul111bot"
 PRIV = "https://t.me/Consul_private"
+SUPPORT_TG = "https://t.me/Consul3_bot?start=consul"
 
 S = {
  "ru": dict(
@@ -20,9 +21,9 @@ S = {
   e_short="Напишите хотя бы несколько слов (не менее 10 знаков).", e_consent="Отметьте согласие на публикацию.", e_limit="Слишком много отправок. Попробуйте позже.", e_gen="Не удалось отправить. Попробуйте ещё раз или напишите нам в боте.",
   sp_title="Сообщить о проблеме — Консул-бот", sp_desc="Оплатили, но карта не скачалась, не пришли документы или что-то не работает на сайте? Напишите нам: ответим в Telegram или на почту.",
   sp_h1="Сообщить о проблеме", sp_lede="Оплатили, а карта не скачалась? Не пришло письмо? Что-то не работает? Опишите, что случилось: сообщение сразу приходит владельцу сервиса.",
-  contact="Как с Вами связаться (Telegram @имя, почта или телефон)", ptext="Что случилось", porder="Номер заявки или название карты (если есть)",
+  contact="Как с Вами связаться (Telegram @имя, почта или телефон)", ptext="Что случилось", porder="Номер заявки (если есть)",
   psend="Отправить сообщение", pok="Спасибо. Сообщение получено, ответим в Telegram или на указанную почту.",
-  pe_contact="Укажите, как с Вами связаться.", tg="Написать в Telegram", tg_note="Или напишите сразу в Telegram:",
+  pe_contact="Укажите, как с Вами связаться.", tg="Написать в Telegram", tg_note="Или напишите сразу в {tg}",
   rvlink="Оставить отзыв", splink="Сообщить о проблеме", site="Отзывы", months=""),
  "en": dict(
   rv_title="Reviews — Konsul-Bot", rv_desc="Customer reviews of Konsul-Bot: forms, document checks, route cards. Leave your own review.",
@@ -34,9 +35,9 @@ S = {
   e_short="Please write at least a few words (10 characters or more).", e_consent="Please tick the consent to publish.", e_limit="Too many submissions. Please try later.", e_gen="Could not send. Please try again or write to us in the bot.",
   sp_title="Report a problem — Konsul-Bot", sp_desc="Paid but the card did not download, documents did not arrive, or something does not work on the site? Write to us.",
   sp_h1="Report a problem", sp_lede="Paid but the card did not download? No email? Something does not work? Describe what happened: the message goes straight to the owner of the service.",
-  contact="How to reach you (Telegram @name, email or phone)", ptext="What happened", porder="Order number or card name (if any)",
+  contact="How to reach you (Telegram @name, email or phone)", ptext="What happened", porder="Order number (if any)",
   psend="Send message", pok="Thank you. We have received your message and will reply in Telegram or by email.",
-  pe_contact="Please tell us how to reach you.", tg="Write in Telegram", tg_note="Or write to us in Telegram right away:",
+  pe_contact="Please tell us how to reach you.", tg="Write in Telegram", tg_note="Or write to us right away in {tg}",
   rvlink="Leave a review", splink="Report a problem", site="Reviews", months=""),
  "ar": dict(
   rv_title="آراء العملاء — Konsul-Bot", rv_desc="آراء العملاء عن خدمة Konsul-Bot: الاستمارات وفحص المستندات وبطاقات المسار. اترك رأيك.",
@@ -48,9 +49,9 @@ S = {
   e_short="اكتب بضع كلمات على الأقل (10 أحرف فأكثر).", e_consent="يرجى الموافقة على النشر.", e_limit="عدد كبير من الإرسالات. حاول لاحقًا.", e_gen="تعذّر الإرسال. حاول مرة أخرى أو راسلنا في البوت.",
   sp_title="الإبلاغ عن مشكلة — Konsul-Bot", sp_desc="دفعت ولم تُنزَّل البطاقة، أو لم تصل المستندات، أو شيء لا يعمل في الموقع؟ اكتب لنا.",
   sp_h1="الإبلاغ عن مشكلة", sp_lede="دفعت ولم تُنزَّل البطاقة؟ لم تصل الرسالة؟ شيء لا يعمل؟ صف ما حدث: تصل الرسالة مباشرة إلى صاحب الخدمة.",
-  contact="كيف نتواصل معك (تيليجرام @الاسم أو البريد أو الهاتف)", ptext="ماذا حدث", porder="رقم الطلب أو اسم البطاقة (إن وجد)",
+  contact="كيف نتواصل معك (تيليجرام @الاسم أو البريد أو الهاتف)", ptext="ماذا حدث", porder="رقم الطلب (إن وجد)",
   psend="إرسال الرسالة", pok="شكرًا لك. وصلتنا رسالتك وسنرد عليك في تيليجرام أو بالبريد.",
-  pe_contact="يرجى كتابة طريقة التواصل معك.", tg="اكتب في تيليجرام", tg_note="أو اكتب لنا مباشرة في تيليجرام:",
+  pe_contact="يرجى كتابة طريقة التواصل معك.", tg="اكتب في تيليجرام", tg_note="أو اكتب لنا مباشرة في {tg}",
   rvlink="اترك رأيك", splink="الإبلاغ عن مشكلة", site="آراء العملاء", months=""),
 }
 
@@ -128,7 +129,7 @@ def support_body(lang):
           <button class="fb-btn" type="submit">{E(s['psend'])}</button>
           <div id="sp-msg" role="status"></div>
         </form>
-        <p>{E(s['tg_note'])} <a href="{PRIV}">@Consul_private</a> · <a href="{BOT}">@Consul111bot</a></p>
+        <p>{E(s['tg_note']).replace('{tg}', '<a href="' + SUPPORT_TG + '">' + ('Telegram' if lang=='en' else ('تيليجرام' if lang=='ar' else 'Telegram')) + '</a>')}</p>
 <script>(function(){{var C={cfg};var F=document.getElementById('sp-form'),M=document.getElementById('sp-msg');
 try{{var q=new URLSearchParams(location.search).get('order');if(q)F.elements.order.value=q.slice(0,40)}}catch(e){{}}
 F.addEventListener('submit',function(ev){{ev.preventDefault();M.className='';M.textContent='';var f=F.elements,b={{contact:f.contact.value,text:f.text.value,order:f.order.value,website:f.website.value,lang:C.lang}};

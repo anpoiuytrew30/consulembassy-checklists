@@ -45,12 +45,12 @@
         <form class="fb-form" id="sp-form" novalidate>
           <label>كيف نتواصل معك (تيليجرام @الاسم أو البريد أو الهاتف)<input type="text" name="contact" maxlength="120" autocomplete="off"></label>
           <label>ماذا حدث<textarea name="text" maxlength="2000" required></textarea></label>
-          <label>رقم الطلب أو اسم البطاقة (إن وجد)<input type="text" name="order" maxlength="40"></label>
+          <label>رقم الطلب (إن وجد)<input type="text" name="order" maxlength="40"></label>
           <div class="fb-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
           <button class="fb-btn" type="submit">إرسال الرسالة</button>
           <div id="sp-msg" role="status"></div>
         </form>
-        <p>أو اكتب لنا مباشرة في تيليجرام: <a href="https://t.me/Consul_private">@Consul_private</a> · <a href="https://t.me/Consul111bot">@Consul111bot</a></p>
+        <p>أو اكتب لنا مباشرة في <a href="https://t.me/Consul3_bot?start=consul">تيليجرام</a></p>
 <script>(function(){var C={"lang": "ar", "ok": "شكرًا لك. وصلتنا رسالتك وسنرد عليك في تيليجرام أو بالبريد.", "e": {"short": "اكتب بضع كلمات على الأقل (10 أحرف فأكثر).", "contact": "يرجى كتابة طريقة التواصل معك.", "limit": "عدد كبير من الإرسالات. حاول لاحقًا.", "gen": "تعذّر الإرسال. حاول مرة أخرى أو راسلنا في البوت."}};var F=document.getElementById('sp-form'),M=document.getElementById('sp-msg');
 try{var q=new URLSearchParams(location.search).get('order');if(q)F.elements.order.value=q.slice(0,40)}catch(e){}
 F.addEventListener('submit',function(ev){ev.preventDefault();M.className='';M.textContent='';var f=F.elements,b={contact:f.contact.value,text:f.text.value,order:f.order.value,website:f.website.value,lang:C.lang};

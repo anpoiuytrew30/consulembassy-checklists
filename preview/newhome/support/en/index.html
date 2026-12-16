@@ -45,12 +45,12 @@
         <form class="fb-form" id="sp-form" novalidate>
           <label>How to reach you (Telegram @name, email or phone)<input type="text" name="contact" maxlength="120" autocomplete="off"></label>
           <label>What happened<textarea name="text" maxlength="2000" required></textarea></label>
-          <label>Order number or card name (if any)<input type="text" name="order" maxlength="40"></label>
+          <label>Order number (if any)<input type="text" name="order" maxlength="40"></label>
           <div class="fb-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
           <button class="fb-btn" type="submit">Send message</button>
           <div id="sp-msg" role="status"></div>
         </form>
-        <p>Or write to us in Telegram right away: <a href="https://t.me/Consul_private">@Consul_private</a> · <a href="https://t.me/Consul111bot">@Consul111bot</a></p>
+        <p>Or write to us right away in <a href="https://t.me/Consul3_bot?start=consul">Telegram</a></p>
 <script>(function(){var C={"lang": "en", "ok": "Thank you. We have received your message and will reply in Telegram or by email.", "e": {"short": "Please write at least a few words (10 characters or more).", "contact": "Please tell us how to reach you.", "limit": "Too many submissions. Please try later.", "gen": "Could not send. Please try again or write to us in the bot."}};var F=document.getElementById('sp-form'),M=document.getElementById('sp-msg');
 try{var q=new URLSearchParams(location.search).get('order');if(q)F.elements.order.value=q.slice(0,40)}catch(e){}
 F.addEventListener('submit',function(ev){ev.preventDefault();M.className='';M.textContent='';var f=F.elements,b={contact:f.contact.value,text:f.text.value,order:f.order.value,website:f.website.value,lang:C.lang};
