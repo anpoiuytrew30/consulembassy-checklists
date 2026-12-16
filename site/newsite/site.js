@@ -35,16 +35,22 @@ var mn=document.getElementById('mn');if(mn){document.body.appendChild(mn);
  document.addEventListener('keydown',function(e){if(e.key==='Escape')cl()})}
 })();
 
-/* карточки целиком кликабельны: если в карточке одна ссылка-кнопка, клик по любому месту карточки ведёт туда же */
+/* плашки целиком кликабельны: если все ссылки-кнопки плашки ведут на одну страницу, клик по любому месту плашки открывает её */
 (function(){
   function init(){
-    var cards=document.querySelectorAll('div[style*="border-radius:24px"],div[style*="border-radius: 24px"]');
+    var cards=document.querySelectorAll('div[style*="border-radius"]');
     for(var i=0;i<cards.length;i++){
       (function(c){
+        var r=parseInt(c.style.borderRadius,10);
+        if(!(r>=24)||/url\(/.test(c.getAttribute('style')||'')) return;
         var links=c.querySelectorAll('a[href]');
-        if(links.length!==1) return;
+        if(!links.length||links.length>2) return;
+        var path=links[0].pathname,all=true;
+        for(var k=0;k<links.length;k++){
+          if(!/border-radius:\s*999px/.test(links[k].getAttribute('style')||'')||links[k].pathname!==path||links[k].host!==links[0].host) all=false;
+        }
+        if(!all) return;
         var a=links[0];
-        if(!/border-radius:\s*999px/.test(a.getAttribute('style')||'')) return;
         c.style.cursor='pointer';
         c.addEventListener('click',function(e){
           if(e.target.closest('a')) return;

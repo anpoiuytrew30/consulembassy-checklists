@@ -11,6 +11,9 @@ PROVERKA = {"ru": "/proverka/", "en": "/proverka/en/", "ar": "/proverka/ar/"}
 
 NVCSS = """        <style>
         .nv-step{display:inline-block;margin:0 0 10px;padding:4px 14px;border-radius:999px;background:#c9a85c;color:#10285c;font-weight:700;font-size:14px}
+        .nv-res{background:#10285c;border-radius:22px;padding:26px 30px;margin:4px 0 18px;display:flex;flex-direction:column;gap:8px;border-inline-start:8px solid #c9a85c}
+        .nv-res__lead{color:#c9a85c;font-weight:700;font-size:16px}
+        .nv-res__t{color:#fff;font-size:34px;line-height:1.15}
         .nv-q{font-size:30px;line-height:1.2;color:#10285c;margin:4px 0 14px}
         .nv-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 8px}
         .nv-opts .btn{width:100%%;min-height:56px;justify-content:flex-start;text-align:start;border-radius:16px;padding:12px 18px;line-height:1.25}
@@ -21,7 +24,7 @@ NVCSS = """        <style>
         .nv-nav .btn:hover{filter:brightness(1.1)}
         .btn--check{background:#5c1a28!important;color:#fff!important;border-color:#5c1a28!important}
         .btn--check:hover{background:#7a2436!important}
-        @media(max-width:700px){.nv-opts{grid-template-columns:1fr}.nv-q{font-size:24px}}
+        @media(max-width:700px){.nv-opts{grid-template-columns:1fr}.nv-q{font-size:24px}.nv-res__t{font-size:26px}}
         </style>
 """
 
@@ -35,7 +38,8 @@ function cl(slug){return X.cl+slug+"/";}
 var KEYS=D.keys, N=D.n2;
 // шаги: S = [ключ цели, ответ2 (если есть), место]
 function needQ2(p){return p==="tour"||p==="biz"||p==="work"||p==="study"||p==="hum"||p==="rel";}
-function total(){var p=S[0];if(p===undefined)return 3;if(p==="other")return 1;return needQ2(p)?3:2;}
+function F(){var g=S[0];if(g===undefined)return [];if(g==="tour")return ["tour"].concat(S.slice(1));return S.slice(1);}
+function total(){var g=S[0],f=F();if(g===undefined||f.length===0)return "3–4";var p=f[0];if(p==="other")return 2;return (g==="tour"?1:2)+(needQ2(p)?1:0)+1;}
 function nav(box,first,last){
  var row=el("p","cl-actions nv-nav");
  if(S.length>0&&!last){row.appendChild(btn(D.t.back,function(){S.pop();draw();},"nv-back"));}
@@ -57,17 +61,19 @@ function ask(title,opts,onpick,hint){
 }
 function push(v){S.push(v);draw();}
 function step(){
- var p=S[0];
- if(S.length===0){ask(D.t.purpose_t,D.t.purpose,function(k){push(KEYS[k]);});return;}
+ if(S.length===0){ask(D.t.group_t,D.t.group,function(k){push(D.gkeys[k]);});return;}
+ var g=S[0];
+ if(g!=="tour"&&S.length===1){var r=D.t.refine[g];ask(r.t,r.o,function(k){push(r.k[k]);});return;}
+ var f=F(),p=f[0];
  if(p==="other"){result();return;}
- if(S.length===1&&needQ2(p)){
+ if(f.length===1&&needQ2(p)){
   if(p==="tour"){var h=el("p","");h.appendChild(document.createTextNode(D.t.tour_h+" "));h.appendChild(link(cl(D.t13),"",D.titles[D.t13]));
    ask(D.t.tour_t,D.t.tour_o,function(k){push(k===0?"c13":"cx");},h);}
   else if(p==="rel"){ask(D.t.rel_t,D.t.rel_o,function(k){push(k===0?"yes":"no");});}
   else{ask(D.t.inv_t,D.t.inv_o,function(k){push(["mvd","mid","no"][k]);});}
   return;
  }
- if(S.length===(needQ2(p)?2:1)){ask(D.t.place_t,D.t.place_o,function(k){push(k===0?"home":"res");});return;}
+ if(f.length===(needQ2(p)?2:1)){ask(D.t.place_t,D.t.place_o,function(k){push(k===0?"home":"res");});return;}
  result();
 }
 function checkBand(){
@@ -77,7 +83,7 @@ function checkBand(){
 }
 function ul(items){var u=el("ul");items.forEach(function(x){u.appendChild(el("li","",x));});return u;}
 function result(){
- var p=S[0],q2=needQ2(p)?S[1]:null,pl=S[S.length-1];
+ var f=F(),p=f[0],q2=needQ2(p)?f[1]:null,pl=f[f.length-1];
  if(p==="other"){
   root.appendChild(el("h2","nv-q",D.t.complex_h));
   root.appendChild(el("p","",D.t.complex));
@@ -91,7 +97,7 @@ function result(){
  if(q2==="no"){notes.push(p==="rel"?"rel_no":"inv_no");}
  if(p==="rvp"){notes.push("rvp");}
  if(pl==="res"){notes.push(p==="rel"?"place_rel":"place");}
- root.appendChild(el("h2","nv-q",D.t.res_head));
+ var rc=el("div","nv-res");rc.appendChild(el("span","nv-res__lead",D.t.res_lead));rc.appendChild(el("b","nv-res__t",D.titles[main]));root.appendChild(rc);
  var m=el("p","cl-actions");m.appendChild(link(cl(main),"btn btn--primary",D.t.main.replace("%s",D.titles[main])));root.appendChild(m);
  var c=el("p","cl-actions");c.appendChild(link(cl(main),"btn",D.ready[main]?D.t.card_ready:D.t.card_soon));root.appendChild(c);
  if(notes.length){root.appendChild(el("h3","",D.t.notes_h));root.appendChild(ul(notes.map(function(k){return N[k];})));}
@@ -125,7 +131,7 @@ def build(lang):
     t2.update({k: t[k] for k in ("back", "home", "restart", "open_bot", "res_head", "main", "extra_h", "card_ready", "card_soon",
                                  "check_btn", "check_text", "order_note", "complex_h", "complex", "notes_h", "disc")})
     t2["notes_h"] = t["notes_h"]
-    data = {"t": t2, "n2": n2["n"], "keys": D2.KEYS, "titles": titles, "ready": ready, "slugs": D2.SLUG, "t13": "turisticheskaya-viza-13-stran"}
+    data = {"t": t2, "n2": n2["n"], "gkeys": D2.GKEYS, "keys": D2.KEYS, "titles": titles, "ready": ready, "slugs": D2.SLUG, "t13": "turisticheskaya-viza-13-stran"}
     x = {"home": "/", "bot": BOT % lang, "cl": B.base(lang),
          "order": B.SITE + "/anketa.html?service=situation_check&utm_source=navigator&utm_medium=button&lang=" + lang}
     js = JS.replace("__DATA__", json.dumps(data, ensure_ascii=False)).replace("__X__", json.dumps(x, ensure_ascii=False))

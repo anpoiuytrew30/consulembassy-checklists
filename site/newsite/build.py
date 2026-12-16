@@ -45,6 +45,33 @@ def menu_html(l,page):
 def mob_burger_injection(s):
     # в мобильных файлах кнопка-меню уже вставлена в макете как пустой круг; заменяем её рабочей
     return s
+ANK='https://consulembassy.ru/anketa.html?service='
+SVC={'main':[None,'invitation_check','visa','situation_check','passport','situation_check','passport_status','registration','poa','poa',None],
+     'visa':['invitation_check','visa','situation_check',None]}
+def svc_links(s,page):
+    """Услуги ведут на анкету с выбором «на сайте или в Telegram», а не сразу в Telegram."""
+    order=SVC[page]; it=iter(order); n=[0]
+    def r(m):
+        v=next(it,None); n[0]+=1
+        return m.group(0) if v is None else m.group(0).replace('https://t.me/Consul111bot',ANK+v,1).replace(' target="_blank" rel="noopener"','',1)
+    out=re.sub(r'<a href="https://t\.me/Consul111bot"[^>]*>',r,s)
+    assert n[0]==len(order),(page,n[0])
+    return out
+def polish(s):
+    """Правки 16.12 (вечер): фото консула на всю высоту плашки, «Оставить отзыв» крупнее и золотой, Telegram-канал голубой."""
+    s=re.sub(r'position:absolute;(right|left):0;bottom:0;width:\d+px;height:\d+px;object-fit:cover',r'position:absolute;\1:0;top:0;width:46%;height:100%;object-fit:cover',s)
+    def rv(m):
+        t=m.group(0)
+        if 'background:#eef1f7' not in t: return t
+        t=t.replace('href="'+PRE+'/reviews/"','href="'+PRE+'/reviews/#fb-form"',1) if False else t
+        t=re.sub(r'href="([^"]*/reviews/)"',r'href="\1#fb-form"',t,1)
+        t=t.replace('background:#eef1f7;color:#10285c','background:#c9a85c;color:#10285c',1)
+        t=re.sub(r'padding:\d+px \d+px',lambda x:'padding:18px 32px',t,1)
+        t=re.sub(r'font-size:1[0-9]px','font-size:17px',t,1)
+        return t
+    s=re.sub(r'<a href="[^"]*/reviews/"[^>]*>',rv,s)
+    s=re.sub(r'(<a href="https://t\.me/consulembassy"[^>]*style=")background:rgba\(255,255,255,0\.14\);color:#ffffff',r'\1background:#229ed9;color:#ffffff',s)
+    return s
 def build(page,l):
     suf={'ru':'','en':'En','ar':'Ar'}[l]
     dn='Main9' if page=='main' else 'Visa10'; mn='Mobile9' if page=='main' else 'MobileVisa'
@@ -54,6 +81,7 @@ def build(page,l):
     bd=body(d).replace('<a href="#visa"',f'<a href="{vp(l)}"',1) if page=='main' else body(d)
     bm=body(m).replace('<a href="#visa"',f'<a href="{vp(l)}"',1) if page=='main' else body(m)
     D=blobs(langlinks(bd,l)); M=blobs(langlinks(suffix_ids(bm,'-m'),l))
+    D=polish(svc_links(D,page)); M=polish(svc_links(M,page))
     # рабочая кнопка меню вместо пустого круга из макета (только на телефоне)
     M=re.sub(r'<div style="position:absolute;(right|left):181px;top:20px[^"]*">(?:<span[^>]*></span>){3}</div>','<!--burger-->',M,count=1)
     burger=menu_html(l,page)
@@ -70,7 +98,7 @@ def build(page,l):
 <html lang="{l}" dir="{dirn}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{names}</title>{robots}
 {alts}<link rel="preconnect" href="https://fonts.googleapis.com">{fonts}<style>{css}</style><link rel="stylesheet" href="{PRE}/assets/site.css?v=1"></head><body>
 <div class="dsk" data-w="1280">{D}</div><div class="mob" data-w="390">{M}</div>
-<script src="{PRE}/assets/site.js?v=2"></script></body></html>'''
+<script src="{PRE}/assets/site.js?v=3"></script></body></html>'''
     od=OUT+PRE+path; os.makedirs(od,exist_ok=True); open(od+'/index.html','w',encoding='utf-8').write(html)
     return od
 if os.path.exists(OUT): shutil.rmtree(OUT)

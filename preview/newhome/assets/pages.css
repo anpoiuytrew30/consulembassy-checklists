@@ -38,6 +38,8 @@ body.np{margin:0;background:#f4efe6;color:#10285c;font:16px/1.6 Manrope,system-u
 .cl-item a.cl-name{font-weight:800;font-size:17px;line-height:1.3;text-decoration:none;color:#10285c}
 .cl-item a.cl-name::after{content:"";position:absolute;inset:0;border-radius:inherit}
 .cl-badges{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;position:relative;z-index:1}
+.cl-badges{pointer-events:none}
+.cl-badges a{pointer-events:auto}
 .cl-badge{border:1.5px solid #c9a85c;border-radius:999px;padding:3px 12px;color:#4a5675;background:#fff;font-weight:700}
 .cl-badge--ok{background:#c9a85c;border-color:#c9a85c;color:#10285c}
 a.cl-badge{text-decoration:none;display:inline-flex;align-items:center;min-height:36px;padding:4px 16px}

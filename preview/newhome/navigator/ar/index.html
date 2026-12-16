@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>أي تأشيرة أحتاج؟ — Consul-Bot</title>
-<meta name="description" content="أجب عن سؤالين أو ثلاثة قصيرة وسأخبرك أي قائمة تحقق تناسبك وماذا تفعل بعد ذلك. هذه نصيحة إرشادية وليست استشارة قانونية.">
+<meta name="description" content="أجب عن بعض الأسئلة القصيرة وسأخبرك أي تأشيرة تحتاج وماذا تفعل بعد ذلك. هذه نصيحة إرشادية وليست استشارة قانونية.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=Caveat:wght@700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/new-home/assets/pages.css?v=20261216b">
+<link rel="stylesheet" href="/new-home/assets/pages.css?v=20261216c">
 
 </head>
 <body class="np">
@@ -21,12 +21,15 @@
     </div>
     <p class="np__langs">متوفر أيضًا بـ: <a href="/new-home/navigator/" hreflang="ru" lang="ru">Русский</a> · <a href="/new-home/navigator/en/" hreflang="en" lang="en">English</a></p>
     <h1>أي تأشيرة أحتاج؟</h1>
-    <p class="np__lede">أجب عن سؤالين أو ثلاثة قصيرة وسأخبرك أي قائمة تحقق تناسبك وماذا تفعل بعد ذلك. هذه نصيحة إرشادية وليست استشارة قانونية.</p>
+    <p class="np__lede">أجب عن بعض الأسئلة القصيرة وسأخبرك أي تأشيرة تحتاج وماذا تفعل بعد ذلك. هذه نصيحة إرشادية وليست استشارة قانونية.</p>
   </header>
   <main class="np__main">
     <article class="article"><div class="article__body">
         <style>
         .nv-step{display:inline-block;margin:0 0 10px;padding:4px 14px;border-radius:999px;background:#c9a85c;color:#10285c;font-weight:700;font-size:14px}
+        .nv-res{background:#10285c;border-radius:22px;padding:26px 30px;margin:4px 0 18px;display:flex;flex-direction:column;gap:8px;border-inline-start:8px solid #c9a85c}
+        .nv-res__lead{color:#c9a85c;font-weight:700;font-size:16px}
+        .nv-res__t{color:#fff;font-size:34px;line-height:1.15}
         .nv-q{font-size:30px;line-height:1.2;color:#10285c;margin:4px 0 14px}
         .nv-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 8px}
         .nv-opts .btn{width:100%;min-height:56px;justify-content:flex-start;text-align:start;border-radius:16px;padding:12px 18px;line-height:1.25}
@@ -37,13 +40,13 @@
         .nv-nav .btn:hover{filter:brightness(1.1)}
         .btn--check{background:#5c1a28!important;color:#fff!important;border-color:#5c1a28!important}
         .btn--check:hover{background:#7a2436!important}
-        @media(max-width:700px){.nv-opts{grid-template-columns:1fr}.nv-q{font-size:24px}}
+        @media(max-width:700px){.nv-opts{grid-template-columns:1fr}.nv-q{font-size:24px}.nv-res__t{font-size:26px}}
         </style>
         <div id="nv"></div>
         <noscript><p><a href="/new-home/checklists/ar/">كل القوائم</a></p></noscript>
         <script>
 (function(){
-var D={"t": {"intro": "أجب عن سؤالين أو ثلاثة قصيرة وسأخبرك أي قائمة تحقق تناسبك وماذا تفعل بعد ذلك. هذه نصيحة إرشادية وليست استشارة قانونية.", "step": "السؤال %d من %d", "purpose_t": "لماذا تسافر إلى روسيا؟", "purpose": ["سياحة", "لزيارة أقارب من الدرجة الأولى", "لزيارة صديق أو معارف", "رحلة عمل تجارية", "عمل", "دراسة", "أغراض إنسانية", "للحصول على إقامة مؤقتة أو دائمة", "حماية أو لجوء", "فعالية أو غرض آخر"], "tour_t": "ما جنسيتك؟", "tour_h": "قائمة الدول ذات الإجراء الخاص في قائمة التحقق", "tour_o": ["دولة من قائمة الدول الثلاث عشرة ذات الإجراء الخاص", "دولة أخرى"], "inv_t": "من يدعوك؟", "inv_o": ["دعوة من وزارة الداخلية", "دعوة من وزارة الخارجية", "لا توجد دعوة بعد"], "rel_t": "هل يوجد طلب من قريب مقرّب يحمل الجنسية الروسية؟", "rel_o": ["نعم، يوجد", "ليس بعد"], "place_t": "أين ستقدّم المستندات؟", "place_o": ["في بلد جنسيتي", "في البلد الذي أقيم فيه بإقامة أو بحق إقامة آخر"], "extra_old": "إذا رُفضت تأشيرتك من قبل", "back": "خطوة للخلف", "home": "الرئيسية", "restart": "ابدأ من جديد", "open_bot": "ابدأ في بوت تيليجرام", "res_head": "ما يناسبك", "main": "قائمة التحقق: %s", "extra_h": "ستحتاج أيضًا", "card_ready": "بطاقة المسار، 790 روبلًا", "card_soon": "أخبرني عند صدور البطاقة", "check_btn": "فحص وضعي — 17 دولارًا / 1499 روبلًا", "check_text": "إذا بقيت لديك شكوك، اطلب فحصًا مكتوبًا لوضعك.", "order_note": "اطلب الفحص", "complex_h": "حالة معقدة", "complex": "بحسب إجاباتك، يتوقف نوع التأشيرة على تفاصيل كثيرة: غرض الرحلة والجهة المنظِّمة وبلد التقديم والمستندات. لا نستطيع الإجابة عن ذلك بثقة من استبيان قصير. وإذا قدّمت المستندات دون دراسة وضعك فمن المرجّح جدًا أن ترفض القنصلية طلبك. اطلب منا فحص وضعك: سنحدد أي تأشيرة تحتاج وأي مستندات تقدّم.", "notes_h": "انتبه", "disc": "هذه النصيحة إرشادية ولا تضمن قرار القنصلية."}, "n2": {"inv_no": "تحتاج أولًا إلى دعوة: تُصدرها الجهة الداعية في روسيا عبر وزارة الداخلية أو وزارة الخارجية، ومن دونها لا تُقبل المستندات عادة. التفاصيل في قائمة التحقق.", "rel_no": "تحتاج أولًا إلى طلب من قريب مقرّب يحمل الجنسية الروسية: تُصدر الدعوة بناءً عليه. التفاصيل في قائمة التحقق.", "place": "أنت تقدّم خارج بلد جنسيتك. تلزم إقامة سارية أو حق إقامة آخر في بلد التقديم؛ وقبل التقديم تحقق من القنصلية هناك هل تقبل مستندات مواطني دول أخرى. التفاصيل في قائمة التحقق.", "place_rel": "القريب المقرّب لا يحتاج إلى وثيقة حق الإقامة في بلد التقديم.", "rvp": "قائمة التحقق هذه عن التأشيرة للحصول على إقامة مؤقتة، وليست عن الإقامة نفسها: فالإقامة تُستخرج داخل روسيا."}, "keys": ["tour", "rel", "guest", "biz", "work", "study", "hum", "rvp", "asyl", "other"], "titles": {"chastnaya-viza": "التأشيرة الخاصة إلى روسيا", "delovaya-viza": "تأشيرة العمل التجاري إلى روسيا", "foto-na-vizu": "الصورة لتأشيرة روسيا", "gumanitarnaya-viza": "التأشيرة الإنسانية إلى روسيا", "kak-chitat-vizu": "كيف أتحقق من التأشيرة الروسية", "otkaz-v-vize": "رُفض طلب تأشيرتي إلى روسيا", "pasport-dlya-vizy": "جواز السفر لتأشيرة روسيا", "perenos-vizy": "نقل التأشيرة إلى جواز جديد", "rabochaya-viza": "تأشيرة العمل إلى روسيا", "turisticheskaya-viza": "التأشيرة السياحية إلى روسيا", "turisticheskaya-viza-13-stran": "التأشيرة السياحية، إجراء خاص لـ13 دولة", "uchebnaya-viza": "التأشيرة الدراسية إلى روسيا", "viza-rodstvenniku": "تأشيرة لقريب مواطن روسي", "viza-rvp": "التأشيرة للحصول على تصريح الإقامة المؤقتة", "viza-ubezhishche": "تأشيرة اللجوء إلى روسيا", "viza-v-rossiyu": "ذاهب إلى القنصلية للحصول على تأشيرة روسيا", "vizovaya-anketa": "استمارة التأشيرة إلى روسيا", "priglashenie": "الدعوة لتأشيرة روسيا", "konsulskiy-uchet": "التسجيل القنصلي والإخطار بجنسية ثانية أو إقامة"}, "ready": {"turisticheskaya-viza": true, "turisticheskaya-viza-13-stran": true, "viza-rodstvenniku": true, "chastnaya-viza": true, "delovaya-viza": true, "rabochaya-viza": true, "uchebnaya-viza": true, "gumanitarnaya-viza": true, "perenos-vizy": true, "obrazcy-dokumentov": true, "viza-rvp": false, "viza-ubezhishche": false}, "slugs": {"rel": "viza-rodstvenniku", "guest": "chastnaya-viza", "biz": "delovaya-viza", "work": "rabochaya-viza", "study": "uchebnaya-viza", "hum": "gumanitarnaya-viza", "rvp": "viza-rvp", "asyl": "viza-ubezhishche"}, "t13": "turisticheskaya-viza-13-stran"}, X={"home": "/", "bot": "https://t.me/Consul3_bot?start=navigator_ar", "cl": "/new-home/checklists/ar/", "order": "https://consulembassy.ru/anketa.html?service=situation_check&utm_source=navigator&utm_medium=button&lang=ar"}, root=document.getElementById("nv"), S=[];
+var D={"t": {"intro": "أجب عن بعض الأسئلة القصيرة وسأخبرك أي تأشيرة تحتاج وماذا تفعل بعد ذلك. هذه نصيحة إرشادية وليست استشارة قانونية.", "step": "السؤال %d من %d", "purpose_t": "لماذا تسافر إلى روسيا؟", "purpose": ["سياحة", "لزيارة أقارب من الدرجة الأولى", "لزيارة صديق أو معارف", "رحلة عمل تجارية", "عمل", "دراسة", "أغراض إنسانية", "للحصول على إقامة مؤقتة أو دائمة", "حماية أو لجوء", "فعالية أو غرض آخر"], "tour_t": "ما جنسيتك؟", "tour_h": "قائمة الدول ذات الإجراء الخاص في قائمة التحقق", "tour_o": ["دولة من قائمة الدول الثلاث عشرة ذات الإجراء الخاص", "دولة أخرى"], "inv_t": "من يدعوك؟", "inv_o": ["دعوة من وزارة الداخلية", "دعوة من وزارة الخارجية", "لا توجد دعوة بعد"], "rel_t": "هل يوجد طلب من قريب مقرّب يحمل الجنسية الروسية؟", "rel_o": ["نعم، يوجد", "ليس بعد"], "place_t": "أين ستقدّم المستندات؟", "place_o": ["في بلد جنسيتي", "في البلد الذي أقيم فيه بإقامة أو بحق إقامة آخر"], "extra_old": "إذا رُفضت تأشيرتك من قبل", "res_lead": "بحسب إجاباتك، فأنت على الأرجح تحتاج إلى:", "group_t": "لماذا تسافر إلى روسيا؟", "group": ["سياحة", "لزيارة أحد", "عمل أو دراسة أو رحلة عمل تجارية", "للبقاء في روسيا", "غرض آخر"], "refine": {"visit": {"t": "من ستزور؟", "o": ["أقارب من الدرجة الأولى", "صديق أو معارف"], "k": ["rel", "guest"]}, "do": {"t": "ماذا ستفعل في روسيا تحديدًا؟", "o": ["رحلة عمل تجارية: اجتماعات ومفاوضات دون توظيف", "عمل بموجب عقد عمل", "دراسة"], "k": ["biz", "work", "study"]}, "stay": {"t": "ماذا تريد أن تحصل عليه؟", "o": ["إقامة مؤقتة أو دائمة", "حماية أو لجوء"], "k": ["rvp", "asyl"]}, "other": {"t": "ما غرضك؟", "o": ["إنساني: روابط علمية أو ثقافية أو رياضية أو دينية", "فعالية أو غرض آخر"], "k": ["hum", "other"]}}, "back": "خطوة للخلف", "home": "الرئيسية", "restart": "ابدأ من جديد", "open_bot": "ابدأ في بوت تيليجرام", "res_head": "ما يناسبك", "main": "قائمة التحقق: %s", "extra_h": "ستحتاج أيضًا", "card_ready": "بطاقة المسار، 790 روبلًا", "card_soon": "أخبرني عند صدور البطاقة", "check_btn": "فحص وضعي — 17 دولارًا / 1499 روبلًا", "check_text": "إذا بقيت لديك شكوك، اطلب فحصًا مكتوبًا لوضعك.", "order_note": "اطلب الفحص", "complex_h": "حالة معقدة", "complex": "بحسب إجاباتك، يتوقف نوع التأشيرة على تفاصيل كثيرة: غرض الرحلة والجهة المنظِّمة وبلد التقديم والمستندات. لا نستطيع الإجابة عن ذلك بثقة من استبيان قصير. وإذا قدّمت المستندات دون دراسة وضعك فمن المرجّح جدًا أن ترفض القنصلية طلبك. اطلب منا فحص وضعك: سنحدد أي تأشيرة تحتاج وأي مستندات تقدّم.", "notes_h": "انتبه", "disc": "هذه النصيحة إرشادية ولا تضمن قرار القنصلية."}, "n2": {"inv_no": "تحتاج أولًا إلى دعوة: تُصدرها الجهة الداعية في روسيا عبر وزارة الداخلية أو وزارة الخارجية، ومن دونها لا تُقبل المستندات عادة. التفاصيل في قائمة التحقق.", "rel_no": "تحتاج أولًا إلى طلب من قريب مقرّب يحمل الجنسية الروسية: تُصدر الدعوة بناءً عليه. التفاصيل في قائمة التحقق.", "place": "أنت تقدّم خارج بلد جنسيتك. تلزم إقامة سارية أو حق إقامة آخر في بلد التقديم؛ وقبل التقديم تحقق من القنصلية هناك هل تقبل مستندات مواطني دول أخرى. التفاصيل في قائمة التحقق.", "place_rel": "القريب المقرّب لا يحتاج إلى وثيقة حق الإقامة في بلد التقديم.", "rvp": "قائمة التحقق هذه عن التأشيرة للحصول على إقامة مؤقتة، وليست عن الإقامة نفسها: فالإقامة تُستخرج داخل روسيا."}, "gkeys": ["tour", "visit", "do", "stay", "other"], "keys": ["tour", "rel", "guest", "biz", "work", "study", "hum", "rvp", "asyl", "other"], "titles": {"chastnaya-viza": "التأشيرة الخاصة إلى روسيا", "delovaya-viza": "تأشيرة العمل التجاري إلى روسيا", "foto-na-vizu": "الصورة لتأشيرة روسيا", "gumanitarnaya-viza": "التأشيرة الإنسانية إلى روسيا", "kak-chitat-vizu": "كيف أتحقق من التأشيرة الروسية", "otkaz-v-vize": "رُفض طلب تأشيرتي إلى روسيا", "pasport-dlya-vizy": "جواز السفر لتأشيرة روسيا", "perenos-vizy": "نقل التأشيرة إلى جواز جديد", "rabochaya-viza": "تأشيرة العمل إلى روسيا", "turisticheskaya-viza": "التأشيرة السياحية إلى روسيا", "turisticheskaya-viza-13-stran": "التأشيرة السياحية، إجراء خاص لـ13 دولة", "uchebnaya-viza": "التأشيرة الدراسية إلى روسيا", "viza-rodstvenniku": "تأشيرة لقريب مواطن روسي", "viza-rvp": "التأشيرة للحصول على تصريح الإقامة المؤقتة", "viza-ubezhishche": "تأشيرة اللجوء إلى روسيا", "viza-v-rossiyu": "ذاهب إلى القنصلية للحصول على تأشيرة روسيا", "vizovaya-anketa": "استمارة التأشيرة إلى روسيا", "priglashenie": "الدعوة لتأشيرة روسيا", "konsulskiy-uchet": "التسجيل القنصلي والإخطار بجنسية ثانية أو إقامة"}, "ready": {"turisticheskaya-viza": true, "turisticheskaya-viza-13-stran": true, "viza-rodstvenniku": true, "chastnaya-viza": true, "delovaya-viza": true, "rabochaya-viza": true, "uchebnaya-viza": true, "gumanitarnaya-viza": true, "perenos-vizy": true, "obrazcy-dokumentov": true, "viza-rvp": false, "viza-ubezhishche": false}, "slugs": {"rel": "viza-rodstvenniku", "guest": "chastnaya-viza", "biz": "delovaya-viza", "work": "rabochaya-viza", "study": "uchebnaya-viza", "hum": "gumanitarnaya-viza", "rvp": "viza-rvp", "asyl": "viza-ubezhishche"}, "t13": "turisticheskaya-viza-13-stran"}, X={"home": "/", "bot": "https://t.me/Consul3_bot?start=navigator_ar", "cl": "/new-home/checklists/ar/", "order": "https://consulembassy.ru/anketa.html?service=situation_check&utm_source=navigator&utm_medium=button&lang=ar"}, root=document.getElementById("nv"), S=[];
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
 function link(h,c,x){var e=el("a",c,x);e.href=h;return e;}
 function btn(txt,fn,cls){var b=el("button","btn"+(cls?" "+cls:""),txt);b.type="button";b.onclick=fn;return b;}
@@ -51,7 +54,8 @@ function cl(slug){return X.cl+slug+"/";}
 var KEYS=D.keys, N=D.n2;
 // шаги: S = [ключ цели, ответ2 (если есть), место]
 function needQ2(p){return p==="tour"||p==="biz"||p==="work"||p==="study"||p==="hum"||p==="rel";}
-function total(){var p=S[0];if(p===undefined)return 3;if(p==="other")return 1;return needQ2(p)?3:2;}
+function F(){var g=S[0];if(g===undefined)return [];if(g==="tour")return ["tour"].concat(S.slice(1));return S.slice(1);}
+function total(){var g=S[0],f=F();if(g===undefined||f.length===0)return "3–4";var p=f[0];if(p==="other")return 2;return (g==="tour"?1:2)+(needQ2(p)?1:0)+1;}
 function nav(box,first,last){
  var row=el("p","cl-actions nv-nav");
  if(S.length>0&&!last){row.appendChild(btn(D.t.back,function(){S.pop();draw();},"nv-back"));}
@@ -73,17 +77,19 @@ function ask(title,opts,onpick,hint){
 }
 function push(v){S.push(v);draw();}
 function step(){
- var p=S[0];
- if(S.length===0){ask(D.t.purpose_t,D.t.purpose,function(k){push(KEYS[k]);});return;}
+ if(S.length===0){ask(D.t.group_t,D.t.group,function(k){push(D.gkeys[k]);});return;}
+ var g=S[0];
+ if(g!=="tour"&&S.length===1){var r=D.t.refine[g];ask(r.t,r.o,function(k){push(r.k[k]);});return;}
+ var f=F(),p=f[0];
  if(p==="other"){result();return;}
- if(S.length===1&&needQ2(p)){
+ if(f.length===1&&needQ2(p)){
   if(p==="tour"){var h=el("p","");h.appendChild(document.createTextNode(D.t.tour_h+" "));h.appendChild(link(cl(D.t13),"",D.titles[D.t13]));
    ask(D.t.tour_t,D.t.tour_o,function(k){push(k===0?"c13":"cx");},h);}
   else if(p==="rel"){ask(D.t.rel_t,D.t.rel_o,function(k){push(k===0?"yes":"no");});}
   else{ask(D.t.inv_t,D.t.inv_o,function(k){push(["mvd","mid","no"][k]);});}
   return;
  }
- if(S.length===(needQ2(p)?2:1)){ask(D.t.place_t,D.t.place_o,function(k){push(k===0?"home":"res");});return;}
+ if(f.length===(needQ2(p)?2:1)){ask(D.t.place_t,D.t.place_o,function(k){push(k===0?"home":"res");});return;}
  result();
 }
 function checkBand(){
@@ -93,7 +99,7 @@ function checkBand(){
 }
 function ul(items){var u=el("ul");items.forEach(function(x){u.appendChild(el("li","",x));});return u;}
 function result(){
- var p=S[0],q2=needQ2(p)?S[1]:null,pl=S[S.length-1];
+ var f=F(),p=f[0],q2=needQ2(p)?f[1]:null,pl=f[f.length-1];
  if(p==="other"){
   root.appendChild(el("h2","nv-q",D.t.complex_h));
   root.appendChild(el("p","",D.t.complex));
@@ -107,7 +113,7 @@ function result(){
  if(q2==="no"){notes.push(p==="rel"?"rel_no":"inv_no");}
  if(p==="rvp"){notes.push("rvp");}
  if(pl==="res"){notes.push(p==="rel"?"place_rel":"place");}
- root.appendChild(el("h2","nv-q",D.t.res_head));
+ var rc=el("div","nv-res");rc.appendChild(el("span","nv-res__lead",D.t.res_lead));rc.appendChild(el("b","nv-res__t",D.titles[main]));root.appendChild(rc);
  var m=el("p","cl-actions");m.appendChild(link(cl(main),"btn btn--primary",D.t.main.replace("%s",D.titles[main])));root.appendChild(m);
  var c=el("p","cl-actions");c.appendChild(link(cl(main),"btn",D.ready[main]?D.t.card_ready:D.t.card_soon));root.appendChild(c);
  if(notes.length){root.appendChild(el("h3","",D.t.notes_h));root.appendChild(ul(notes.map(function(k){return N[k];})));}
