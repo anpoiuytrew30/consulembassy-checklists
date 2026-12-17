@@ -69,6 +69,7 @@ def navstrip(l,mobile=False):
     its=''.join(f'<a href="{h}" style="padding:{"8px 12px" if mobile else "9px 16px"};border-radius:999px;font-size:{"14" if mobile else "16"}px;font-weight:700;color:#10285c;text-decoration:none;white-space:nowrap">{t}</a>' for i,(h,t) in enumerate(zip(navpaths(l),NAVT[l])))
     return f'<nav class="vnav" style="display:flex;flex-wrap:wrap;gap:{6 if mobile else 8}px;align-items:center;justify-content:{"flex-start" if mobile else "center"};background:#ffffff;border-radius:{20 if mobile else 999}px;padding:{"8px" if mobile else "8px 12px"}">{its}</nav>'
 def polish(s):
+    s=s.replace('display:flex;gap:12px;flex-wrap:wrap;align-items:center"><span class="hand" style="font-size:24px;color:#5c1a28"','display:flex;gap:12px;flex-wrap:wrap;align-items:center"><span class="hand" style="flex:0 0 100%;font-size:24px;color:#5c1a28"')
     s=re.sub(r'(<a href="/[^"]*") target="_blank" rel="noopener"',r'\1',s)
     """Правки 16.12 (вечер): фото консула на всю высоту плашки, «Оставить отзыв» крупнее и золотой, Telegram-канал голубой."""
     s=re.sub(r'position:absolute;(right|left):0;bottom:0;width:\d+px;height:\d+px;object-fit:cover',r'position:absolute;\1:0;top:0;width:46%;height:100%;object-fit:cover',s)
@@ -97,12 +98,16 @@ def build(page,l):
     D=blobs(langlinks(bd,l)); M=blobs(langlinks(suffix_ids(bm,'-m'),l))
     D=polish(svc_links(D,page)); M=polish(svc_links(M,page))
     if page=='visa':
-        lg=re.compile(r'<a href="https://t\.me/consulembassy" target="_blank" rel="noopener" (style="position:absolute;left:\d+px;top:\d+px;width:\d+px;height:\d+px;z-index:3;display:block[^"]*")>')
+        lg=re.compile(r'<a href="https://t\.me/consulembassy" target="_blank" rel="noopener" (style="position:absolute;(left|right):\d+px;top:\d+px;width:\d+px;height:\d+px;z-index:3;display:block[^"]*")>')
         D=lg.sub(lambda m:f'<a href="{lp(l)}" title="{NAVT[l][0]}" {m.group(1)}>',D,1); M=lg.sub(lambda m:f'<a href="{lp(l)}" title="{NAVT[l][0]}" {m.group(1)}>',M,1)
-        D=D.lstrip(); o=re.search(r'^<div [^>]*width:1280px;[^>]*>',D); assert o,D[:150]
-        D=D[:o.end()]+navstrip(l)+D[o.end():]
-        o=re.search(r'^<div [^>]*width:390px;[^>]*>',M.lstrip()); assert o,M[:150]
-        M=M.lstrip(); M=M[:o.end()]+navstrip(l,True)+M[o.end():]
+        # меню рядом с логотипом в шапке; «Написать консулу» сдвигается к переключателю языков
+        side='right' if l=='ar' else 'left'; opp='left' if l=='ar' else 'right'
+        links=''.join(f'<a href="{h}">{t}</a>' for h,t in zip(navpaths(l),NAVT[l]))
+        nav=f'<nav class="vnav" style="position:absolute;{side}:104px;top:28px;height:56px;z-index:3;display:flex;align-items:center;gap:6px 18px">{links}</nav>'
+        pat=re.compile(r'(<div style="position: absolute; )(?:right|left): 811px(; top: 28px; display: flex; gap: 14px; align-items: center; z-index: 3">)')
+        assert pat.search(D)
+        D=pat.sub(lambda m:nav+m.group(1)+f'{opp}: 205px'+m.group(2),D,1)
+        D=D.replace('padding:16px 26px;border-radius:999px;font-weight:800;font-size:17px;box-shadow:0 0 0 6px','padding:12px 18px;border-radius:999px;font-weight:800;font-size:15px;box-shadow:0 0 0 5px',1)
     # рабочая кнопка меню вместо пустого круга из макета (только на телефоне)
     M=re.sub(r'<div style="position:absolute;(right|left):181px;top:20px[^"]*">(?:<span[^>]*></span>){3}</div>','<!--burger-->',M,count=1)
     burger=menu_html(l,page)
@@ -117,7 +122,7 @@ def build(page,l):
     dirn='rtl' if l=='ar' else 'ltr'
     html=f'''<!doctype html>
 <html lang="{l}" dir="{dirn}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{names}</title>{robots}
-{alts}<link rel="preconnect" href="https://fonts.googleapis.com">{fonts}<style>{css}</style><link rel="stylesheet" href="{PRE}/assets/site.css?v=1"></head><body>
+{alts}<link rel="preconnect" href="https://fonts.googleapis.com">{fonts}<style>{css}</style><link rel="stylesheet" href="{PRE}/assets/site.css?v=2"></head><body>
 <div class="dsk" data-w="1280">{D}</div><div class="mob" data-w="390">{M}</div>
 <script src="{PRE}/assets/site.js?v=3"></script></body></html>'''
     od=OUT+PRE+path; os.makedirs(od,exist_ok=True); open(od+'/index.html','w',encoding='utf-8').write(html)

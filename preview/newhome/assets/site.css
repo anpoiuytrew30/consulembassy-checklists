@@ -35,3 +35,5 @@ html{-webkit-text-size-adjust:100%}body{margin:0;background:#f4efe6;overflow-x:h
 .wl__e{color:#ffb4b4!important;min-height:1em}
 .wl form .wl__btn{background:#c9a85c;margin-top:14px;width:100%}
 .wl__p b{color:#fff}
+
+.vnav a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:6px 0;border-bottom:2px solid transparent;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.55)}.vnav a:hover{color:#c9a85c;border-bottom-color:#c9a85c}

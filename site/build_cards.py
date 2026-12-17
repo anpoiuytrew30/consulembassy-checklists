@@ -224,7 +224,7 @@ def build_catalog(lang):
     rows = []
     for c in CARDS:
         if c["ready"]:
-            badge = '<span class="cl-badge cl-badge--ok">%s</span><span class="cl-badge">%s</span>' % (E(x["pdf"](c["pages"][lang])), E(x["price"]))
+            badge = '<span class="cl-badge cl-badge--ok">%s</span><span class="cl-badge cl-badge--price">%s</span>' % (E(x["pdf"](c["pages"][lang])), E(x["price"]))
         else:
             badge = '<span class="cl-badge">%s</span>' % E(x["soon"])
         rows.append('<li class="cl-item"><a class="cl-name" href="%s">%s</a><span class="cl-badges">%s</span></li>'

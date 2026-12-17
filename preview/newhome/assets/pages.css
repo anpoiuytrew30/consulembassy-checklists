@@ -108,3 +108,15 @@ a.cl-badge{text-decoration:none;display:inline-flex;align-items:center;min-heigh
 
 .np__globe{position:absolute;inset-inline-end:60px;top:96px;width:180px;height:180px;z-index:1;pointer-events:none}
 @media(max-width:900px){.np__globe{display:none}}
+
+/* 17.12: Telegram везде голубой, цена зелёная, платная карта — яркая синяя плашка */
+.btn--tg,.btn[href*="t.me/"]:not(.btn--gold):not(.btn--check){background:#229ed9!important;color:#fff!important;border-color:#229ed9!important}
+.btn--tg:hover,.btn[href*="t.me/"]:not(.btn--gold):not(.btn--check):hover{background:#1b8cc4!important}
+.cl-dl .btn--tg{background:#229ed9!important;color:#fff!important;border-color:#229ed9!important}
+.cl-badge--price{background:#3fcf7a;border-color:#2fb865;color:#0b2a14;font-weight:800;font-size:14px}
+.cl-card{display:block;background:linear-gradient(135deg,#1b4388,#2a62c9);color:#fff!important;border-radius:22px;padding:24px 28px;margin:26px 0;text-decoration:none!important;box-shadow:0 14px 34px rgba(27,67,136,.35);transition:transform .15s,box-shadow .15s}
+.cl-card:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(27,67,136,.45)}
+.cl-card h2{margin:0 0 8px!important;font-size:24px!important;color:#fff!important}
+.cl-card p{margin:0 0 16px!important;color:#e8eefb!important;font-size:16px;line-height:1.5}
+.cl-price{display:inline-block;background:#3fcf7a;color:#0b2a14;border-radius:999px;padding:1px 12px;font-weight:800}
+.cl-card__b{display:inline-flex;align-items:center;background:#fff;color:#10285c;border-radius:999px;padding:12px 24px;font-weight:800;font-size:15px}

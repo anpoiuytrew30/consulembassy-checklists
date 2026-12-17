@@ -46,7 +46,7 @@ T = {
    card_text_live="Маршрутная карта готова: пошаговый путь, образцы «верно / неверно» и нормы. PDF на русском, английском и арабском, 790 ₽.", card_btn_live="Открыть маршрутную карту",
    notify="Сообщить, когда выйдет", notify_ready="Сообщить об открытии продажи",
    check_h="Остались вопросы по Вашей ситуации?", check_text="Проверим Ваш случай индивидуально и скажем, что исправить до подачи.",
-   check_btn="Проверка документов для визы в Россию", bot_open="Открыть в боте", sub="Подписаться на канал",
+   check_btn="Проверка документов для визы в Россию", bot_open="Открыть в Telegram-боте", sub="Telegram-канал «Консульская жизнь»",
    cards_h="Маршрутные карты", back="Все чек-листы", lang_other="Также на:",
    lang_names={"ru": "Русский", "en": "English", "ar": "العربية"},
    foot1="© 2026 Консул-бот. Частный сервис, не аффилирован с государственными органами.",
@@ -64,7 +64,7 @@ T = {
    card_text_live="The route card is ready: step-by-step path, right/wrong samples and legal basis. PDF in Russian, English and Arabic, 790 ₽.", card_btn_live="Open the route card",
    notify="Tell me when it is out", notify_ready="Tell me when sales open",
    check_h="Questions about your situation?", check_text="We check your case individually and tell you what to fix before you apply.",
-   check_btn="Check my situation", bot_open="Open in the bot", sub="Subscribe to the channel",
+   check_btn="Check my situation", bot_open="Open in the Telegram bot", sub="Telegram channel “Consular Life”",
    cards_h="Route cards", back="All checklists", lang_other="Also in:",
    lang_names={"ru": "Русский", "en": "English", "ar": "العربية"},
    foot1="© 2026 Konsul-Bot. A private service, not affiliated with government bodies.",
@@ -82,7 +82,7 @@ T = {
    card_text_live="بطاقة المسار جاهزة: الخطوات والنماذج الصحيحة والخاطئة والأساس القانوني. ملف PDF بالروسية والإنجليزية والعربية، 790 ₽.", card_btn_live="افتح بطاقة المسار",
    notify="أخبرني عند صدورها", notify_ready="أخبرني عند فتح البيع",
    check_h="هل لديك أسئلة عن وضعك؟", check_text="نفحص حالتك بشكل فردي ونقول ما يجب تصحيحه قبل التقديم.",
-   check_btn="فحص وضعي", bot_open="افتح في البوت", sub="اشترك في القناة",
+   check_btn="فحص وضعي", bot_open="افتح في بوت تيليجرام", sub="قناة «الحياة القنصلية» على تيليجرام",
    cards_h="بطاقات المسار", back="كل القوائم", lang_other="متوفر أيضًا بـ:",
    lang_names={"ru": "Русский", "en": "English", "ar": "العربية"},
    foot1="© 2026 Consul-Bot. خدمة خاصة غير تابعة لجهات حكومية.",
@@ -236,7 +236,7 @@ def page_new(lang, title, desc, canon_path, alt_tags, langbar, h1, lede, body, b
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=Caveat:wght@700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{PRE}/assets/pages.css?v=20261216h">
+<link rel="stylesheet" href="{PRE}/assets/pages.css?v=20261217a">
 {extra_head}
 </head>
 <body class="np">
@@ -298,8 +298,8 @@ def build_catalog(lang, items):
             '<span class="cl-badges"><span class="cl-badge cl-badge--ok cl-pdf">PDF</span>%s</span></li>'
             % (base(lang), slug, E(cap(e["title"][lang])), badge))
     body = '        <ul class="cl-list" id="cards">\n          %s\n        </ul>\n' % "\n          ".join(rows)
-    body += ('        <div class="cl-actions"><a class="btn btn--primary" href="%s?start=catalog_%s">%s</a>'
-             '<a class="btn" href="%s">%s</a></div>\n' % (BOT_LIB, lang, E(t["bot_open"]), CHANNEL, E(t["sub"])))
+    body += ('        <div class="cl-actions"><a class="btn btn--tg" href="%s?start=catalog_%s">%s</a>'
+             '<a class="btn btn--tg" href="%s">%s</a></div>\n' % (BOT_LIB, lang, E(t["bot_open"]), CHANNEL, E(t["sub"])))
     alts = {l: base(l) for l in LANGS}
     return page(lang, t["cat_title"], t["cat_meta"], base(lang), alts, t["cat_h1"], t["cat_lede"], body)
 
@@ -315,19 +315,26 @@ def build_topic(lang, e):
     else:
         card_href = "%s?start=notify_%s_%s" % (BOT_LIB, slug, lang)
     inside = "".join("<li>%s</li>" % E(h) for h in e["sections"][lang])
+    if slug in CARD_LIVE:
+        # платная карта: яркая синяя плашка, целиком ссылка, цена зелёная
+        txt = E(t["card_text_live"]).replace("790 ₽", '<b class="cl-price">790 ₽</b>')
+        card_html = ('<a class="cl-card" href="%s"><h2>%s</h2><p>%s</p><span class="cl-card__b">%s &rarr;</span></a>'
+                     % (card_href, E(t["card_h"]), txt, E(t["card_btn_live"])))
+    else:
+        card_html = ('<div class="cl-box"><h2>%s</h2><p>%s</p><p><a class="btn btn--primary" href="%s">%s</a></p></div>'
+                     % (E(t["card_h"]), E(t["card_text_ready"] if ready else t["card_text_soon"]), card_href,
+                        E(t["notify_ready"] if ready else t["notify"])))
     body = (
         '        <div class="cl-grid"><div class="cl-in"><h2>%s</h2><ul class="cl-in__list">%s</ul></div>\n'
         '        <aside class="cl-dl"><span class="cl-dl__tag">%s</span><b>%s</b>'
         '<a class="btn btn--primary" href="%s" download>%s</a>'
-        '<a class="btn" href="%s?start=cl_%s_%s">%s</a></aside></div>\n'
-        '        <div class="cl-box"><h2>%s</h2><p>%s</p>'
-        '<p><a class="btn btn--primary" href="%s%s%s">%s</a></p></div>\n'
+        '<a class="btn btn--tg" href="%s?start=cl_%s_%s">%s</a></aside></div>\n'
+        '        %s\n'
         '        <div class="cta cta--check"><div class="cta__t"><b>%s</b><span>%s</span></div>'
         '<div class="cta__b"><a class="btn btn--gold" href="%s">%s</a></div></div>\n'
         % (E(t["inside"]), inside, E(PDFTAG[lang][0]), E(PDFTAG[lang][1]),
            pdf, E(t["dl"]), BOT_LIB, slug, lang, E(t["bot_open"]),
-           E(t["card_h"]), E(t["card_text_live"] if slug in CARD_LIVE else (t["card_text_ready"] if ready else t["card_text_soon"])),
-           card_href, "", "", E(t["card_btn_live"] if slug in CARD_LIVE else (t["notify_ready"] if ready else t["notify"])),
+           card_html,
            E(t["check_btn"]), E(t["check_text"]), SIT_URL % lang, E(ORDERB[lang])))
     alts = {l: base(l) + slug + "/" for l in LANGS}
     return page(lang, "%s — %s" % (title, t["cl"]), "%s. %s" % (title, t["cat_lede"]),
