@@ -139,7 +139,7 @@ def page(lang, title, desc, canon_path, alts, h1, lede, body, meta_kind="website
     langbar = " · ".join('<a href="%s" hreflang="%s" lang="%s">%s</a>' % (p, l, l, t["lang_names"][l])
                           for l, p in alts.items() if l != lang)
     if PRE:
-        return page_new(lang, title, desc, canon_path, alt_tags, langbar, h1, lede, body, back_href, back_label, extra_head, extra_body)
+        return page_new(lang, title, desc, canon_path, alt_tags, langbar, h1, lede, body, back_href, back_label, extra_head, extra_body, alts)
     return f"""<!DOCTYPE html>
 <html lang="{lang}" dir="{t['dir']}">
 <head>
@@ -222,8 +222,13 @@ a.cl-badge{{text-decoration:none;display:inline-flex;align-items:center;min-heig
 """
 
 
-def page_new(lang, title, desc, canon_path, alt_tags, langbar, h1, lede, body, back_href, back_label, extra_head, extra_body):
+def page_new(lang, title, desc, canon_path, alt_tags, langbar, h1, lede, body, back_href, back_label, extra_head, extra_body, alts=None):
     t = T[lang]
+    alts = alts or {}
+    pill = "".join(
+        ('<span class="on">%s</span>' % l.upper()) if l == lang else
+        ('<a href="%s" hreflang="%s">%s</a>' % (alts.get(l) or (PRE + ("/" if l == "ru" else "/%s/" % l)), l, l.upper()))
+        for l in LANGS)
     home = PRE + ("/" if lang == "ru" else "/%s/" % lang)
     nav_items = [(home, t["home"]), (PRE + "/blog/" + lang + "/", t["blog"]), (PRE + base(lang), t["cl"]), (PRE + t["nvp"], t["nv"]), (PRE + t["rcp"], t["rc"])]
     nav = "".join('<a href="%s"%s>%s</a>' % (h, ' class="on"' if h.rstrip("/") == (PRE + canon_path).rstrip("/") else "", E(n)) for h, n in nav_items)
@@ -236,7 +241,7 @@ def page_new(lang, title, desc, canon_path, alt_tags, langbar, h1, lede, body, b
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=Caveat:wght@700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{PRE}/assets/pages.css?v=20261217a">
+<link rel="stylesheet" href="{PRE}/assets/pages.css?v=20261217b">
 {extra_head}
 </head>
 <body class="np">
@@ -247,8 +252,8 @@ def page_new(lang, title, desc, canon_path, alt_tags, langbar, h1, lede, body, b
       <a href="{home}" class="np__logo"><img src="{PRE}/assets/img/baa8be0306076d689db024ea1250786f.jpg" alt="Consulembassy" width="48" height="48" title="{E(t['home'])}"></a>
       <nav class="np__nav">{nav}</nav>
       <a class="np__cta" href="https://t.me/Consul3_bot?start=consul">{'✍ Написать консулу' if lang=='ru' else ('✍ Write to the consul' if lang=='en' else '✍ اكتب إلى القنصل')}</a>
+      <div class="np__lang">{pill}</div>
     </div>
-    <p class="np__langs">{E(t['lang_other'])} {langbar}</p>
     <h1>{E(h1)}</h1>
     <p class="np__lede">{E(lede)}</p>
   </header>

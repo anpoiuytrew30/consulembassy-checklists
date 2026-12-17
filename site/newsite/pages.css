@@ -120,3 +120,18 @@ a.cl-badge{text-decoration:none;display:inline-flex;align-items:center;min-heigh
 .cl-card p{margin:0 0 16px!important;color:#e8eefb!important;font-size:16px;line-height:1.5}
 .cl-price{display:inline-block;background:#3fcf7a;color:#0b2a14;border-radius:999px;padding:1px 12px;font-weight:800}
 .cl-card__b{display:inline-flex;align-items:center;background:#fff;color:#10285c;border-radius:999px;padding:12px 24px;font-weight:800;font-size:15px}
+
+/* 17.12 (вечер): единая шапка и единый подвал */
+.np__cta{margin-inline-start:0!important}
+.np__lang{margin-inline-start:auto;display:flex;background:#1b4388;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:4px;position:relative;z-index:3}
+.np__lang a,.np__lang span{padding:7px 13px;border-radius:999px;font-size:14px;font-weight:800;color:#fff;text-decoration:none}
+.np__lang .on{background:#fff;color:#10285c}
+@media(max-width:700px){.np__lang{margin-inline-start:0}.np__cta{width:auto!important}}
+.sfoot{margin-top:8px}
+.sfoot a{text-decoration:none}.sfoot a:hover{text-decoration:underline}
+@media(max-width:760px){.sfoot [style*="repeat(3,1fr)"]{grid-template-columns:1fr!important}}
+/* плашки: вся плашка — ссылка */
+.cl-box{position:relative}.cl-box .btn::after{content:"";position:absolute;inset:0;border-radius:22px}
+.np__bar{margin-bottom:20px}
+.np__globe{width:150px;height:150px;top:84px}
+.cl-box:has(.btn){cursor:pointer;transition:box-shadow .15s,transform .15s}.cl-box:has(.btn):hover{box-shadow:0 10px 26px rgba(16,40,92,.16);transform:translateY(-1px)}

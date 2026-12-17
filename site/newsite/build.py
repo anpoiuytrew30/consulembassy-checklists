@@ -68,7 +68,28 @@ def navpaths(l):
 def navstrip(l,mobile=False):
     its=''.join(f'<a href="{h}" style="padding:{"8px 12px" if mobile else "9px 16px"};border-radius:999px;font-size:{"14" if mobile else "16"}px;font-weight:700;color:#10285c;text-decoration:none;white-space:nowrap">{t}</a>' for i,(h,t) in enumerate(zip(navpaths(l),NAVT[l])))
     return f'<nav class="vnav" style="display:flex;flex-wrap:wrap;gap:{6 if mobile else 8}px;align-items:center;justify-content:{"flex-start" if mobile else "center"};background:#ffffff;border-radius:{20 if mobile else 999}px;padding:{"8px" if mobile else "8px 12px"}">{its}</nav>'
+def tg_try(s):
+    # подпись-ссылка внизу карточки с переходом в Telegram → голубая кнопка
+    def r(m):
+        a=m.group(0)
+        return re.sub(r'<span style="margin-top:auto;font-size:\d+px;font-weight:800;color:#1b4388">(.*?)</span></a>$',
+                      r'<span style="margin-top:auto;align-self:flex-start;background:#229ed9;color:#ffffff;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:800">\1</span></a>',a,1,flags=re.S)
+    return re.sub(r'<a href="https://t\.me/[^"]*"[^>]*>(?:(?!</a>).)*?</a>',r,s,flags=re.S)
+def ask_green(s):
+    # плашки «Остались вопросы? Напишите консулу»: светло-зелёный фон, золотая кнопка с рамкой — одинаково по всему сайту
+    out=[];pos=0
+    for m in re.finditer(r'<a href="https://t\.me/Consul3_bot\?start=consul"[^>]*style="background:#c9a85c;color:#10285c;padding:15px 26px[^"]*">',s):
+        a=s.rfind('<div style="background:#10285c;color:#ffffff;border-radius:',0,m.start())
+        if a<0 or m.start()-a>700 or a<pos: continue
+        seg=s[a:m.end()]
+        if 'class="hand"' not in seg: continue
+        seg=seg.replace('background:#10285c;color:#ffffff;border-radius:','background:#e2f0e4;color:#10285c;border-radius:',1)
+        seg=re.sub(r'(class="hand" style="[^"]*)color:#c9a85c',r'\1color:#5c1a28',seg,1)
+        seg=seg.replace('background:#c9a85c;color:#10285c;padding:15px 26px','background:#c9a85c;color:#10285c;border:2px solid #8a6a24;box-shadow:0 4px 12px rgba(138,106,36,.35);padding:13px 24px',1)
+        out.append(s[pos:a]);out.append(seg);pos=m.end()
+    out.append(s[pos:]);return ''.join(out)
 def polish(s):
+    s=tg_try(s); s=ask_green(s)
     s=s.replace('display:flex;gap:12px;flex-wrap:wrap;align-items:center"><span class="hand" style="font-size:24px;color:#5c1a28"','display:flex;gap:12px;flex-wrap:wrap;align-items:center"><span class="hand" style="flex:0 0 100%;font-size:24px;color:#5c1a28"')
     s=re.sub(r'(<a href="/[^"]*") target="_blank" rel="noopener"',r'\1',s)
     """Правки 16.12 (вечер): фото консула на всю высоту плашки, «Оставить отзыв» крупнее и золотой, Telegram-канал голубой."""
@@ -104,10 +125,9 @@ def build(page,l):
         side='right' if l=='ar' else 'left'; opp='left' if l=='ar' else 'right'
         links=''.join(f'<a href="{h}">{t}</a>' for h,t in zip(navpaths(l),NAVT[l]))
         nav=f'<nav class="vnav" style="position:absolute;{side}:104px;top:28px;height:56px;z-index:3;display:flex;align-items:center;gap:6px 18px">{links}</nav>'
-        pat=re.compile(r'(<div style="position: absolute; )(?:right|left): 811px(; top: 28px; display: flex; gap: 14px; align-items: center; z-index: 3">)')
+        pat=re.compile(r'(<div style="position: absolute; )(?:right|left): 811px; top: 28px(; display: flex; gap: 14px; align-items: center; z-index: 3">)')
         assert pat.search(D)
-        D=pat.sub(lambda m:nav+m.group(1)+f'{opp}: 205px'+m.group(2),D,1)
-        D=D.replace('padding:16px 26px;border-radius:999px;font-weight:800;font-size:17px;box-shadow:0 0 0 6px','padding:12px 18px;border-radius:999px;font-weight:800;font-size:15px;box-shadow:0 0 0 5px',1)
+        D=pat.sub(lambda m:nav+m.group(1)+f'{opp}: 32px; bottom: 32px'+m.group(2),D,1)
     # рабочая кнопка меню вместо пустого круга из макета (только на телефоне)
     M=re.sub(r'<div style="position:absolute;(right|left):181px;top:20px[^"]*">(?:<span[^>]*></span>){3}</div>','<!--burger-->',M,count=1)
     burger=menu_html(l,page)

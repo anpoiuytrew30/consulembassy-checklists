@@ -43,11 +43,58 @@ def fix(text,lang):
     text=text.replace('href="/#uslugi"','href="%s/"'%(PRE+('' if lang=='ru' else '/'+lang))).replace('href="/"','href="%s/%s"'%(PRE,'' if lang=='ru' else lang+'/'))
     text=re.sub(r'(<a href="'+PRE+r'/[^"]*") target="_blank" rel="noopener"',r'\1',text)   # внутренние ссылки открываются в той же вкладке: кнопка «Назад» работает
     return text
+# --- единые шапка/подвал/плашки на страницах, кроме главной и «Визы» (17.12) ---
+def extract_footer(lang):
+    h=open(OUT+('' if lang=='ru' else '/'+lang)+'/index.html',encoding='utf-8').read(); d=h[:h.find('<div class="mob"')]
+    mk='<div style="padding:0 8px 32px;display:flex;flex-direction:column;gap:20px;font-size:14px;color:#4a5675">'
+    i=d.find(mk); assert i>=0
+    depth=0
+    for m in re.finditer(r'<div\b|</div>',d[i:]):
+        depth+=1 if m.group(0)!='</div>' else -1
+        if depth==0: return d[i:i+m.end()]
+    raise SystemExit('footer not balanced')
+FOOT={l:extract_footer(l) for l in ('ru','en','ar')}
+NAVT={'ru':['Главная','Блог','Чек-листы','Какая виза нужна?','Маршрутные карты'],'en':['Home','Blog','Checklists','Which visa?','Route cards'],'ar':['الرئيسية','المدونة','قوائم التحقق','أي تأشيرة؟','بطاقات المسار']}
+CTAT={'ru':'✍ Написать консулу','en':'✍ Write to the consul','ar':'✍ اكتب إلى القنصل'}
+HELPQ={'ru':('С какими документами Вам помочь?','Нужна помощь'),'en':('Which documents do you need help with?','Need help'),'ar':('ما المستندات التي تحتاج إلى مساعدة فيها؟','أحتاج مساعدة')}
+def navpaths(l):
+    return [PRE+('/' if l=='ru' else f'/{l}/'),PRE+f'/blog/{l}/',PRE+('/checklists/' if l=='ru' else f'/checklists/{l}/'),PRE+('/navigator/' if l=='ru' else f'/navigator/{l}/'),PRE+('/r/cards/' if l=='ru' else f'/r/{l}/cards/')]
+def standardize(t,lang):
+    t=t.replace('new.css?v=2','new.css?v=3').replace('list.css?v=2','list.css?v=3')
+    t=re.sub(r'<footer class="(?:np__foot|foot)">.*?</footer>','<footer class="sfoot">'+FOOT[lang]+'</footer>',t,count=1,flags=re.S)
+    if '<nav class="nav">' in t:   # страницы блога
+        def nv(m):
+            logo=re.search(r'<img class="logo"[^>]*>',m.group(0)).group(0)
+            P=navpaths(lang); T=NAVT[lang]
+            its=''.join('<a href="%s"%s>%s</a>'%(P[i],' class="cur"' if i==1 else '',T[i]) for i in range(5))
+            return '<nav class="nav"><a class="lg" href="%s">%s</a>%s<a class="navcta" href="https://t.me/Consul3_bot?start=consul">%s</a></nav>'%(P[0],logo,its,CTAT[lang])
+        t=re.sub(r'<nav class="nav">.*?</nav>',nv,t,count=1,flags=re.S)
+        def hp(m):
+            q,b=HELPQ[lang]
+            return '<a class="help help--g" href="%s"><div><b>%s</b><span>%s</span></div><span class="help__b">%s</span></a>'%(navpaths(lang)[0],q,m.group(2),b)
+        t=re.sub(r'<div class="help[^"]*"><div><b>(.*?)</b><span>(.*?)</span></div><a href="[^"]*">(.*?)</a></div>',hp,t,count=1,flags=re.S)
+    return t
+BLOGCSS='''
+/* 17.12: единый подвал, шапка и плашки-ссылки в блоге */
+.sfoot{margin-top:8px}.sfoot a{text-decoration:none}.sfoot a:hover{text-decoration:underline}
+@media(max-width:760px){.sfoot [style*="repeat(3,1fr)"]{grid-template-columns:1fr!important}}
+.nav a.lg{display:flex;text-decoration:none}
+.nav a.navcta{background:#c9a85c;color:#10285c!important;border:2px solid #8a6a24;box-shadow:0 4px 12px rgba(0,0,0,.25);padding:8px 16px;border-radius:999px;font-weight:800;font-size:14px;text-decoration:none!important;white-space:nowrap}
+a.help.help--g{display:flex;background:#e2f0e4;border:0;box-shadow:0 8px 24px rgba(16,40,92,.10);color:#10285c;text-decoration:none;padding:34px 40px;border-radius:30px;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;cursor:pointer}
+a.help.help--g b{font-size:28px;line-height:1.15;color:#10285c}
+a.help.help--g div span{color:#4a5675;font-size:17px;line-height:1.5}
+a.help.help--g .help__b{background:#c9a85c;color:#10285c;border:2px solid #8a6a24;box-shadow:0 4px 12px rgba(138,106,36,.35);padding:15px 30px;border-radius:999px;font-weight:800;font-size:17px;white-space:nowrap}
+.dc,.t1,.t2,.tg{position:relative}.t2>a{position:static}
+.dc a::after,.t1 a::after,.t2 a::after,.tg .tgb::after{content:"";position:absolute;inset:0;border-radius:inherit}
+'''
+for _c in ('new.css','list.css'):
+    open(B+'/'+_c,'a',encoding='utf-8').write(BLOGCSS)
 for dp,_,fs in os.walk(OUT):
     for f in fs:
         if not f.endswith('.html'): continue
         p=os.path.join(dp,f); t=open(p,encoding='utf-8').read()
         m=re.search(r'<html[^>]*lang="(ru|en|ar)"',t); lang=m.group(1) if m else 'ru'
+        t=standardize(t,lang)
         if '/blog/' in p.replace(OUT,'') or p.startswith(OUT+'/index') or True:
             n=fix(t,lang)
             if n!=t: open(p,'w',encoding='utf-8').write(n)
