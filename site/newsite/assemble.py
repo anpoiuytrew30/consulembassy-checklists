@@ -41,6 +41,7 @@ def fix(text,lang):
     text=re.sub(r'https://consulembassy\.ru/blog/(en|ar)/',PRE+r'/blog/\1/',text)
     text=text.replace('https://consulembassy.ru/blog/',PRE+'/blog/'+lang+'/').replace('href="/blog/"','href="%s/blog/%s/"'%(PRE,lang))
     text=text.replace('href="/#uslugi"','href="%s/"'%(PRE+('' if lang=='ru' else '/'+lang))).replace('href="/"','href="%s/%s"'%(PRE,'' if lang=='ru' else lang+'/'))
+    text=re.sub(r'(<a href="'+PRE+r'/[^"]*") target="_blank" rel="noopener"',r'\1',text)   # внутренние ссылки открываются в той же вкладке: кнопка «Назад» работает
     return text
 for dp,_,fs in os.walk(OUT):
     for f in fs:

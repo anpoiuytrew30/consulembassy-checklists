@@ -33,8 +33,11 @@ MENU={
 'ar':dict(t='إلى أين؟',items=[('التأشيرة إلى روسيا','#visa'),('جواز السفر','#passport'),('الجنسية','#citizenship','قريباً'),('التوكيلات والتسجيل القنصلي','#docs'),('المدونة','https://consulembassy.ru/blog/ar/'),('التقييمات','https://consulembassy.ru/reviews/')],cta='✍ اكتب إلى القنصل',soc='تيليغرام · يوتيوب · روتيوب · فيسبوك',label='القائمة',close='إغلاق القائمة')}
 def menu_html(l,page):
     M=MENU[l]; its=''
+    if page=='visa': its+=f'<a href="{lp(l)}" class="mn__i"><span>{NAVT[l][0]}</span><i>›</i></a>'
     for it in M['items']:
         href=it[1]
+        if PRE and href.startswith('https://consulembassy.ru/blog/'): href=PRE+'/blog/'+l+'/'
+        elif PRE and href=='https://consulembassy.ru/reviews/': href=PRE+'/reviews/'
         if href=='#visa': href=vp(l)
         elif href.startswith('#'): href=(href+'-m') if page=='main' else lp(l)+href   # на главной — якоря мобильной копии; со страницы «Виза» — на главную
         badge=f'<em class="mn__b">{it[2]}</em>' if len(it)>2 else ''
@@ -57,7 +60,16 @@ def svc_links(s,page):
     out=re.sub(r'<a href="https://t\.me/Consul111bot"[^>]*>',r,s)
     assert n[0]==len(order),(page,n[0])
     return out
+NAVT={'ru':['Главная','Блог','Чек-листы','Какая виза нужна?','Маршрутные карты'],
+ 'en':['Home','Blog','Checklists','Which visa?','Route cards'],
+ 'ar':['الرئيسية','المدونة','قوائم التحقق','أي تأشيرة؟','بطاقات المسار']}
+def navpaths(l):
+    return [lp(l),PRE+'/blog/'+l+'/',PRE+('/checklists/' if l=='ru' else f'/checklists/{l}/'),PRE+('/navigator/' if l=='ru' else f'/navigator/{l}/'),PRE+('/r/cards/' if l=='ru' else f'/r/{l}/cards/')]
+def navstrip(l,mobile=False):
+    its=''.join(f'<a href="{h}" style="padding:{"8px 12px" if mobile else "9px 16px"};border-radius:999px;font-size:{"14" if mobile else "16"}px;font-weight:700;color:#10285c;text-decoration:none;white-space:nowrap">{t}</a>' for i,(h,t) in enumerate(zip(navpaths(l),NAVT[l])))
+    return f'<nav class="vnav" style="display:flex;flex-wrap:wrap;gap:{6 if mobile else 8}px;align-items:center;justify-content:{"flex-start" if mobile else "center"};background:#ffffff;border-radius:{20 if mobile else 999}px;padding:{"8px" if mobile else "8px 12px"}">{its}</nav>'
 def polish(s):
+    s=re.sub(r'(<a href="/[^"]*") target="_blank" rel="noopener"',r'\1',s)
     """Правки 16.12 (вечер): фото консула на всю высоту плашки, «Оставить отзыв» крупнее и золотой, Telegram-канал голубой."""
     s=re.sub(r'position:absolute;(right|left):0;bottom:0;width:\d+px;height:\d+px;object-fit:cover',r'position:absolute;\1:0;top:0;width:46%;height:100%;object-fit:cover',s)
     def rv(m):
@@ -84,6 +96,13 @@ def build(page,l):
     bm=body(m).replace('<a href="#visa"',f'<a href="{vp(l)}"',1) if page=='main' else body(m)
     D=blobs(langlinks(bd,l)); M=blobs(langlinks(suffix_ids(bm,'-m'),l))
     D=polish(svc_links(D,page)); M=polish(svc_links(M,page))
+    if page=='visa':
+        lg=re.compile(r'<a href="https://t\.me/consulembassy" target="_blank" rel="noopener" (style="position:absolute;left:\d+px;top:\d+px;width:\d+px;height:\d+px;z-index:3;display:block[^"]*")>')
+        D=lg.sub(lambda m:f'<a href="{lp(l)}" title="{NAVT[l][0]}" {m.group(1)}>',D,1); M=lg.sub(lambda m:f'<a href="{lp(l)}" title="{NAVT[l][0]}" {m.group(1)}>',M,1)
+        D=D.lstrip(); o=re.search(r'^<div [^>]*width:1280px;[^>]*>',D); assert o,D[:150]
+        D=D[:o.end()]+navstrip(l)+D[o.end():]
+        o=re.search(r'^<div [^>]*width:390px;[^>]*>',M.lstrip()); assert o,M[:150]
+        M=M.lstrip(); M=M[:o.end()]+navstrip(l,True)+M[o.end():]
     # рабочая кнопка меню вместо пустого круга из макета (только на телефоне)
     M=re.sub(r'<div style="position:absolute;(right|left):181px;top:20px[^"]*">(?:<span[^>]*></span>){3}</div>','<!--burger-->',M,count=1)
     burger=menu_html(l,page)
