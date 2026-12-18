@@ -155,3 +155,41 @@ for _r,_d,_fs in os.walk(OUT):
             _q=os.path.join(_r,_f); _t=open(_q,encoding='utf-8').read()
             _n=_re.sub(r'site\.js\?v=\d+','site.js?v=20261218',_t)
             if _n!=_t: open(_q,'w',encoding='utf-8').write(_n)
+# блог: цвета тем по единой палитре, кнопка «Написать консулу» морская
+def _blogpal():
+    G={'visa':('#c9a85c','#10285c','#3a3a2a','#10285c','#b8e8c4','#12532a','#2f6b45','#12532a'),
+       'pass':('#5c1a28','#ffffff','#e8d5da','#c9a85c','#b02a37','#ffffff','#f6d3d6','#ffd98a'),
+       'poa':('#1b4388','#ffffff','#c9d3ea','#c9a85c','#d4c0f5','#36226b','#5a458f','#36226b'),
+       'reg':('#1f5f5b','#ffffff','#cfe5e2','#c9a85c','#a6e3df','#0c4a47','#2f6a67','#0c4a47'),
+       'cit':('#4b3f72','#ffffff','#ddd7ee','#c9a85c','#5c1a28','#ffffff','#e8d5da','#c9a85c'),
+       'cons':('#10285c','#ffffff','#c9d3ea','#c9a85c','#f3dfa4','#10285c','#6b5a2a','#8a6a24')}
+    for lg in ('ru','en','ar'):
+        f=OUT+'/blog/%s/index.html'%lg
+        if not os.path.exists(f): continue
+        t=open(f,encoding='utf-8').read()
+        def card(m):
+            c=m.group(0); g=m.group(1)
+            if g not in G: return c
+            ob,ot,om,oa,nb,nt,nm,na=G[g]
+            c=c.replace('background:%s;color:%s;--mu:%s;--ac:%s'%(ob,ot,om,oa),'background:%s;color:%s;--mu:%s;--ac:%s'%(nb,nt,nm,na),1)
+            c=c.replace('style="color:%s"'%om,'style="color:%s"'%nm)
+            c=c.replace('stroke="%s"'%ot,'stroke="%s"'%nt).replace('fill="%s"'%ot,'fill="%s"'%nt)
+            c=c.replace('border-color:%s'%oa,'border-color:%s'%na)
+            return c
+        t=re.sub(r'<a class="card[^"]*"[^>]*data-g="([a-z]+)"[^>]*>.*?</a>',card,t,flags=re.S)
+        def chip(m):
+            c=m.group(0); g=m.group(1)
+            if g not in G: return c
+            ob,ot,om,oa,nb,nt,nm,na=G[g]
+            c=re.sub(r'style="background:#[0-9a-f]{6};color:#[0-9a-f]{3,6}"','style="background:%s;color:%s"'%(nb,nt),c,1)
+            return c.replace('stroke="%s"'%ot,'stroke="%s"'%nt)
+        t=re.sub(r'<button type="button" class="chip[^"]*" data-g="([a-z]+)".*?</button>',chip,t,flags=re.S)
+        open(f,'w',encoding='utf-8').write(t)
+    for css in ('list.css','new.css'):
+        q=OUT+'/blog/'+css
+        if os.path.exists(q):
+            x=open(q,encoding='utf-8').read()
+            x=re.sub(r'\.navcta\{[^}]*\}','.navcta{background:#0f6b6b;color:#fff!important;border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.25);padding:8px 16px;border-radius:999px;font-weight:800;font-size:14px;text-decoration:none!important;white-space:nowrap}',x)
+            x+='\n.chip{opacity:.88}.chip.on{opacity:1}\n.help,.help--g{background:#0f6b6b!important;color:#fff!important;box-shadow:0 10px 26px rgba(15,107,107,.3)!important}.help *{color:#fff!important}.help__b{background:#fff!important;color:#0f4a4a!important;border:2px solid #fff!important;box-shadow:none!important}\n'
+            open(q,'w',encoding='utf-8').write(x)
+_blogpal()
