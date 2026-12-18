@@ -296,6 +296,19 @@ _bcss2="""
 if os.path.exists(_nc) and '/* блог: шапка и верх статьи */' not in open(_nc,encoding='utf-8').read():
     open(_nc,'a',encoding='utf-8').write(_bcss2)
 
+
+# главная и «Виза» (мобильная раскладка): меню рядом с эмблемой, «Написать консулу» справа под переключателем языка
+import glob as _g
+for _f in _g.glob(OUT+'/**/*.html',recursive=True):
+    _t=open(_f,encoding='utf-8').read()
+    if 'class="mn__pos"' not in _t: continue
+    _o=_t
+    _t=_t.replace('class="mn__pos" style="position:absolute;right:181px;top:20px','class="mn__pos" style="position:absolute;left:76px;top:20px')
+    _t=_t.replace('class="mn__pos" style="position:absolute;left:181px;top:20px','class="mn__pos" style="position:absolute;right:76px;top:20px')
+    _t=_t.replace('position:absolute;top:80px;display:flex;gap:14px;align-items:center;z-index:3;left:16px','position:absolute;top:70px;display:flex;gap:14px;align-items:center;z-index:3;right:14px')
+    _t=_t.replace('position:absolute;top:80px;display:flex;gap:14px;align-items:center;z-index:3;right:16px','position:absolute;top:70px;display:flex;gap:14px;align-items:center;z-index:3;left:14px')
+    if _t!=_o: open(_f,'w',encoding='utf-8').write(_t)
+
 # цена маршрутной карты в статьях блога: зелёная таблетка (18.12.2026)
 import re as _re, glob as _gl
 _pcss="""
