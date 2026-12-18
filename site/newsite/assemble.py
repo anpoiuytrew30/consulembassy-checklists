@@ -319,7 +319,6 @@ for _f in _g.glob(OUT+'/**/*.html',recursive=True):
     _h,_m=_t[:_i],_t[_i:]
     _o=_m
     _m=_m.replace('margin-top:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap','margin-top:auto;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap')
-    _m=_re2.sub(r'align-self:flex-start(;background:#c9a85c;color:#5c1a28;padding:4px 12px)',r'align-self:center\1',_m)
     _m=_re2.sub(r'(<a [^>]*?)align-self:flex-start([^>]*>(?:✍ Написать консулу|Сообщить, когда выйдет|[^<]*?Notify me[^<]*|[^<]*?Write to the consul[^<]*))',r'\1align-self:center\2',_m)
     _m=_re2.sub(r'(<a [^>]*?)align-self:flex-start([^>]*>[^<]*(?:اكتبوا|أبلغ|أعلمو)[^<]*)',r'\1align-self:center\2',_m)
     if _m!=_o: open(_f,'w',encoding='utf-8').write(_h+_m)
