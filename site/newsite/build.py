@@ -117,8 +117,25 @@ def tg_label(s):
     return re.sub(r'(<a href="https://t\.me/Consul3_bot"[^>]*>)<span class="hand" style="font-size:\d+px;color:#8a6a24">([^<]*)</span>',
         lambda m:m.group(1)+'<span style="align-self:flex-start;background:#229ed9;color:#ffffff;padding:5px 14px;border-radius:999px;font-size:14px;font-weight:800">'+m.group(2)+'</span>',s)
 
+def cl_green(s):
+    """всё про чек-листы — светло-зелёное (шаг 2 пути, блок бесплатных чек-листов, плашка в навигаторе)"""
+    def card(m):
+        return m.group(0)
+    out=[];pos=0
+    for m in re.finditer(r'>2</span><h3',s):
+        a=max(s.rfind('<div ',0,m.start()),s.rfind('<a ',0,m.start()))
+        if m.start()-a>700: continue
+        t=s[a:m.start()]
+        if 'background:#dfe8f6' in t:
+            out.append(s[pos:a]);out.append(t.replace('background:#dfe8f6','background:#e2f0e4',1));pos=m.start()
+    out.append(s[pos:]);s=''.join(out)
+    def box(m):
+        seg=m.group(0)
+        return seg.replace('background:#eef1f7','background:#e2f0e4',1) if re.search(r'чек-лист|[Cc]hecklist|قوائم التحقق',s[m.end():m.end()+500]) else seg
+    return re.sub(r'<div style="background:#eef1f7;border-radius:40px;[^"]*">',box,s)
+
 def polish(s):
-    s=tg_try(s); s=ask_green(s); s=route_blue(s); s=tg_label(s)
+    s=tg_try(s); s=ask_green(s); s=route_blue(s); s=tg_label(s); s=cl_green(s)
     s=s.replace('display:flex;gap:12px;flex-wrap:wrap;align-items:center"><span class="hand" style="font-size:24px;color:#5c1a28"','display:flex;gap:12px;flex-wrap:wrap;align-items:center"><span class="hand" style="flex:0 0 100%;font-size:24px;color:#5c1a28"')
     s=re.sub(r'(<a href="/[^"]*") target="_blank" rel="noopener"',r'\1',s)
     """Правки 16.12 (вечер): фото консула на всю высоту плашки, «Оставить отзыв» крупнее и золотой, Telegram-канал голубой."""
