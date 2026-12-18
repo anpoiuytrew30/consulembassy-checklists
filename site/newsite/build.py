@@ -452,3 +452,9 @@ for p in ['main','visa']:
 ad=OUT+PRE+'/assets'; os.makedirs(ad+'/img',exist_ok=True)
 for f in os.listdir('img'): shutil.copy('img/'+f,ad+'/img/'+f)
 shutil.copy('site.css',ad+'/site.css'); shutil.copy('site.js',ad+'/site.js')
+_sj=open('site.js',encoding='utf-8').read(); _bar=_sj[_sj.find('/* Плашка «мы только запускаемся»'):]
+import os as _os
+for _p in (ad+'/../blog/site.js',):
+    if _os.path.exists(_p):
+        _t=open(_p,encoding='utf-8').read()
+        if 'ce_launch_bar_v1' not in _t: open(_p,'a',encoding='utf-8').write('\n'+_bar)

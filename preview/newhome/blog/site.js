@@ -19,3 +19,29 @@ step1();o.querySelector('.wl__x').onclick=close;o.onclick=function(e){if(e.targe
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="Consul3_bot?start=wait_"]');if(!a)return;var m=a.href.match(/start=wait_([a-z0-9_]+?)_(ru|en|ar)$/i);if(!m)return;e.preventDefault();open(a.href,m[1])});
 })();
+
+/* Плашка «мы только запускаемся» (18.12.2026): внизу, закрывается крестиком, один раз */
+(function(){
+try{
+var K='ce_launch_bar_v1';
+try{if(localStorage.getItem(K))return;}catch(e){}
+var lg=(document.documentElement.lang||'ru').slice(0,2);
+var T={
+ru:{t:'Мы только запускаемся и тестируем оплату, поэтому цены сейчас минимальные: дешевле Вы вряд ли найдёте. Позже они станут выше.',b:'Выбрать услугу',x:'Закрыть'},
+en:{t:'We are just getting started and testing payments, so prices are at their lowest for now: you are unlikely to find cheaper. They will go up later.',b:'Choose a service',x:'Close'},
+ar:{t:'نحن في بداية الطريق ونختبر الدفع، لذلك الأسعار الآن في أدنى مستوى لها، ومن غير المرجح أن تجد أرخص منها. سترتفع لاحقًا.',b:'اختر الخدمة',x:'إغلاق'}
+}[lg]||null;
+if(!T)return;
+var m=location.pathname.match(/^(.*?\/new-home)(\/|$)/);var base=m?m[1]:'';
+var home=base+(lg==='ru'?'/':'/'+lg+'/');
+var el=document.getElementById('services')||document.getElementById('visa');
+var href=el&&(location.pathname===home||location.pathname===home+'index.html')?'#'+el.id:home;
+var d=document.createElement('div');
+d.setAttribute('role','status');
+d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:880px;margin:0 auto;background:#0f6b6b;color:#fff;border-radius:18px;padding:12px 44px 12px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;box-shadow:0 10px 30px rgba(16,40,92,.35);font:600 14px/1.4 Manrope,Arial,sans-serif';
+d.innerHTML='<span style="flex:1 1 260px">'+T.t+'</span><a href="'+href+'" style="background:#fff;color:#0f4a4a;border-radius:999px;padding:9px 18px;font-weight:800;text-decoration:none;white-space:nowrap">'+T.b+'</a><button type="button" aria-label="'+T.x+'" style="position:absolute;top:8px;'+(lg==='ar'?'left':'right')+':10px;background:none;border:0;color:#fff;font-size:24px;line-height:1;cursor:pointer;padding:4px 8px">\u00d7</button>';
+d.querySelector('button').onclick=function(){d.remove();try{localStorage.setItem(K,'1');}catch(e){}};
+d.querySelector('a').onclick=function(){try{localStorage.setItem(K,'1');}catch(e){}};
+document.body.appendChild(d);
+}catch(e){}
+})();

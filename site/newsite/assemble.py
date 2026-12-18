@@ -142,3 +142,8 @@ for lang in ('ru','en','ar'):
         t=t[:i]+'<div class="buy">'+vis+mark+t[i+len(mark):j]+'</div></div>'+t[j+6:]
         open(f,'w',encoding='utf-8').write(t); cnt+=1
 print('gallery pages',cnt)
+# плашка «мы только запускаемся» и в blog/site.js (старая копия скрипта)
+_sj=open('site.js',encoding='utf-8').read(); _bar=_sj[_sj.find('/* Плашка «мы только запускаемся»'):]
+_p=OUT+'/blog/site.js'
+if os.path.exists(_p) and 'ce_launch_bar_v1' not in open(_p,encoding='utf-8').read():
+    open(_p,'a',encoding='utf-8').write('\n'+_bar)
