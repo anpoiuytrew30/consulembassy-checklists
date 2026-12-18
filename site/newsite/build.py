@@ -209,7 +209,7 @@ def _teal_btn(tag,on_teal):
 ASKBTN=re.compile(r'<a href="https://t\.me/Consul3_bot(?:\?start=consul)?"[^>]*style="[^"]*background:[^>]*>')
 def palette2(s,page):
     # 1) плитки направлений в первом экране
-    HERO={'visa/':('#b8e8c4','#12532a','#12532a'),'#passport':('#d3dce8','#26324a','#26324a'),'#docs':('#d4c0f5','#36226b','#36226b')}
+    HERO={'visa/':('#b8e8c4','#12532a','#12532a'),'#passport':('#b02a37','#ffffff','#ffd98a'),'#docs':('#d4c0f5','#36226b','#36226b')}
     def hero(m):
         op=m.group(0); key=m.group(1)
         for k,(bg,fg,lab) in HERO.items():
@@ -264,7 +264,7 @@ def palette2(s,page):
         # 5) подложки разделов: по порядку «песочных» — визы, доверенности, соцсети
         s=re.sub(r'(<div id="visa(?:-m)?" style="background:)#eadfca',r'\1#b8e8c4',s)
         s=re.sub(r'(<div id="docs(?:-m)?" style="background:)#eadfca',r'\1#d4c0f5',s)
-        s=re.sub(r'(<div id="passport(?:-m)?" style="background:)#dde5f4',r'\1#d3dce8',s)
+        s=re.sub(r'(<div id="passport(?:-m)?" style="background:)#dde5f4',r'\1#f6c9cd',s)
         s=re.sub(r'(<div style="background:)#eadfca(;border-radius:(?:40|26)px)',r'\1#f3dfa4\2',s)
         # отзывы — небесный, «Разбор ситуации» — малина, личная консультация — хвойный
         def big(m):
