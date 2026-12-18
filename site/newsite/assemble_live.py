@@ -346,7 +346,7 @@ _bcss3="""
 .hero{padding-bottom:44px}
 .hero .nav a.navcta{bottom:42px;inset-inline-end:44px}
 .hero--blog .search{max-width:420px}
-.hero--blog .nav a.navcta{bottom:80px}
+.hero--blog .nav a.navcta{bottom:80px;height:48px;box-sizing:border-box;display:inline-flex;align-items:center;padding:0 26px;font-size:16px}
 }
 """
 if os.path.exists(_nc) and '/* блог: кнопка на уровне поиска и даты */' not in open(_nc,encoding='utf-8').read():
