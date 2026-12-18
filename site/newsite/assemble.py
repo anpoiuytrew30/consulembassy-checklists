@@ -309,6 +309,21 @@ for _f in _g.glob(OUT+'/**/*.html',recursive=True):
     _t=_t.replace('position:absolute;top:80px;display:flex;gap:14px;align-items:center;z-index:3;right:16px','position:absolute;top:70px;display:flex;gap:14px;align-items:center;z-index:3;left:14px')
     if _t!=_o: open(_f,'w',encoding='utf-8').write(_t)
 
+
+# мобильная раскладка: «Скоро», цены и кнопки в карточках по центру
+import re as _re2
+for _f in _g.glob(OUT+'/**/*.html',recursive=True):
+    _t=open(_f,encoding='utf-8').read()
+    _i=_t.find('class="mob"')
+    if _i<0: continue
+    _h,_m=_t[:_i],_t[_i:]
+    _o=_m
+    _m=_m.replace('margin-top:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap','margin-top:auto;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap')
+    _m=_re2.sub(r'align-self:flex-start(;background:#c9a85c;color:#5c1a28;padding:4px 12px)',r'align-self:center\1',_m)
+    _m=_re2.sub(r'(<a [^>]*?)align-self:flex-start([^>]*>(?:✍ Написать консулу|Сообщить, когда выйдет|[^<]*?Notify me[^<]*|[^<]*?Write to the consul[^<]*))',r'\1align-self:center\2',_m)
+    _m=_re2.sub(r'(<a [^>]*?)align-self:flex-start([^>]*>[^<]*(?:اكتبوا|أبلغ|أعلمو)[^<]*)',r'\1align-self:center\2',_m)
+    if _m!=_o: open(_f,'w',encoding='utf-8').write(_h+_m)
+
 # цена маршрутной карты в статьях блога: зелёная таблетка (18.12.2026)
 import re as _re, glob as _gl
 _pcss="""
