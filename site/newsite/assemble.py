@@ -147,3 +147,11 @@ _sj=open('site.js',encoding='utf-8').read(); _bar=_sj[_sj.find('/* Плашка 
 _p=OUT+'/blog/site.js'
 if os.path.exists(_p) and 'ce_launch_bar_v1' not in open(_p,encoding='utf-8').read():
     open(_p,'a',encoding='utf-8').write('\n'+_bar)
+# сброс кэша скрипта (nginx отдаёт .js на 30 дней)
+import re as _re
+for _r,_d,_fs in os.walk(OUT):
+    for _f in _fs:
+        if _f.endswith('.html'):
+            _q=os.path.join(_r,_f); _t=open(_q,encoding='utf-8').read()
+            _n=_re.sub(r'site\.js\?v=\d+','site.js?v=20261218',_t)
+            if _n!=_t: open(_q,'w',encoding='utf-8').write(_n)
