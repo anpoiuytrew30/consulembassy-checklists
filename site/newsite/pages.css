@@ -180,3 +180,10 @@ a.nv-pl--rc .nv-price{color:#0a3b20!important}
 .cl-item--map .cl-badge.cl-badge--price{background:#3fcf7a!important;border-color:#2fb865!important;color:#0a3b20!important}
 .cl-box--free{background:#d8ee82!important;border:1.5px solid #b9d04d!important;color:#2d4700}
 .cl-box--free h2,.cl-box--free p{color:#2d4700!important}
+
+/* 18.12 (ночь): шапка страниц — язык в правом верхнем углу, «Написать консулу» в правом нижнем */
+.np__bar{position:static!important;padding-inline-end:150px}
+.np__lang{position:absolute!important;top:20px;inset-inline-end:22px;margin:0!important;z-index:4}
+.np__cta{position:absolute!important;inset-inline-end:24px;bottom:20px;margin:0!important;width:auto!important;z-index:4}
+.np__hero{padding-bottom:84px!important}
+@media(max-width:700px){.np__bar{padding-inline-end:136px}.np__hero{padding-bottom:80px!important}}

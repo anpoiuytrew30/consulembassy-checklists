@@ -231,7 +231,7 @@ for _r,_d,_fs in os.walk(OUT):
     for _f in _fs:
         if _f.endswith('.html'):
             _q=os.path.join(_r,_f); _t=open(_q,encoding='utf-8').read()
-            _n=_re.sub(r'site\.js\?v=\d+','site.js?v=20261218',_t)
+            _n=_re.sub(r'site\.js\?v=\d+','site.js?v=20261219',_t)
             if _n!=_t: open(_q,'w',encoding='utf-8').write(_n)
 # блог: цвета тем по единой палитре, кнопка «Написать консулу» морская
 def _blogpal():
@@ -275,6 +275,26 @@ _blogpal()
 _nc=OUT+'/blog/new.css'
 if os.path.exists(_nc) and 'статья: цвета услуг' not in open(_nc,encoding='utf-8').read():
     open(_nc,'a',encoding='utf-8').write('\n/* статья: цвета услуг по единой палитре (18.12.2026) */\n.sd--f,.dc--n{background:#d8ee82!important;border:1.5px solid #b9d04d!important;color:#2d4700!important}\n.sd--f .sd__i{background:#bcd850!important;color:#2d4700!important}\n.sd--f em{color:#4a6a00!important}\n.dc--n .dc__f{border-top-color:#8fa82a!important}\n.dc--n .dc__f a{background:#2d4700!important;color:#fff!important}\n.sd--p,.dc--w{background:linear-gradient(135deg,#163670,#1b4388)!important;color:#fff!important}\n.sd--p .sd__i{background:#fff!important;color:#10285c!important}\n.sd--p em{color:#cfe0ff!important}\n.dc--w .dc__f{border-top-color:#fff!important}\n.dc--w .dc__f a{background:#fff!important;color:#10285c!important}\n.t1{background:#b5287f!important;color:#fff!important}\n.t1 i{color:#ffd9ef!important}\n.t1 span{color:#ffe6f4!important}\n.t1 a{background:#fff!important;color:#7a1a57!important;border:0!important;box-shadow:none!important}\n.t2{background:#1f4a3a!important;color:#fff!important}\n.t2 i{color:#ffd98a!important}\n.t2 span{color:#d3ece0!important}\n.t2 a{background:#fff!important;color:#1f4a3a!important}\n')
+
+
+# блог: кнопка «Написать консулу» внизу справа, читаемый заголовок, содержание и карточки над статьёй (18.12.2026)
+_bcss2="""
+/* блог: шапка и верх статьи */
+.hero{padding-bottom:84px}
+.hero .nav{position:static!important;padding-inline-end:150px}
+.hero .nav a.navcta{position:absolute;inset-inline-end:24px;bottom:22px;z-index:4}
+.hero .lang{z-index:5!important}
+@media(min-width:701px){.hero h1{max-width:66%}.hero__c{width:340px;-webkit-mask-image:linear-gradient(to left,#000 40%,transparent 100%);mask-image:linear-gradient(to left,#000 40%,transparent 100%)}[dir=rtl] .hero__c{-webkit-mask-image:linear-gradient(to right,#000 40%,transparent 100%);mask-image:linear-gradient(to right,#000 40%,transparent 100%)}}
+@media(max-width:700px){.hero{padding-bottom:78px}.hero .nav{padding-inline-end:118px}}
+.row{flex-direction:column!important}
+.side{order:-1;width:100%!important;position:static!important;display:grid;grid-template-columns:1.3fr 1fr;gap:14px 16px;align-items:stretch}
+.side .toc{grid-row:1 / span 2}
+.side .toc:only-child{grid-column:1 / -1}
+.side .sd{align-self:stretch}
+@media(max-width:700px){.side{grid-template-columns:1fr}.side .toc{grid-row:auto}}
+"""
+if os.path.exists(_nc) and '/* блог: шапка и верх статьи */' not in open(_nc,encoding='utf-8').read():
+    open(_nc,'a',encoding='utf-8').write(_bcss2)
 
 # цена маршрутной карты в статьях блога: зелёная таблетка (18.12.2026)
 import re as _re, glob as _gl

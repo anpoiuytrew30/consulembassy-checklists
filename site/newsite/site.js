@@ -25,7 +25,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 function fit(){var w=document.documentElement.clientWidth;var mob=w<=820;
  document.querySelectorAll('.dsk>div,.mob>div').forEach(function(n){var base=+n.parentNode.getAttribute('data-w');var z=1;
   if(n.parentNode.classList.contains('dsk')){if(w<base)z=w/base}else{z=Math.min(w/base,1.35)}
-  n.style.zoom=z===1?'':z});}
+  n.style.zoom=z===1?'':z;if(!n.parentNode.classList.contains('dsk'))n.style.width=Math.round(w/z)+'px'});}
 fit();window.addEventListener('resize',fit);
 var mn=document.getElementById('mn');if(mn){document.body.appendChild(mn);
  var b=document.querySelector('.mn__btn');
