@@ -338,6 +338,37 @@ for _f in _g.glob(OUT+'/**/*.html',recursive=True):
     _n=_re3.sub(r'pages\.css\?v=[A-Za-z0-9]+','pages.css?v=20261218b',_t)
     if _n!=_t: open(_f,'w',encoding='utf-8').write(_n)
 
+
+# 18.12 (23:00): блог — «Написать консулу» на уровне поиска / даты; главная — кнопка в одну строку с меню и языками
+_bcss3="""
+/* блог: кнопка на уровне поиска и даты */
+@media(min-width:701px){
+.hero{padding-bottom:44px}
+.hero .nav a.navcta{bottom:42px;inset-inline-end:44px}
+.hero--blog .search{max-width:480px}
+.hero--blog .nav a.navcta{bottom:48px}
+}
+"""
+if os.path.exists(_nc) and '/* блог: кнопка на уровне поиска и даты */' not in open(_nc,encoding='utf-8').read():
+    open(_nc,'a',encoding='utf-8').write(_bcss3)
+import re as _re4
+for _f in _g.glob(OUT+'/**/*.html',recursive=True):
+    _t=open(_f,encoding='utf-8').read()
+    _i=_t.find('class="mob"')
+    if _i<0 or 'class="mn__pos"' not in _t: continue
+    _h,_m=_t[:_i],_t[_i:]; _o=_m
+    # убрать эмблему в шапке (она есть в меню), меню в угол, кнопка в строку
+    _m=_re4.sub(r'<a href="https://t\.me/consulembassy"[^>]*style="position:absolute;(?:left|right):16px;top:16px;width:48px;height:48px;[^"]*"><img[^>]*></a>','',_m,count=1)
+    _m=_re4.sub(r'<a href="[^"]*" title="[^"]*" style="position:absolute;(?:left|right):16px;top:16px;width:48px;height:48px;[^"]*"><img[^>]*></a>','',_m,count=1)
+    _m=_m.replace('class="mn__pos" style="position:absolute;left:76px;top:20px','class="mn__pos" style="position:absolute;left:14px;top:20px')
+    _m=_m.replace('class="mn__pos" style="position:absolute;right:76px;top:20px','class="mn__pos" style="position:absolute;right:14px;top:20px')
+    _m=_m.replace('position:absolute;top:70px;display:flex;gap:14px;align-items:center;z-index:3;right:14px','position:absolute;top:20px;display:flex;gap:14px;align-items:center;z-index:3;left:60px')
+    _m=_m.replace('position:absolute;top:70px;display:flex;gap:14px;align-items:center;z-index:3;left:14px','position:absolute;top:20px;display:flex;gap:14px;align-items:center;z-index:3;right:60px')
+    _m=_m.replace('padding:12px 20px;border-radius:999px;font-weight:800;font-size:15px;box-shadow:0 0 0 6px rgba(201,168,92,0.28),0 10px 28px rgba(0,0,0,0.35)','padding:11px 9px;height:40px;box-sizing:border-box;display:flex;align-items:center;border-radius:999px;font-weight:800;font-size:12.5px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,0.3)')
+    _m=_m.replace('width:157px;height:40px','width:130px;height:40px').replace('padding:8px 14px;border-radius:999px;font-size:15px','padding:8px 9px;border-radius:999px;font-size:14px')
+    _m=_m.replace('padding:150px 18px 26px','padding:92px 18px 26px',1)
+    if _m!=_o: open(_f,'w',encoding='utf-8').write(_h+_m)
+
 # цена маршрутной карты в статьях блога: зелёная таблетка (18.12.2026)
 import re as _re, glob as _gl
 _pcss="""

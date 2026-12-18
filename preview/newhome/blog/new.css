@@ -143,5 +143,13 @@ a.help.help--g .help__b{background:#c9a85c;color:#10285c;border:2px solid #8a6a2
 .side .sd{align-self:stretch}
 @media(max-width:700px){.side{grid-template-columns:1fr}.side .toc{grid-row:auto}}
 
+/* блог: кнопка на уровне поиска и даты */
+@media(min-width:701px){
+.hero{padding-bottom:44px}
+.hero .nav a.navcta{bottom:42px;inset-inline-end:44px}
+.hero--blog .search{max-width:480px}
+.hero--blog .nav a.navcta{bottom:48px}
+}
+
 /* статья: ценник */
 .sd--p em.pr,.dc--w .dc__f b.pr{display:inline-block;background:#3fcf7a!important;color:#0a3b20!important;padding:3px 12px;border-radius:999px;font-weight:800;font-style:normal}
