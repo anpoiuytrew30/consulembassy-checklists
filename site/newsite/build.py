@@ -218,8 +218,33 @@ def passport_pills(s):
     def f(m):
         seg=m.group(0)
         seg=seg.replace('background:#ffffff;color:#10285c','background:#d8ee82;color:#2d4700;border:1.5px solid #b9d04d')
-        return re.sub(r'href="[^"]*(?:zagranpasport|otkaz-v-prieme)[^"]*"','href="'+PRE+'/checklists/"',seg)
+        return seg
     return re.sub(r'<a href="[^"]*(?:zagranpasport|otkaz-v-prieme)[^"]*"[^>]*background:#ffffff;color:#10285c[^>]*>',f,s)
+
+def soon_links(s):
+    """карточки «Чек-лист» и «Маршрутная карта» со значком «Скоро» (загранпаспорт, гражданство) -> предзапись в боте"""
+    out=[];pos=0
+    for sec in ('passport','citizenship'):
+        for m in re.finditer(r'<div id="%s(?:-m)?"[^>]*>'%sec,s):
+            i=m.start(); e=_blk_end(s,i,'div'); seg=s[i:e]
+            res=[];p=0
+            for c in re.finditer(r'<div style="[^"]*dashed[^"]*">|<div style="[^"]*border:[^"]*dashed[^>]*>',seg):
+                a=c.start()
+                if a<p: continue
+                b=_blk_end(seg,a,'div'); card=seg[a:b]
+                h=re.search(r'<h3[^>]*>([^<]*)</h3>',card)
+                if not h or 'Скоро' not in card and 'Soon' not in card and 'قريب' not in card: continue
+                t=h.group(1)
+                if re.search(r'[\u0600-\u06FF]',t): lg='ar'
+                elif re.search(r'[A-Za-z]',t): lg='en'
+                else: lg='ru'
+                kind='cl' if re.search(r'Чек-лист|Checklist|قائمة',t) else 'map' if re.search(r'Маршрутн|Route|خريطة',t) else None
+                if not kind: continue
+                res.append(seg[p:a]); res.append('<a href="https://t.me/Consul3_bot?start=wait_%s_%s_%s" style="display:contents;color:inherit;text-decoration:none">'%(sec,kind,lg)+card+'</a>'); p=b
+            res.append(seg[p:])
+            new=''.join(res)
+            if new!=seg: out.append(s[pos:i]); out.append(new); pos=e
+    out.append(s[pos:]); return ''.join(out)
 
 TEAL='#0f6b6b'
 def _sub_bg(op,bg):
@@ -237,6 +262,7 @@ ASKBTN=re.compile(r'<a href="https://t\.me/Consul3_bot(?:\?start=consul)?"[^>]*s
 def palette2(s,page):
     s=swap_passport(s)
     s=passport_pills(s)
+    s=soon_links(s)
     s=s.replace('background:#e2f0e4;color:#10285c;border-radius:32px;padding:34px 40px;','background:#e2f0e4;color:#10285c;border-radius:24px;padding:16px 28px;')
     # 1) плитки направлений в первом экране
     HERO={'visa/':('#b8e8c4','#12532a','#12532a'),'#passport':('#b02a37','#ffffff','#ffd98a'),'#docs':('#d4c0f5','#36226b','#36226b')}
