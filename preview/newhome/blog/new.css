@@ -108,3 +108,23 @@ a.help.help--g .help__b{background:#c9a85c;color:#10285c;border:2px solid #8a6a2
 
 .chip{opacity:.88}.chip.on{opacity:1}
 .help,.help--g{background:#0f6b6b!important;color:#fff!important;box-shadow:0 10px 26px rgba(15,107,107,.3)!important}.help *{color:#fff!important}.help__b{background:#fff!important;color:#0f4a4a!important;border:2px solid #fff!important;box-shadow:none!important}
+
+/* статья: цвета услуг по единой палитре (18.12.2026) */
+.sd--f,.dc--n{background:#d8ee82!important;border:1.5px solid #b9d04d!important;color:#2d4700!important}
+.sd--f .sd__i{background:#bcd850!important;color:#2d4700!important}
+.sd--f em{color:#4a6a00!important}
+.dc--n .dc__f{border-top-color:#8fa82a!important}
+.dc--n .dc__f a{background:#2d4700!important;color:#fff!important}
+.sd--p,.dc--w{background:linear-gradient(135deg,#163670,#1b4388)!important;color:#fff!important}
+.sd--p .sd__i{background:#fff!important;color:#10285c!important}
+.sd--p em{color:#cfe0ff!important}
+.dc--w .dc__f{border-top-color:#fff!important}
+.dc--w .dc__f a{background:#fff!important;color:#10285c!important}
+.t1{background:#b5287f!important;color:#fff!important}
+.t1 i{color:#ffd9ef!important}
+.t1 span{color:#ffe6f4!important}
+.t1 a{background:#fff!important;color:#7a1a57!important;border:0!important;box-shadow:none!important}
+.t2{background:#1f4a3a!important;color:#fff!important}
+.t2 i{color:#ffd98a!important}
+.t2 span{color:#d3ece0!important}
+.t2 a{background:#fff!important;color:#1f4a3a!important}
