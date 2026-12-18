@@ -159,3 +159,17 @@ a.nv-pl--rc .nv-price{color:#0a3b20!important}
 .cl-dl{background:#d8ee82;color:#2d4700;box-shadow:0 14px 34px rgba(90,120,0,.22)}
 .cl-dl__tag{background:rgba(45,71,0,.12);color:#2d4700}
 .cl-dl .btn--primary{background:#2d4700!important;color:#fff!important;border-color:#2d4700!important}
+/* каталоги: чек-листы лаймовые, маршрутные карты синие (18.12.2026) */
+.cl-item{background:#d8ee82;border-color:#b9d04d}
+.cl-item:hover{border-color:#8fa82a;box-shadow:0 6px 18px rgba(90,120,0,.2)}
+.cl-item a.cl-name{color:#2d4700}
+.cl-badge{background:#f3fad0;border-color:#b9d04d;color:#2d4700}
+.cl-badge--ok{background:#1b4388;border-color:#1b4388;color:#fff}
+.cl-badge--ok.cl-pdf{background:#f3fad0;border-color:#b9d04d;color:#2d4700}
+.cl-item:has(.cl-badge--price){background:linear-gradient(135deg,#163670,#1b4388);border-color:#163670}
+.cl-item:has(.cl-badge--price) a.cl-name{color:#fff}
+.cl-item:has(.cl-badge--price):hover{border-color:#e8c987}
+.cl-item:has(.cl-badge--price) .cl-badge--ok{background:#fff;border-color:#fff;color:#10285c}
+.cl-item .cl-badge--ok:not(.cl-pdf){color:#fff!important}
+.cl-item:has(.cl-badge--price) .cl-badge--ok{color:#10285c!important}
+.cl-item .cl-badge.cl-badge--price{background:#3fcf7a!important;border-color:#2fb865!important;color:#0a3b20!important}

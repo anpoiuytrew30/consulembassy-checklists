@@ -131,7 +131,7 @@ def cl_green(s):
     out.append(s[pos:]);s=''.join(out)
     def box(m):
         seg=m.group(0)
-        return seg.replace('background:#eef1f7','background:#eaf6b8',1) if re.search(r'чек-лист|[Cc]hecklist|قوائم التحقق',s[m.end():m.end()+500]) else seg
+        return seg.replace('background:#eef1f7','background:#d8ee82',1) if re.search(r'чек-лист|[Cc]hecklist|قوائم التحقق',s[m.end():m.end()+500]) else seg
     return re.sub(r'<div style="background:#eef1f7;border-radius:40px;[^"]*">',box,s)
 
 
@@ -198,6 +198,29 @@ def palette(s,page):
     return s
 
 PAGE='main'
+def swap_passport(s):
+    """в пути «Загранпаспорт» меняем местами шаги 4 и 5 (проверка документов <-> проверка готовности паспорта)"""
+    out=[];pos=0
+    for m in re.finditer(r'<div id="passport(?:-m)?"[^>]*>',s):
+        i=m.start(); e=_blk_end(s,i,'div'); seg=s[i:e]
+        a=[x for x in re.finditer(r'<a href="[^"]*service=(situation_check|passport_status)"[^>]*>',seg)]
+        if len(a)!=2: continue
+        ends=[_blk_end(seg,x.start(),'a') for x in a]
+        s1=seg[a[0].start():ends[0]]; s2=seg[a[1].start():ends[1]]
+        mid=seg[ends[0]:a[1].start()]
+        def num(t,n): return re.sub(r'(<span class="hand" style="[^"]*">)\d(</span>)',lambda x:x.group(1)+str(n)+x.group(2),t,1)
+        new=seg[:a[0].start()]+num(s2,4)+mid+num(s1,5)+seg[ends[1]:]
+        out.append(s[pos:i]);out.append(new);pos=e
+    out.append(s[pos:]);return ''.join(out)
+
+def passport_pills(s):
+    """белые пилюли «начните с бесплатного» -> цвет чек-листов, ведут в каталог чек-листов"""
+    def f(m):
+        seg=m.group(0)
+        seg=seg.replace('background:#ffffff;color:#10285c','background:#d8ee82;color:#2d4700;border:1.5px solid #b9d04d')
+        return re.sub(r'href="[^"]*(?:zagranpasport|otkaz-v-prieme)[^"]*"','href="'+PRE+'/checklists/"',seg)
+    return re.sub(r'<a href="[^"]*(?:zagranpasport|otkaz-v-prieme)[^"]*"[^>]*background:#ffffff;color:#10285c[^>]*>',f,s)
+
 TEAL='#0f6b6b'
 def _sub_bg(op,bg):
     return re.sub(BGRE,'background:'+bg,op,1) if re.search(BGRE,op) else op.replace('style="','style="background:'+bg+';',1)
@@ -205,12 +228,16 @@ def _teal_btn(tag,on_teal):
     """кнопка «Написать консулу»: на тёмно-морской плашке белая, везде иначе морская с белой каймой"""
     if on_teal:
         t=re.sub(BGRE,'background:#ffffff',tag,1); t=re.sub(r'(?<![-a-z])color:#[0-9a-fA-F]{6}','color:#0f4a4a',t,1)
-        return t.replace('style="','style="border:2px solid #ffffff;',1) if 'border:' not in t else t
+        t=re.sub(r'border:[^;"]*;?','',t); t=re.sub(r'box-shadow:[^;"]*;?','',t)
+        return t.replace('style="','style="border:2px solid #ffffff;',1)
     t=re.sub(BGRE,'background:'+TEAL,tag,1); t=re.sub(r'(?<![-a-z])color:#[0-9a-fA-F]{6}','color:#ffffff',t,1)
     t=re.sub(r'border:[^;"]*;?','',t)
     return t.replace('style="','style="border:2px solid #ffffff;box-shadow:0 4px 12px rgba(15,107,107,.4);',1)
 ASKBTN=re.compile(r'<a href="https://t\.me/Consul3_bot(?:\?start=consul)?"[^>]*style="[^"]*background:[^>]*>')
 def palette2(s,page):
+    s=swap_passport(s)
+    s=passport_pills(s)
+    s=s.replace('background:#e2f0e4;color:#10285c;border-radius:32px;padding:34px 40px;','background:#e2f0e4;color:#10285c;border-radius:24px;padding:16px 28px;')
     # 1) плитки направлений в первом экране
     HERO={'visa/':('#b8e8c4','#12532a','#12532a'),'#passport':('#b02a37','#ffffff','#ffd98a'),'#docs':('#d4c0f5','#36226b','#36226b')}
     def hero(m):
@@ -250,6 +277,8 @@ def palette2(s,page):
         seg=re.sub(r'^<div style="background:#[0-9a-f]{6};color:#[0-9a-f]{6}','<div style="background:'+TEAL+';color:#ffffff',seg,1)
         seg=re.sub(r'(class="hand" style="[^"]*?)color:#(?:5c1a28|c9a85c)',r'\1color:#ffe08a',seg)
         seg=ASKBTN.sub(lambda x:_teal_btn(x.group(0),True),seg)
+        if 'padding:16px 28px' in seg[:200]:
+            seg=seg.replace('font-size:26px','font-size:20px').replace('font-size:30px','font-size:22px')
         out.append(s[pos:i]);out.append(seg);pos=e
     out.append(s[pos:]);s=''.join(out)
     # 4) остальные кнопки «Написать консулу» — глубокий морской с белой каймой
@@ -262,6 +291,8 @@ def palette2(s,page):
         out.append(s[pos:m.start()]);out.append(_teal_btn(m.group(0),False)+seg[len(m.group(0)):]);pos=e
     out.append(s[pos:]);s=''.join(out)
     if page=='visa':
+        s=s.replace('width:210px;height:210px;z-index:1"><svg viewBox="0 0 300 300" width="210" height="210"','width:250px;height:250px;z-index:1"><svg viewBox="0 0 300 300" width="250" height="250"')
+        s=s.replace('max-width:900px;min-height:210px','max-width:840px;min-height:210px')
         s=re.sub(r'(<div [^>]*style="background:)#eadfca(;border-radius:(?:40|26)px)',r'\1#b8e8c4\2',s)
     if page=='main':
         # 5) подложки разделов: по порядку «песочных» — визы, доверенности, соцсети
