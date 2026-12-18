@@ -103,9 +103,10 @@ def route_blue(s):
         e=_blk_end(s,i,m.group(1)); seg=s[i:e]
         seg=seg.replace('background:#10285c;color:#ffffff;padding','background:#ffffff;color:#10285c;padding')
         seg=seg.replace('background:#f3dde1;','background:linear-gradient(135deg,#163670,#1b4388);',1)
-        if 'border-radius:40px' in seg[:160]:
+        if re.search(r'border-radius:(40|26)px',seg[:160]):
             seg=seg.replace('<h2 style="','<h2 style="color:#ffffff;',1).replace('color:#5c1a28','color:#e8c987')
         seg=seg.replace('color:#10285c','color:#ffffff').replace('color:#4a5675','color:#d8deec')
+        seg=seg.replace('color: rgb(27, 67, 136)','color: #ffffff;text-decoration:underline').replace('color:#5c1a28','color:#e8c987')
         seg=seg.replace('background:#ffffff;color:#ffffff;padding','background:#ffffff;color:#10285c;padding')
         pill='margin-top:auto;align-self:flex-start;background:#3fcf7a;color:#0a3b20;padding:5px 14px;border-radius:999px;font-size:14px;font-weight:800'
         seg=re.sub(r'<span style="margin-top:auto;[^"]*color:#1b4388[^"]*">((?:от )?790 ₽[^<]*)</span>',lambda x:f'<span style="{pill}">{x.group(1)}</span>',seg)
@@ -132,7 +133,7 @@ def cl_green(s):
     def box(m):
         seg=m.group(0)
         return seg.replace('background:#eef1f7','background:#d8ee82',1) if re.search(r'чек-лист|[Cc]hecklist|قوائم التحقق',s[m.end():m.end()+500]) else seg
-    return re.sub(r'<div style="background:#eef1f7;border-radius:40px;[^"]*">',box,s)
+    return re.sub(r'<div style="background:#eef1f7;border-radius:(?:40|26)px;[^"]*">',box,s)
 
 
 # ---------- ЕДИНАЯ ПАЛИТРА (утверждена Александром 18.12.2026) ----------

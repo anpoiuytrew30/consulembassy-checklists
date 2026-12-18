@@ -106,6 +106,70 @@ for dp,_,fs in os.walk(OUT):
         n=re.sub(r'(href=")'+re.escape(PRE)+r'/blog/(en|ar)/([a-z0-9-]+)/(?=")',lambda m:m.group(1)+PRE+'/blog/'+m.group(2)+'/'+m.group(3)+'.html',t)
         n=re.sub(r'(href=")'+re.escape(PRE)+r'/blog/(?!en/|ar/|ru/)([a-z0-9-]+)/(?=")',lambda m:m.group(1)+PRE+'/blog/ru/'+m.group(2)+'.html',n)
         if n!=t: open(p,'w',encoding='utf-8').write(n)
+# --- язык сохраняется по всему сайту; подвал и флаги (18.12.2026) ---
+import posixpath as _pp, glob as _g2
+_ALLS=set(os.path.relpath(f,OUT).replace(os.sep,'/') for f in _g2.glob(OUT+'/**/*.html',recursive=True))
+def _plang(p):
+    if p.startswith(('en/','ar/')): return p[:2]
+    m=re.match(r'(?:blog|checklists|navigator|proverka|reviews|support|r|cards)/(en|ar|ru)/',p)
+    return m.group(1) if m else 'ru'
+def _exists(rel):
+    if rel=='' or rel.endswith('/'): return rel+'index.html' in _ALLS
+    return rel in _ALLS or rel+'/index.html' in _ALLS
+def _cands(rel,L):
+    segs=[x for x in rel.split('/') if x!='']
+    tail='/' if (rel=='' or rel.endswith('/')) else ''
+    out=[]
+    if segs and segs[0]=='blog' and len(segs)>1 and segs[1]=='ru': out.append('/'.join(['blog',L]+segs[2:])+tail)
+    out.append('/'.join([L]+segs)+tail)
+    if segs: out.append('/'.join([segs[0],L]+segs[1:])+tail)
+    return out
+def _fix_links(page,t,L):
+    d=_pp.dirname(page)
+    def tag(m):
+        a=m.group(0)
+        if 'hreflang' in a: return a
+        h=re.search(r'href="([^"]+)"',a)
+        if not h: return a
+        h=h.group(1)
+        if h.startswith(('http','//','mailto','tel','#','javascript','data:')): return a
+        base=re.split(r'[#?]',h)[0]; suf=h[len(base):]
+        if h.startswith('/'):
+            if PRE and not (base+'/').startswith(PRE+'/'): return a
+            rel=base[len(PRE):].lstrip('/')
+            if base.endswith('/') and rel and not rel.endswith('/'): rel+='/'
+        else:
+            if not base: return a
+            rel=_pp.normpath(_pp.join(d,base))
+            if rel=='.': rel=''
+            elif base.endswith('/'): rel+='/'
+        if rel.startswith(('assets/','checklists/pdf')) or _plang(rel)!='ru' or not _exists(rel): return a
+        for c in _cands(rel,L):
+            if c!=rel and _plang(c)==L and _exists(c):
+                return a.replace('href="'+h+'"','href="'+PRE+'/'+c+suf+'"',1)
+        return a
+    parts=re.split(r'(<div class="lang">.*?</div>)',t,flags=re.S)
+    for i in range(0,len(parts),2):
+        parts[i]=re.sub(r'<a [^>]*>',tag,parts[i])
+    return ''.join(parts)
+_nfix=0
+for _p in sorted(_ALLS):
+    _f=OUT+'/'+_p; _t=open(_f,encoding='utf-8').read(); _o=_t; _L=_plang(_p)
+    # подвал: колонка соцсетей видна везде, строка реквизитов мелким серым как на «Визе»
+    _t=_t.replace('display:none;flex-direction:column;gap:10px;grid-column:1 / -1','display:flex;flex-direction:column;gap:10px;grid-column:1 / -1')
+    _t=_t.replace('<span>© Consulembassy.','<span style="font-size:10px;line-height:1.4;color:#8d97b2">© Consulembassy.')
+    if PRE:  # ссылки на готовые страницы без приставки пробной папки
+        _t=re.sub(r'href="/((?:cards|blog)/[^"#?]*)"',lambda m:('href="'+PRE+'/'+m.group(1)+'"') if _exists(m.group(1)) else m.group(0),_t)
+    # переключатель языка на «Визе» ведёт на «Визу» нужного языка
+    if _p in ('visa/index.html','en/visa/index.html','ar/visa/index.html'):
+        _t=re.sub(r'<a href="[^"]*" hreflang="(ru|en|ar)"',lambda m:'<a href="'+PRE+('/' if m.group(1)=='ru' else '/'+m.group(1)+'/')+'visa/" hreflang="'+m.group(1)+'"',_t)
+    # флаги в арабской версии: бегущая строка не должна уезжать (направление ltr и у обёртки)
+    if _L=='ar':
+        _t=_t.replace('flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(to left,transparent 0,#000 4%,#000 96%,transparent 100%);mask-image:linear-gradient(to left,transparent 0,#000 4%,#000 96%,transparent 100%)','direction:ltr;flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 4%,#000 96%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 4%,#000 96%,transparent 100%)')
+    if _L in ('en','ar'): _t=_fix_links(_p,_t,_L)
+    if _t!=_o: open(_f,'w',encoding='utf-8').write(_t); _nfix+=1
+print('ЯЗЫК_ИСПРАВЛЕНО страниц',_nfix)
+
 # проверка внутренних ссылок
 bad=set(); tot=0
 for dp,_,fs in os.walk(OUT):
