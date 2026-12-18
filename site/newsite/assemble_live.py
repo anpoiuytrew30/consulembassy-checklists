@@ -205,6 +205,20 @@ _blogpal()
 _nc=OUT+'/blog/new.css'
 if os.path.exists(_nc) and 'статья: цвета услуг' not in open(_nc,encoding='utf-8').read():
     open(_nc,'a',encoding='utf-8').write('\n/* статья: цвета услуг по единой палитре (18.12.2026) */\n.sd--f,.dc--n{background:#d8ee82!important;border:1.5px solid #b9d04d!important;color:#2d4700!important}\n.sd--f .sd__i{background:#bcd850!important;color:#2d4700!important}\n.sd--f em{color:#4a6a00!important}\n.dc--n .dc__f{border-top-color:#8fa82a!important}\n.dc--n .dc__f a{background:#2d4700!important;color:#fff!important}\n.sd--p,.dc--w{background:linear-gradient(135deg,#163670,#1b4388)!important;color:#fff!important}\n.sd--p .sd__i{background:#fff!important;color:#10285c!important}\n.sd--p em{color:#cfe0ff!important}\n.dc--w .dc__f{border-top-color:#fff!important}\n.dc--w .dc__f a{background:#fff!important;color:#10285c!important}\n.t1{background:#b5287f!important;color:#fff!important}\n.t1 i{color:#ffd9ef!important}\n.t1 span{color:#ffe6f4!important}\n.t1 a{background:#fff!important;color:#7a1a57!important;border:0!important;box-shadow:none!important}\n.t2{background:#1f4a3a!important;color:#fff!important}\n.t2 i{color:#ffd98a!important}\n.t2 span{color:#d3ece0!important}\n.t2 a{background:#fff!important;color:#1f4a3a!important}\n')
+
+# цена маршрутной карты в статьях блога: зелёная таблетка (18.12.2026)
+import re as _re, glob as _gl
+_pcss="""
+/* статья: ценник */
+.sd--p em.pr,.dc--w .dc__f b.pr{display:inline-block;background:#3fcf7a!important;color:#0a3b20!important;padding:3px 12px;border-radius:999px;font-weight:800;font-style:normal}
+"""
+if os.path.exists(_nc) and '/* статья: ценник */' not in open(_nc,encoding='utf-8').read():
+    open(_nc,'a',encoding='utf-8').write(_pcss)
+for _f in _gl.glob(OUT+'/blog/**/*.html',recursive=True):
+    _t=open(_f,encoding='utf-8').read(); _o=_t
+    _t=_re.sub(r'(<a class="sd sd--p"[^>]*>.*?<br>)<em>([^<]*\d{3}[^<]*)</em>',r'\1<em class="pr">\2</em>',_t,flags=_re.S)
+    _t=_re.sub(r'(<div class="dc dc--w">.*?<span class="dc__f">)<b>([^<]*\d{3}[^<]*)</b>',r'\1<b class="pr">\2</b>',_t,flags=_re.S)
+    if _t!=_o: open(_f,'w',encoding='utf-8').write(_t)
 # боевая сборка: снять запрет индексации с новых страниц (старые noindex-страницы, где только "noindex", остаются)
 for _r,_d,_fs in os.walk(OUT):
     for _f in _fs:

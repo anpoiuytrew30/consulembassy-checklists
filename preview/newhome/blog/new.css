@@ -128,3 +128,6 @@ a.help.help--g .help__b{background:#c9a85c;color:#10285c;border:2px solid #8a6a2
 .t2 i{color:#ffd98a!important}
 .t2 span{color:#d3ece0!important}
 .t2 a{background:#fff!important;color:#1f4a3a!important}
+
+/* статья: ценник */
+.sd--p em.pr,.dc--w .dc__f b.pr{display:inline-block;background:#3fcf7a!important;color:#0a3b20!important;padding:3px 12px;border-radius:999px;font-weight:800;font-style:normal}
