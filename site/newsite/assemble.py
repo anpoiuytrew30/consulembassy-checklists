@@ -330,6 +330,14 @@ for _f in _g.glob(OUT+'/blog/**/*.html',recursive=True):
     _n=_t.replace('new.css?v=3','new.css?v=20261218b').replace('list.css?v=3','list.css?v=20261218b')
     if _n!=_t: open(_f,'w',encoding='utf-8').write(_n)
 
+
+# сброс кэша pages.css на всех страницах
+import re as _re3
+for _f in _g.glob(OUT+'/**/*.html',recursive=True):
+    _t=open(_f,encoding='utf-8').read()
+    _n=_re3.sub(r'pages\.css\?v=[A-Za-z0-9]+','pages.css?v=20261218b',_t)
+    if _n!=_t: open(_f,'w',encoding='utf-8').write(_n)
+
 # цена маршрутной карты в статьях блога: зелёная таблетка (18.12.2026)
 import re as _re, glob as _gl
 _pcss="""
