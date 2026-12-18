@@ -345,8 +345,9 @@ _bcss3="""
 @media(min-width:701px){
 .hero{padding-bottom:44px}
 .hero .nav a.navcta{bottom:42px;inset-inline-end:44px}
-.hero--blog .search{max-width:420px}
-.hero--blog .nav a.navcta{bottom:80px;height:48px;box-sizing:border-box;display:inline-flex;align-items:center;padding:0 26px;font-size:16px}
+.hero.hero--blog{min-height:0!important;padding-bottom:44px!important}
+.hero--blog .search{max-width:420px;height:52px;box-sizing:border-box;padding-top:0;padding-bottom:0}
+.hero--blog .nav a.navcta{bottom:44px;height:52px;box-sizing:border-box;display:inline-flex;align-items:center;padding:0 26px;font-size:16px}
 }
 """
 if os.path.exists(_nc) and '/* блог: кнопка на уровне поиска и даты */' not in open(_nc,encoding='utf-8').read():
