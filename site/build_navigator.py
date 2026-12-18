@@ -110,7 +110,7 @@ function result(){
  if(stay===1&&p!=="guest"){notes.push("long");}
  if(p==="tour"&&ent===2){notes.push("tour_multi");}
  if((p==="biz"||p==="hum")&&ent===2){notes.push("multi_year");}
- if(p==="guest"&&ent===2){notes.push("guest_note");}
+
  if(p==="study"){notes.push("study_note");}
  if(pl==="res"){if(p==="rel"){hl=N.place_rel;}else{notes.push("place");}}
  var rc=el("div","nv-res");rc.appendChild(el("span","nv-res__lead",D.t.res_lead));rc.appendChild(el("b","nv-res__t",tk?D.t.title_fmt.replace("%a",D.t.adj[tk]).replace("%e",D.t.ent_adj[ent]):D.titles[main]));;root.appendChild(rc);
@@ -147,7 +147,7 @@ def build(lang):
                                  "check_btn", "check_text", "order_note", "complex_h", "complex", "notes_h", "disc")})
     t2["notes_h"] = t["notes_h"]
     n2["n"]["long"] = n2["long"]; n2["n"]["tour_multi"] = n2["tour_multi"]
-    for k_ in ("multi_year", "guest_note", "study_note"): n2["n"][k_] = n2[k_]
+    for k_ in ("multi_year", "study_note"): n2["n"][k_] = n2[k_]
     data = {"t": t2, "n2": n2["n"], "gkeys": D2.GKEYS, "keys": D2.KEYS, "titles": titles, "ready": ready, "slugs": D2.SLUG, "t13": "turisticheskaya-viza-13-stran"}
     x = {"home": "/", "bot": BOT % lang, "cl": B.base(lang),
          "order": B.SITE + "/anketa.html?service=situation_check&utm_source=navigator&utm_medium=button&lang=" + lang}
