@@ -77,13 +77,13 @@ if(!T)return;
 var m=location.pathname.match(/^(.*?\/new-home)(\/|$)/);var base=m?m[1]:'';
 var home=base+(lg==='ru'?'/':'/'+lg+'/');
 var el=document.getElementById('services')||document.getElementById('visa');
-var href=el&&(location.pathname===home||location.pathname===home+'index.html')?'#'+el.id:home;
+var onHome=(location.pathname===home||location.pathname===home+'index.html');var href=onHome?'#top':home;
 var d=document.createElement('div');
 d.setAttribute('role','status');
 d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:1100px;margin:0 auto;background:#0f6b6b;color:#fff;border-radius:26px;padding:clamp(14px,3vw,22px) 52px clamp(14px,3vw,22px) clamp(16px,3vw,28px);display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;box-shadow:0 10px 30px rgba(16,40,92,.35);font:600 clamp(15px,3.8vw,20px)/1.4 Manrope,Arial,sans-serif';
-d.innerHTML='<span style="flex:1 1 320px">'+T.t+'</span><a href="'+href+'" style="background:#fff;color:#0f4a4a;border-radius:999px;padding:11px 24px;font-weight:800;font-size:clamp(15px,3.6vw,18px);text-decoration:none;white-space:nowrap">'+T.b+'</a><button type="button" aria-label="'+T.x+'" style="position:absolute;top:12px;'+(lg==='ar'?'left':'right')+':16px;background:none;border:0;color:#fff;font-size:34px;line-height:1;cursor:pointer;padding:4px 10px">\u00d7</button>';
+d.innerHTML='<span style="flex:1 1 320px">'+T.t+'</span><a href="'+href+'" style="background:#ffd84d;color:#10285c;border-radius:999px;padding:11px 24px;font-weight:800;font-size:clamp(15px,3.6vw,18px);text-decoration:none;white-space:nowrap">'+T.b+'</a><button type="button" aria-label="'+T.x+'" style="position:absolute;top:12px;'+(lg==='ar'?'left':'right')+':16px;background:none;border:0;color:#fff;font-size:34px;line-height:1;cursor:pointer;padding:4px 10px">\u00d7</button>';
 d.querySelector('button').onclick=function(){d.remove();try{localStorage.setItem(K,'1');}catch(e){}};
-d.querySelector('a').onclick=function(){try{localStorage.setItem(K,'1');}catch(e){}};
+d.querySelector('a').onclick=function(ev){try{localStorage.setItem(K,'1');}catch(e){}if(onHome){ev.preventDefault();window.scrollTo({top:0,behavior:'smooth'});d.remove();}};
 document.body.appendChild(d);
 }catch(e){}
 })();
