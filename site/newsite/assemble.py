@@ -156,7 +156,12 @@ _nfix=0
 for _p in sorted(_ALLS):
     _f=OUT+'/'+_p; _t=open(_f,encoding='utf-8').read(); _o=_t; _L=_plang(_p)
     # подвал: колонка соцсетей видна везде, строка реквизитов мелким серым как на «Визе»
-    _t=_t.replace('display:none;flex-direction:column;gap:10px;grid-column:1 / -1','display:flex;flex-direction:column;gap:10px;grid-column:1 / -1')
+    _t=_t.replace('display:none;flex-direction:column;gap:10px;grid-column:1 / -1"><span style="','display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;grid-column:1 / -1"><span style="grid-column:1 / -1;')
+    _t=_t.replace('display:flex;flex-direction:column;gap:10px;grid-column:1 / -1"><span style="','display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;grid-column:1 / -1"><span style="grid-column:1 / -1;')
+    # цены по центру в карточках мобильной раскладки (карточки с центрированным текстом)
+    _k=_t.find('class="mob"')
+    if _k>0:
+        _t=_t[:_k]+re.sub(r'(</p>)<span style="margin-top:auto;align-self:flex-start;',r'\1<span style="margin-top:auto;align-self:center;',_t[_k:])
     _t=_t.replace('<span>© Consulembassy.','<span style="font-size:10px;line-height:1.4;color:#8d97b2">© Consulembassy.')
     if PRE:  # ссылки на готовые страницы без приставки пробной папки
         _t=re.sub(r'href="/((?:cards|blog)/[^"#?]*)"',lambda m:('href="'+PRE+'/'+m.group(1)+'"') if _exists(m.group(1)) else m.group(0),_t)
@@ -165,7 +170,8 @@ for _p in sorted(_ALLS):
         _t=re.sub(r'<a href="[^"]*" hreflang="(ru|en|ar)"',lambda m:'<a href="'+PRE+('/' if m.group(1)=='ru' else '/'+m.group(1)+'/')+'visa/" hreflang="'+m.group(1)+'"',_t)
     # флаги в арабской версии: бегущая строка не должна уезжать (направление ltr и у обёртки)
     if _L=='ar':
-        _t=_t.replace('flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(to left,transparent 0,#000 4%,#000 96%,transparent 100%);mask-image:linear-gradient(to left,transparent 0,#000 4%,#000 96%,transparent 100%)','direction:ltr;flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 4%,#000 96%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 4%,#000 96%,transparent 100%)')
+        _t=_t.replace('direction:ltr;flex:1;min-width:0;overflow:hidden;','flex:1;min-width:0;overflow:hidden;')
+        _t=re.sub(r'overflow:hidden;-webkit-mask-image:linear-gradient\(to left,transparent 0,#000 4%,#000 96%,transparent 100%\);mask-image:linear-gradient\(to left,transparent 0,#000 4%,#000 96%,transparent 100%\)','direction:ltr;overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 4%,#000 96%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 4%,#000 96%,transparent 100%)',_t)
     if _L in ('en','ar'): _t=_fix_links(_p,_t,_L)
     if _t!=_o: open(_f,'w',encoding='utf-8').write(_t); _nfix+=1
 print('ЯЗЫК_ИСПРАВЛЕНО страниц',_nfix)
