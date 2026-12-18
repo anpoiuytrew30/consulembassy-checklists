@@ -138,7 +138,8 @@ def cl_green(s):
 # ---------- ЕДИНАЯ ПАЛИТРА (утверждена Александром 18.12.2026) ----------
 PAL={ # ключ: (фон, текст, приглушённый текст, цвет цифры/подписи)
  'check':('#b8452a','#ffffff','#f6dcd2','#ffd98a'),
- 'anketa':('#f7b267','#3a1c00','#6b3a0a','#8a4b00'),
+ 'anketa':('#fde3c4','#3a1c00','#6b3a0a','#a8590a'),
+ 'invite':('#f6d3c9','#6b2312','#8a4a3a','#b8452a'),
  'uchet':('#a6e3df','#0c4a47','#2c6b68','#0c4a47'),
  'poa':('#e6d9fb','#36226b','#5b4a8f','#36226b'),
  'cl':('#d8ee82','#2d4700','#4d6a10','#2d4700'),
@@ -173,10 +174,11 @@ def _classify(op,h3):
     m=re.search(r'service=(\w+)',op)
     if m:
         k=m.group(1)
-        return {'situation_check':'check','invitation_check':'check','passport_status':'check','visa':'anketa','passport':'anketa','registration':'uchet','poa':'poa'}.get(k)
+        return {'situation_check':'check','invitation_check':'invite','passport_status':'check','visa':'anketa','passport':'anketa','registration':'uchet','poa':'poa'}.get(k)
     if re.match(r'(Чек-лист|Checklist|قائمة تحقق|قائمة التحقق)',h3): return 'cl'
     if re.match(r'(Маршрутная карта|Route card|خريطة المسار|بطاقة المسار)',h3): return 'map'
-    if re.match(r'(Проверка документов|Review of your documents|مراجعة المستندات|مراجعة مستنداتكم|Проверка приглашения|Invitation check|التحقق من وجود دعوة|Проверка готовности|فحص مستندات)',h3): return 'check'
+    if re.match(r'(Проверка приглашения|Invitation check|التحقق من وجود دعوة)',h3): return 'invite'
+    if re.match(r'(Проверка документов|Review of your documents|مراجعة المستندات|مراجعة مستنداتكم|Проверка готовности|فحص مستندات)',h3): return 'check'
     if re.match(r'(Анкета на|Visa application|Application form|استمارة)',h3): return 'anketa'
     return None
 def palette(s,page):
