@@ -133,7 +133,10 @@ function result(){
  if(hl){var hb=el("div","nv-hl");hb.appendChild(el("b","",D.t.hl_h));hb.appendChild(el("p","",hl));root.appendChild(hb);}
  if(notes.length){root.appendChild(el("h3","",D.t.notes_h));root.appendChild(ul(notes.map(function(k){return N[k];})));}
  root.appendChild(el("h3","",D.t.useful_h));
- var pr=el("p","cl-actions");pr.appendChild(link(cl(main),"btn",D.t.main.replace("%s",D.titles[main])));pr.appendChild(link(cl(main),"btn btn--primary",D.ready[main]?D.t.card_ready:D.t.card_soon));root.appendChild(pr);
+ var pr=el("div","nv-plates");pr.appendChild(link(cl(main),"nv-pl nv-pl--cl",D.t.main.replace("%s",D.titles[main])));
+ var rc2=link(cl(main),"nv-pl nv-pl--rc","");var ct=D.ready[main]?D.t.card_ready:D.t.card_soon;var pm=ct.match(/\d[\d\s\u00a0,.]*\s?(?:₽|RUB|روبل\S*)/);
+ if(D.ready[main]&&pm){var ix=ct.indexOf(pm[0]);rc2.appendChild(document.createTextNode(ct.slice(0,ix).replace(/[,،\s]+$/,"")+" "));rc2.appendChild(el("b","nv-price",pm[0]));}else{rc2.appendChild(document.createTextNode(ct));}
+ pr.appendChild(rc2);root.appendChild(pr);
  var ex=el("ul");extra.forEach(function(s){var li=el("li");li.appendChild(link(cl(s),"",D.titles[s]));ex.appendChild(li);});
  var old=el("li");old.appendChild(document.createTextNode(D.t.extra_old+": "));old.appendChild(link(cl("otkaz-v-vize"),"",D.titles["otkaz-v-vize"]));ex.appendChild(old);
  root.appendChild(ex);

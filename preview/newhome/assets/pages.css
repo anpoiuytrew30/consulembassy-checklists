@@ -135,3 +135,16 @@ a.cl-badge{text-decoration:none;display:inline-flex;align-items:center;min-heigh
 .np__bar{margin-bottom:20px}
 .np__globe{width:150px;height:150px;top:84px}
 .cl-box:has(.btn){cursor:pointer;transition:box-shadow .15s,transform .15s}.cl-box:has(.btn):hover{box-shadow:0 10px 26px rgba(16,40,92,.16);transform:translateY(-1px)}
+/* итог навигатора: плашки чек-листа и маршрутной карты */
+.nv-plates{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+.nv-pl{flex:1 1 280px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-radius:16px;font-weight:800;font-size:16px;text-decoration:none;line-height:1.3}
+.nv-pl::after{content:"→";font-weight:800}
+.nv-pl--cl{background:#dfe8f6;color:#10285c;border:1px solid #b9cbe8}
+.nv-pl--cl:hover{background:#d0def2}
+.nv-pl--rc{background:linear-gradient(135deg,#163670,#1b4388);color:#fff;box-shadow:0 8px 22px rgba(16,40,92,.25)}
+.nv-pl--rc:hover{filter:brightness(1.1)}
+.nv-price{background:#3fcf7a;color:#0a3b20;border-radius:999px;padding:3px 12px;margin-inline-start:4px;white-space:nowrap}
+a.nv-pl,a.nv-pl:hover{text-decoration:none!important;border-bottom:0!important}
+a.nv-pl--cl{color:#10285c!important}
+a.nv-pl--rc{color:#fff!important}
+a.nv-pl--rc .nv-price{color:#0a3b20!important}

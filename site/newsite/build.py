@@ -88,8 +88,37 @@ def ask_green(s):
         seg=seg.replace('background:#c9a85c;color:#10285c;padding:15px 26px','background:#c9a85c;color:#10285c;border:2px solid #8a6a24;box-shadow:0 4px 12px rgba(138,106,36,.35);padding:13px 24px',1)
         out.append(s[pos:a]);out.append(seg);pos=m.end()
     out.append(s[pos:]);return ''.join(out)
+def _blk_end(s,i,tag):
+    d=0
+    for m in re.finditer(r'<(/?)'+tag+r'\b[^>]*>',s[i:]):
+        d+=-1 if m.group(1) else 1
+        if d==0: return i+m.end()
+    return len(s)
+def route_blue(s):
+    """Маршрутные карты везде синие (как страница карты), цена яркая зелёная, кнопка белая"""
+    out=[];pos=0
+    for m in re.finditer(r'<(div|a) [^>]*background:#f3dde1;',s):
+        i=m.start()
+        if i<pos: continue
+        e=_blk_end(s,i,m.group(1)); seg=s[i:e]
+        seg=seg.replace('background:#10285c;color:#ffffff;padding','background:#ffffff;color:#10285c;padding')
+        seg=seg.replace('background:#f3dde1;','background:linear-gradient(135deg,#163670,#1b4388);',1)
+        if 'border-radius:40px' in seg[:160]:
+            seg=seg.replace('<h2 style="','<h2 style="color:#ffffff;',1).replace('color:#5c1a28','color:#e8c987')
+        seg=seg.replace('color:#10285c','color:#ffffff').replace('color:#4a5675','color:#d8deec')
+        seg=seg.replace('background:#ffffff;color:#ffffff;padding','background:#ffffff;color:#10285c;padding')
+        pill='margin-top:auto;align-self:flex-start;background:#3fcf7a;color:#0a3b20;padding:5px 14px;border-radius:999px;font-size:14px;font-weight:800'
+        seg=re.sub(r'<span style="margin-top:auto;[^"]*color:#1b4388[^"]*">((?:от )?790 ₽[^<]*)</span>',lambda x:f'<span style="{pill}">{x.group(1)}</span>',seg)
+        seg=re.sub(r'<span style="(?:font-size:\d+px;font-weight:800;)color:#1b4388(?:;min-width:0)?">((?:от )?790 ₽[^<]*)</span>',lambda x:f'<span style="{pill}">{x.group(1)}</span>',seg)
+        out.append(s[pos:i]);out.append(seg);pos=e
+    out.append(s[pos:]);return ''.join(out)
+def tg_label(s):
+    """ярлык «Telegram-бот» на карточке бота — голубая пилюля, как кнопка «Попробовать»"""
+    return re.sub(r'(<a href="https://t\.me/Consul3_bot"[^>]*>)<span class="hand" style="font-size:\d+px;color:#8a6a24">([^<]*)</span>',
+        lambda m:m.group(1)+'<span style="align-self:flex-start;background:#229ed9;color:#ffffff;padding:5px 14px;border-radius:999px;font-size:14px;font-weight:800">'+m.group(2)+'</span>',s)
+
 def polish(s):
-    s=tg_try(s); s=ask_green(s)
+    s=tg_try(s); s=ask_green(s); s=route_blue(s); s=tg_label(s)
     s=s.replace('display:flex;gap:12px;flex-wrap:wrap;align-items:center"><span class="hand" style="font-size:24px;color:#5c1a28"','display:flex;gap:12px;flex-wrap:wrap;align-items:center"><span class="hand" style="flex:0 0 100%;font-size:24px;color:#5c1a28"')
     s=re.sub(r'(<a href="/[^"]*") target="_blank" rel="noopener"',r'\1',s)
     """Правки 16.12 (вечер): фото консула на всю высоту плашки, «Оставить отзыв» крупнее и золотой, Telegram-канал голубой."""
