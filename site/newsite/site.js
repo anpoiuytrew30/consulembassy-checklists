@@ -51,9 +51,9 @@ var mn=document.getElementById('mn');if(mn){document.body.appendChild(mn);
         }
         if(!all) return;
         var a=links[0];
-        c.style.cursor='pointer';
+        if(c.getAttribute('role')==='status') return; c.style.cursor='pointer';
         c.addEventListener('click',function(e){
-          if(e.target.closest('a')) return;
+          if(e.target.closest('a')||e.target.closest('[role=status]')) return;
           if(a.target==='_blank'){window.open(a.href,'_blank','noopener');}else{location.href=a.href;}
         });
       })(cards[i]);
