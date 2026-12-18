@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Какая виза мне нужна? — Консул-бот</title>
+<meta name="description" content="Ответьте на несколько коротких вопросов, и я подскажу, какая виза Вам нужна и что делать дальше.">
+<link rel="canonical" href="/navigator/">
+<meta name="theme-color" content="#16265a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Консул-бот">
+<meta property="og:title" content="Какая виза мне нужна? — Консул-бот">
+<meta property="og:description" content="Ответьте на несколько коротких вопросов, и я подскажу, какая виза Вам нужна и что делать дальше.">
+<meta property="og:url" content="/navigator/">
+<link rel="alternate" hreflang="ru" href="/navigator/">
+<link rel="alternate" hreflang="en" href="/navigator/en/">
+<link rel="alternate" hreflang="ar" href="/navigator/ar/">
+<link rel="stylesheet" href="/styles.css?v=blog3">
+<link rel="stylesheet" href="/blog/blog.css?v=blog4">
+<style>
+.cl-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.cl-item{border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.cl-item a.cl-name{font-weight:600;color:var(--ink);text-decoration:none}
+.cl-item a.cl-name:hover{color:var(--accent)}
+.cl-item{position:relative;transition:border-color .15s,box-shadow .15s}.cl-item:hover{border-color:var(--accent);box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.cl-item a.cl-name::after{content:"";position:absolute;inset:0;border-radius:inherit}.cl-item a.cl-name:focus-visible::after{outline:2px solid var(--accent);outline-offset:2px}
+.cl-badges a.cl-badge{position:relative;z-index:1}
+.cl-badges{display:flex;gap:8px;flex-wrap:wrap;font-size:13px}
+.cl-badge{border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted)}
+.cl-badge--ok{border-color:var(--accent);color:var(--accent)}
+a.cl-badge{text-decoration:none;display:inline-flex;align-items:center;min-height:40px;padding:6px 16px}
+.cl-actions{display:flex;gap:10px;flex-wrap:wrap;margin:var(--s3) 0 var(--s4)}
+.cl-box{border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px;margin:var(--s4) 0}
+.cl-box h2{margin:0 0 var(--s2)}
+</style>
+
+</head>
+<body>
+<a href="#top" class="skip-link">Перейти к содержимому</a>
+
+<header class="topbar">
+  <div class="topbar__group">
+    <a href="https://t.me/Consul111bot">Telegram-бот</a>
+    <a href="tel:+79997122515">+7 999 712-25-15</a>
+  </div>
+</header>
+
+<div class="shell" id="top">
+  <nav class="site-nav">
+    <a href="/" class="site-nav__logo">Консул-бот</a>
+    <a href="/blog/ru/">Блог</a>
+    <a href="/checklists/">Чек-листы</a>
+    <a href="/navigator/">Какая виза нужна?</a>
+    <a href="/r/cards/">Маршрутные карты</a>
+  </nav>
+
+  <main class="article">
+    <p style="max-width:760px;margin:0 auto;padding:8px var(--pad) 0;font-size:14px;color:var(--muted)">Также на: <a href="/navigator/en/" hreflang="en" lang="en">English</a> · <a href="/navigator/ar/" hreflang="ar" lang="ar">العربية</a></p>
+    <article>
+      <header class="article__header">
+        <h1>Какая виза мне нужна?</h1>
+        <p class="article__lede">Ответьте на несколько коротких вопросов, и я подскажу, какая виза Вам нужна и что делать дальше.</p>
+      </header>
+      <div class="article__body">
+        <style>
+        #nv{background:#f6f1e7;border-radius:22px;padding:26px 30px}
+        .nv-opts .btn{background:#fff}
+        .nv-step{display:inline-block;margin:0 0 10px;padding:4px 14px;border-radius:999px;background:#c9a85c;color:#10285c;font-weight:700;font-size:14px}
+        .nv-res{background:#dfe8f6;border-radius:22px;padding:26px 30px;margin:4px 0 18px;display:flex;flex-direction:column;gap:8px;border-inline-start:8px solid #c9a85c}
+        .nv-hl{background:#fbf3dc;border:1.5px solid #c9a85c;border-radius:16px;padding:14px 18px;margin:0 0 18px}.nv-hl b{display:block;color:#8a6a24;margin-bottom:4px}.nv-hl p{margin:0;color:#10285c}
+        .nv-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.nv-chip{background:#fff;border:1.5px solid #c9a85c;border-radius:999px;padding:5px 14px;font-weight:700;font-size:14px;color:#10285c}
+        .nv-res__lead{color:#5c1a28;font-weight:700;font-size:16px}
+        .nv-res__t{color:#10285c;font-size:34px;line-height:1.15}
+        .nv-q{font-size:30px;line-height:1.2;color:#10285c;margin:4px 0 14px}
+        .nv-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 8px}
+        .nv-opts .btn{width:100%;min-height:56px;justify-content:flex-start;text-align:start;border-radius:16px;padding:12px 18px;line-height:1.25}
+        .nv-opts .btn:hover{border-color:#c9a85c;background:#fbf6ea}
+        .nv-nav{margin-top:26px;padding-top:18px;border-top:1px solid #d8deec;display:flex;flex-wrap:wrap;gap:12px}
+        .nv-nav .btn{color:#fff!important;border-color:transparent}
+        .nv-back{background:#1b4388!important}.nv-home{background:#1f6b4f!important}.nv-tg{background:#229ed9!important}
+        .nv-nav .btn:hover{filter:brightness(1.1)}
+        .btn--check{background:#b8452a!important;color:#fff!important;border-color:#b8452a!important}
+        .btn--check:hover{background:#9a3820!important}
+        @media(max-width:700px){.nv-opts{grid-template-columns:1fr}.nv-q{font-size:24px}.nv-res__t{font-size:26px}}
+        </style>
+        <div id="nv"></div>
+        <noscript><p><a href="/checklists/">Все чек-листы</a></p></noscript>
+        <script>
+(function(){
+var D={"t": {"intro": "Ответьте на несколько коротких вопросов, и я подскажу, какая виза Вам нужна и что делать дальше.", "step": "Вопрос %d из %d", "purpose_t": "Зачем Вы едете в Россию?", "purpose": ["Туризм", "К близким родственникам", "В гости к другу или знакомому", "Деловая поездка", "Работа", "Учёба", "Гуманитарные цели", "Получить РВП или ВНЖ", "Защита, убежище", "Мероприятие или другое"], "tour_t": "Какое у Вас гражданство?", "tour_h": "Список стран особого порядка — в чек-листе", "tour_o": ["Страна из списка 13 стран особого порядка", "Другая страна"], "inv_t": "Кто Вас приглашает?", "inv_o": ["Приглашение МВД", "Приглашение МИД", "Приглашения пока нет"], "rel_t": "Есть ли заявление близкого родственника, гражданина РФ?", "rel_o": ["Да, заявление есть", "Пока нет"], "place_t": "Где Вы будете подавать документы?", "place_o": ["В стране своего гражданства", "В стране, где живу по ВНЖ или другому праву проживания"], "extra_old": "Если Вам уже отказывали в визе", "res_lead": "Судя по Вашим ответам, Вам нужна:", "group_t": "Зачем Вы едете в Россию?", "group": ["Туризм", "В гости", "Работа, учёба или деловая поездка", "Остаться в России", "Другая цель"], "refine": {"visit": {"t": "К кому Вы едете?", "o": ["К близким родственникам", "К другу или знакомому"], "k": ["rel", "guest"]}, "do": {"t": "Что именно Вы будете делать в России?", "o": ["Деловая поездка: встречи, переговоры, без трудоустройства", "Работа по трудовому договору", "Учёба"], "k": ["biz", "work", "study"]}, "stay": {"t": "Что Вы хотите получить?", "o": ["РВП или ВНЖ", "Защиту, убежище"], "k": ["rvp", "asyl"]}, "other": {"t": "Какая у Вас цель?", "o": ["Гуманитарная: научные, культурные, спортивные, религиозные связи", "Мероприятие или другое"], "k": ["hum", "other"]}}, "useful_h": "Вам может пригодиться", "hl_h": "Важно", "tit": {"tour": "Обыкновенная туристическая виза", "private": "Обыкновенная частная виза", "biz": "Обыкновенная деловая виза", "work": "Обыкновенная рабочая виза", "study": "Обыкновенная учебная виза", "hum": "Обыкновенная гуманитарная виза"}, "ent_t": "Сколько раз Вы планируете въезжать в Россию за срок действия визы?", "ent_o": ["Один раз", "Два раза", "Несколько раз (больше двух)"], "stay_t1": "Сколько Вы планируете пробыть в России?", "stay_tn": "Сколько Вы планируете пробыть в России за каждый заезд?", "stay_o": ["До 3 месяцев", "Больше 3 месяцев"], "chip_e": ["Однократная", "Двукратная", "Многократная"], "chip_s": ["Пребывание до 3 месяцев", "Пребывание больше 3 месяцев"], "long": "Вы планируете остаться больше 3 месяцев: на такой срок выдаётся только многократная виза. Подробности в чек-листе.", "title_fmt": "Обыкновенная %a %e виза", "adj": {"tour": "туристическая", "private": "частная", "biz": "деловая", "work": "рабочая", "study": "учебная", "hum": "гуманитарная"}, "ent_adj": ["однократная", "двукратная", "многократная"], "tour_multi": "Многократная туристическая виза выдаётся на срок до 6 месяцев. Однократная и двукратная выдаются на срок до 3 месяцев.", "multi_year": "Многократная виза выдаётся на срок до 1 года. Однократная и двукратная выдаются на срок до 3 месяцев.", "study_note": "Первая учебная виза выдаётся консульством на срок до 3 месяцев, обычно однократная. Дальше визу продлевает МВД в России: многократной визой на период обучения, но не более чем на год для каждой следующей визы.", "back": "Шаг назад", "home": "На главную", "restart": "Начать заново", "open_bot": "Пройти в Telegram-боте", "res_head": "Что Вам подойдёт", "main": "Чек-лист: %s", "extra_h": "Пригодится", "card_ready": "Маршрутная карта, 790 ₽", "card_soon": "Сообщить, когда выйдет карта", "check_btn": "Проверка документов для визы в Россию — 1 499 ₽ / 17 $", "check_text": "Если остались сомнения, закажите письменную проверку документов для визы в Россию.", "order_note": "Заказать проверку", "complex_h": "Сложный случай", "complex": "По Вашим ответам вид визы зависит от многих деталей: цели поездки, организатора, страны подачи и документов. Ответить на это уверенно по короткой анкете мы не можем. Если подать документы без разбора ситуации, с большой долей вероятности в консульстве Вам откажут. Закажите у нас проверку документов для визы в Россию: мы разберём, какая виза Вам нужна и какие документы подавать.", "notes_h": "Обратите внимание", "disc": "Подсказка носит справочный характер и не гарантирует решение консульства."}, "n2": {"inv_no": "Сначала нужно приглашение: его оформляет приглашающая сторона в России через МВД или МИД, и без него документы, как правило, не примут. Подробности в чек-листе.", "rel_no": "Сначала нужно заявление близкого родственника, гражданина РФ: по нему оформляется приглашение. Подробности в чек-листе.", "place": "Вам необходимо будет иметь действующий ВНЖ или иное право проживания в стране подачи. Подробности в чек-листе.", "place_rel": "Для близкого родственника документ о праве проживания в стране подачи не требуется. Если сотрудник консульства требует его у Вас, у него нет на это оснований: сошлитесь на это.", "rvp": "Этот чек-лист про визу для получения РВП, а не про само РВП или ВНЖ: их оформляют уже в России.", "long": "Вы планируете остаться больше 3 месяцев: на такой срок выдаётся только многократная виза. Подробности в чек-листе.", "tour_multi": "Многократная туристическая виза выдаётся на срок до 6 месяцев. Однократная и двукратная выдаются на срок до 3 месяцев.", "multi_year": "Многократная виза выдаётся на срок до 1 года. Однократная и двукратная выдаются на срок до 3 месяцев.", "study_note": "Первая учебная виза выдаётся консульством на срок до 3 месяцев, обычно однократная. Дальше визу продлевает МВД в России: многократной визой на период обучения, но не более чем на год для каждой следующей визы."}, "gkeys": ["tour", "visit", "do", "stay", "other"], "keys": ["tour", "rel", "guest", "biz", "work", "study", "hum", "rvp", "asyl", "other"], "titles": {"chastnaya-viza": "Частная виза в Россию", "delovaya-viza": "Деловая виза в Россию", "foto-na-vizu": "Фото на визу в Россию", "gumanitarnaya-viza": "Гуманитарная виза в Россию", "kak-chitat-vizu": "Как проверить российскую визу", "otkaz-v-vize": "Мне отказали в визе в Россию", "pasport-dlya-vizy": "Паспорт для визы в Россию", "perenos-vizy": "Перенос визы в новый паспорт", "rabochaya-viza": "Рабочая виза в Россию", "turisticheskaya-viza": "Туристическая виза в Россию", "turisticheskaya-viza-13-stran": "Туристическая виза, особый порядок 13 стран", "uchebnaya-viza": "Учебная виза в Россию", "viza-rodstvenniku": "Виза родственнику гражданина РФ", "viza-rvp": "Виза для получения РВП", "viza-ubezhishche": "Виза в целях убежища в Россию", "viza-v-rossiyu": "Иду в консульство за визой в Россию", "vizovaya-anketa": "Визовая анкета в Россию", "priglashenie": "Приглашение для визы в Россию", "konsulskiy-uchet": "Консульский учёт и уведомление о втором гражданстве или ВНЖ"}, "ready": {"turisticheskaya-viza": true, "turisticheskaya-viza-13-stran": true, "viza-rodstvenniku": true, "chastnaya-viza": true, "delovaya-viza": true, "rabochaya-viza": true, "uchebnaya-viza": true, "gumanitarnaya-viza": true, "perenos-vizy": true, "obrazcy-dokumentov": true, "viza-rvp": false, "viza-ubezhishche": false}, "slugs": {"rel": "viza-rodstvenniku", "guest": "chastnaya-viza", "biz": "delovaya-viza", "work": "rabochaya-viza", "study": "uchebnaya-viza", "hum": "gumanitarnaya-viza", "rvp": "viza-rvp", "asyl": "viza-ubezhishche"}, "t13": "turisticheskaya-viza-13-stran"}, X={"home": "/", "bot": "https://t.me/Consul3_bot?start=navigator_ru", "cl": "/checklists/", "order": "https://consulembassy.ru/anketa.html?service=situation_check&utm_source=navigator&utm_medium=button&lang=ru"}, root=document.getElementById("nv"), S=[];
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
+function link(h,c,x){var e=el("a",c,x);e.href=h;return e;}
+function btn(txt,fn,cls){var b=el("button","btn"+(cls?" "+cls:""),txt);b.type="button";b.onclick=fn;return b;}
+function cl(slug){return X.cl+slug+"/";}
+var KEYS=D.keys, N=D.n2;
+// шаги: S = [ключ цели, ответ2 (если есть), место]
+function needQ2(p){return p==="other"||p==="tour"||p==="biz"||p==="work"||p==="study"||p==="hum"||p==="rel";}
+function F(){var g=S[0];if(g===undefined)return [];if(g==="tour")return ["tour"].concat(S.slice(1));return S.slice(1);}
+function elig(p){return p==="other"||p==="tour"||p==="rel"||p==="guest"||p==="biz"||p==="work"||p==="hum";}
+function askStay(p){return p==="rel"||p==="guest"||p==="work";}
+function total(){var g=S[0],f=F();if(g===undefined||f.length===0)return "3–5";var p=f[0];var b0=needQ2(p)?2:1,n=(g==="tour"?1:2)+(needQ2(p)?1:0)+1;if(elig(p)){n+=1;var e=f[b0];if(askStay(p)&&e!==2)n+=1;}return n;}
+function nav(box,first,last){
+ var row=el("p","cl-actions nv-nav");
+ if(S.length>0&&!last){row.appendChild(btn(D.t.back,function(){S.pop();draw();},"nv-back"));}
+ if(last){row.appendChild(btn(D.t.restart,function(){S=[];draw();},"nv-back"));}
+ row.appendChild(link(X.home,"btn nv-home",D.t.home));
+ if(first||last){row.appendChild(link(X.bot,"btn nv-tg",D.t.open_bot));}
+ box.appendChild(row);
+}
+function ask(title,opts,onpick,hint){
+ var t=total(),n=S.length+1;
+ root.appendChild(el("p","nv-step",D.t.step.replace("%d",n).replace("%d",t)));
+ root.appendChild(el("h2","nv-q",title));
+ if(n===1){root.appendChild(el("p","",D.t.intro));}
+ if(hint){root.appendChild(hint);}
+ var box=el("div","nv-opts");
+ opts.forEach(function(o,k){box.appendChild(btn(o,function(){onpick(k);},"nv-opt"));});
+ root.appendChild(box);
+ nav(root,n===1,false);
+}
+function push(v){S.push(v);draw();}
+function step(){
+ if(S.length===0){ask(D.t.group_t,D.t.group,function(k){push(D.gkeys[k]);});return;}
+ var g=S[0];
+ if(g!=="tour"&&S.length===1){var r=D.t.refine[g];ask(r.t,r.o,function(k){push(r.k[k]);});return;}
+ var f=F(),p=f[0];
+ if(f.length===1&&needQ2(p)){
+  if(p==="tour"){var h=el("p","");h.appendChild(document.createTextNode(D.t.tour_h+" "));h.appendChild(link(cl(D.t13),"",D.titles[D.t13]));
+   ask(D.t.tour_t,D.t.tour_o,function(k){push(k===0?"c13":"cx");},h);}
+  else if(p==="rel"){ask(D.t.rel_t,D.t.rel_o,function(k){push(k===0?"yes":"no");});}
+  else{ask(D.t.inv_t,D.t.inv_o,function(k){push(["mvd","mid","no"][k]);});}
+  return;
+ }
+ var b0=needQ2(p)?2:1;
+ if(elig(p)&&f.length===b0){ask(D.t.ent_t,D.t.ent_o,function(k){push(k);});return;}
+ if(elig(p)&&askStay(p)&&f[b0]!==2&&f.length===b0+1){ask(f[b0]>0?D.t.stay_tn:D.t.stay_t1,D.t.stay_o,function(k){push(k);});return;}
+ if(f.length===b0+(elig(p)?(askStay(p)&&f[b0]!==2?2:1):0)){ask(D.t.place_t,D.t.place_o,function(k){push(k===0?"home":"res");});return;}
+ result();
+}
+function checkBand(){
+ var c=el("div","cta cta--check"),t=el("div","cta__t"),b=el("div","cta__b");
+ t.appendChild(el("b","",D.t.check_btn.replace(" — ","\u00a0– ").replace(/[\d,. \u00a0]+(₽|RUB)( \/ \d+ \$)?|\d+ \$ \/ [\d,]+ RUB|\d+ دولارًا \/ \d+ روبلًا/g,function(m){return m.replace(/ /g,"\u00a0");})));t.appendChild(el("span","",D.t.check_text));
+ b.appendChild(link(X.order,"btn btn--gold",D.t.order_note));c.appendChild(t);c.appendChild(b);return c;
+}
+function ul(items){var u=el("ul");items.forEach(function(x){u.appendChild(el("li","",x));});return u;}
+function result(){
+ var f=F(),p=f[0],q2=needQ2(p)?f[1]:null,pl=f[f.length-1],b0=needQ2(p)?2:1,ent=elig(p)?f[b0]:null,stay=(elig(p)&&askStay(p)&&f[b0]!==2)?f[b0+1]:null;
+ if(p==="study")ent=0;
+ if(ent!==null&&(stay===1))ent=2;
+ if(p==="other"){
+  root.appendChild(el("h2","nv-q",D.t.complex_h));
+  root.appendChild(el("p","",D.t.complex));
+  root.appendChild(checkBand());
+  nav(root,false,true);return;
+ }
+ var main=p==="tour"?(q2==="c13"?D.t13:"turisticheskaya-viza"):D.slugs[p];
+ var tk={tour:"tour",rel:"private",guest:"private",biz:"biz",work:"work",study:"study",hum:"hum"}[p];
+ var notes=[],extra=[],hl=null;
+ if(p==="tour"&&q2==="c13"){extra.push("turisticheskaya-viza");}
+ extra.push("pasport-dlya-vizy","foto-na-vizu","vizovaya-anketa");
+ if(q2==="no"){notes.push(p==="rel"?"rel_no":"inv_no");}
+ if(p==="rvp"){notes.push("rvp");}
+ if(stay===1&&p!=="guest"){notes.push("long");}
+ if(p==="tour"&&ent===2){notes.push("tour_multi");}
+ if((p==="biz"||p==="hum")&&ent===2){notes.push("multi_year");}
+
+ if(p==="study"){notes.push("study_note");}
+ if(pl==="res"){if(p==="rel"){hl=N.place_rel;}else{notes.push("place");}}
+ var rc=el("div","nv-res");rc.appendChild(el("span","nv-res__lead",D.t.res_lead));rc.appendChild(el("b","nv-res__t",tk?D.t.title_fmt.replace("%a",D.t.adj[tk]).replace("%e",D.t.ent_adj[ent]):D.titles[main]));;root.appendChild(rc);
+ if(hl){var hb=el("div","nv-hl");hb.appendChild(el("b","",D.t.hl_h));hb.appendChild(el("p","",hl));root.appendChild(hb);}
+ if(notes.length){root.appendChild(el("h3","",D.t.notes_h));root.appendChild(ul(notes.map(function(k){return N[k];})));}
+ root.appendChild(el("h3","",D.t.useful_h));
+ var pr=el("div","nv-plates");pr.appendChild(link(cl(main),"nv-pl nv-pl--cl",D.t.main.replace("%s",D.titles[main])));
+ var rc2=link(cl(main),"nv-pl nv-pl--rc","");var ct=D.ready[main]?D.t.card_ready:D.t.card_soon;var pm=ct.match(/\d[\d\s\u00a0,.]*\s?(?:₽|RUB|روبل\S*)/);
+ if(D.ready[main]&&pm){var ix=ct.indexOf(pm[0]);rc2.appendChild(document.createTextNode(ct.slice(0,ix).replace(/[,،\s]+$/,"")+" "));rc2.appendChild(el("b","nv-price",pm[0]));}else{rc2.appendChild(document.createTextNode(ct));}
+ pr.appendChild(rc2);root.appendChild(pr);
+ var ex=el("ul");extra.forEach(function(s){var li=el("li");li.appendChild(link(cl(s),"",D.titles[s]));ex.appendChild(li);});
+ var old=el("li");old.appendChild(document.createTextNode(D.t.extra_old+": "));old.appendChild(link(cl("otkaz-v-vize"),"",D.titles["otkaz-v-vize"]));ex.appendChild(old);
+ root.appendChild(ex);
+ root.appendChild(checkBand());
+ nav(root,false,true);
+}
+function draw(){
+ root.textContent="";step();
+ try{root.scrollIntoView({behavior:"smooth",block:"start"});}catch(e){}
+}
+draw();
+})();
+</script>
+
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Консул-бот. Частный сервис, не аффилирован с государственными органами.</p>
+    <p><a href="/offer.html">Оферта</a> · <a href="/privacy.html">Политика конфиденциальности</a> · <a href="/reviews/">Отзывы</a> · <a href="/support/">Сообщить о проблеме</a></p>
+  </footer>
+</div>
+
+</body>
+</html>

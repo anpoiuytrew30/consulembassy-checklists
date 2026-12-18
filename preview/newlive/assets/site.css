@@ -1,0 +1,39 @@
+html{-webkit-text-size-adjust:100%}body{margin:0;background:#f4efe6;overflow-x:hidden}
+.mob{display:none}.dsk>div,.mob>div{margin-left:auto;margin-right:auto}
+@media(max-width:820px){.dsk{display:none}.mob{display:block}}
+.mob>div{position:relative}
+/* меню на телефоне */
+.mn__btn{width:40px;height:40px;box-sizing:border-box;border-radius:50%;background:#1b4388;border:1.5px solid rgba(255,255,255,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0;cursor:pointer}
+.mn__btn i{display:block;width:17px;height:2.5px;border-radius:2px;background:#fff}
+.mn{position:fixed;inset:0;z-index:100;background:rgba(10,24,56,.72);overflow:auto;padding:12px;box-sizing:border-box;zoom:1}
+.mn[hidden]{display:none}
+.mn__p{max-width:390px;margin:0 auto;background:#10285c;border-radius:26px;color:#fff;padding:20px 18px 22px;box-sizing:border-box;font-family:Manrope,sans-serif;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.mn__h{display:flex;justify-content:space-between;align-items:center}
+.mn__av{display:block;width:48px;height:48px;border-radius:50%;box-shadow:0 0 0 2px #c9a85c}.mn__av img{display:block;width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:50% 12%}
+.mn__x{width:48px;height:48px;border-radius:50%;background:#1b4388;border:1.5px solid rgba(255,255,255,.45);color:#fff;font-size:30px;line-height:1;cursor:pointer;padding:0}
+.mn__t{font-size:21px;color:#c9a85c;margin-top:18px}
+.mn nav{display:flex;flex-direction:column;margin-top:6px}
+.mn__i{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:19px;font-weight:800;color:#fff;text-decoration:none}
+.mn__i i{font-style:normal;color:#c9a85c}[dir=rtl] .mn__i i{transform:scaleX(-1)}
+.mn__b{font-style:normal;background:#c9a85c;color:#5c1a28;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;margin:0 6px;vertical-align:2px}
+.mn__ls{display:flex;background:#1b4388;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:4px;width:157px;height:40px;box-sizing:border-box;margin-top:20px}
+.mn__l{padding:8px 14px;border-radius:999px;font-size:15px;font-weight:800;color:#fff;text-decoration:none}.mn__l.on{background:#fff;color:#10285c}
+.mn__cta{display:block;text-align:center;background:#c9a85c;color:#10285c;padding:15px;border-radius:999px;font-weight:800;font-size:16px;margin-top:20px;box-shadow:0 0 0 6px rgba(201,168,92,.28);text-decoration:none}
+.mn__s{text-align:center;font-size:13px;color:#c9d3ea;margin:14px 0 0}
+/* окно «Сообщить, когда выйдет» */
+.wl{position:fixed;inset:0;z-index:200;background:rgba(10,24,56,.72);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+.wl__b{position:relative;background:#10285c;border-radius:22px;padding:30px;width:100%;max-width:380px;box-sizing:border-box;color:#fff;font-family:Manrope,sans-serif;box-shadow:0 20px 50px rgba(16,40,92,.35)}
+.wl__x{position:absolute;top:10px;inset-inline-end:14px;background:none;border:0;color:#c9d3ea;font-size:30px;line-height:1;cursor:pointer}
+.wl__p h2{margin:0;font-size:22px;font-weight:800;line-height:1.25}.wl__p p{font-size:14px;line-height:1.5;color:#c9d3ea;margin:10px 0 0}
+.wl__p>a,.wl__p>button.wl__btn{margin-top:14px;width:100%}
+.wl__btn{display:block;text-align:center;box-sizing:border-box;background:#27a7e7;color:#10285c;border:0;padding:14px;border-radius:999px;font:800 15px Manrope,sans-serif;cursor:pointer;text-decoration:none}
+.wl__btn--o{background:#c9a85c}.wl__btn:disabled{opacity:.6}
+.wl label{display:block;font-size:13px;font-weight:700;color:#c9d3ea;margin-top:18px}
+.wl input[type=email]{box-sizing:border-box;width:100%;margin-top:8px;padding:14px 16px;border-radius:12px;border:2px solid #c9a85c;background:#fff;color:#10285c;font:500 15px Manrope,sans-serif}
+.wl__c{display:flex!important;gap:10px;align-items:flex-start;margin-top:16px!important;font-weight:500!important;line-height:1.5}
+.wl__c input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:#c9a85c}
+.wl__e{color:#ffb4b4!important;min-height:1em}
+.wl form .wl__btn{background:#c9a85c;margin-top:14px;width:100%}
+.wl__p b{color:#fff}
+
+.vnav a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:6px 0;border-bottom:2px solid transparent;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.55)}.vnav a:hover{color:#c9a85c;border-bottom-color:#c9a85c}

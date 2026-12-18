@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report a problem — Konsul-Bot</title>
+<meta name="description" content="Paid but the card did not download, documents did not arrive, or something does not work on the site? Write to us.">
+<link rel="canonical" href="/support/en/">
+<meta name="theme-color" content="#16265a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Konsul-Bot">
+<meta property="og:title" content="Report a problem — Konsul-Bot">
+<meta property="og:description" content="Paid but the card did not download, documents did not arrive, or something does not work on the site? Write to us.">
+<meta property="og:url" content="/support/en/">
+<link rel="alternate" hreflang="ru" href="/support/">
+<link rel="alternate" hreflang="en" href="/support/en/">
+<link rel="alternate" hreflang="ar" href="/support/ar/">
+<link rel="stylesheet" href="/styles.css?v=blog3">
+<link rel="stylesheet" href="/blog/blog.css?v=blog4">
+<style>
+.cl-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.cl-item{border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.cl-item a.cl-name{font-weight:600;color:var(--ink);text-decoration:none}
+.cl-item a.cl-name:hover{color:var(--accent)}
+.cl-item{position:relative;transition:border-color .15s,box-shadow .15s}.cl-item:hover{border-color:var(--accent);box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.cl-item a.cl-name::after{content:"";position:absolute;inset:0;border-radius:inherit}.cl-item a.cl-name:focus-visible::after{outline:2px solid var(--accent);outline-offset:2px}
+.cl-badges a.cl-badge{position:relative;z-index:1}
+.cl-badges{display:flex;gap:8px;flex-wrap:wrap;font-size:13px}
+.cl-badge{border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted)}
+.cl-badge--ok{border-color:var(--accent);color:var(--accent)}
+a.cl-badge{text-decoration:none;display:inline-flex;align-items:center;min-height:40px;padding:6px 16px}
+.cl-actions{display:flex;gap:10px;flex-wrap:wrap;margin:var(--s3) 0 var(--s4)}
+.cl-box{border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px;margin:var(--s4) 0}
+.cl-box h2{margin:0 0 var(--s2)}
+</style>
+
+</head>
+<body>
+<a href="#top" class="skip-link">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar__group">
+    <a href="https://t.me/Consul111bot">Telegram bot</a>
+    <a href="tel:+79997122515">+7 999 712-25-15</a>
+  </div>
+</header>
+
+<div class="shell" id="top">
+  <nav class="site-nav">
+    <a href="/en/" class="site-nav__logo">Konsul-Bot</a>
+    <a href="/blog/en/">Blog</a>
+    <a href="/checklists/en/">Checklists</a>
+    <a href="/navigator/en/">Which visa?</a>
+    <a href="/r/en/cards/">Route cards</a>
+  </nav>
+
+  <main class="article">
+    <p style="max-width:760px;margin:0 auto;padding:8px var(--pad) 0;font-size:14px;color:var(--muted)">Also in: <a href="/support/" hreflang="ru" lang="ru">Русский</a> · <a href="/support/ar/" hreflang="ar" lang="ar">العربية</a></p>
+    <article>
+      <header class="article__header">
+        <h1>Report a problem</h1>
+        <p class="article__lede">Paid but the card did not download? No email? Something does not work? Describe what happened: the message goes straight to the owner of the service.</p>
+      </header>
+      <div class="article__body">
+<style>
+.fb-form{display:grid;gap:12px;margin:16px 0;max-width:640px}
+.fb-form label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.fb-form input[type=text],.fb-form textarea,.fb-form select{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink,#111);width:100%;box-sizing:border-box}
+.fb-form textarea{min-height:130px;resize:vertical}
+.fb-form .chk{display:flex;gap:8px;align-items:flex-start;font-size:14px}
+.fb-form .chk input{margin-top:3px}
+.fb-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fb-btn{font:inherit;font-weight:600;padding:12px 20px;border-radius:10px;border:0;background:#16265a;color:#fff;cursor:pointer;justify-self:start}
+.fb-btn:disabled{opacity:.6}
+.fb-msg{padding:12px 14px;border-radius:10px;font-size:15px}
+.fb-msg.ok{background:#e8f5ec;color:#1a5a2e}.fb-msg.err{background:#fdecec;color:#8a1f1f}
+.fb-list{display:grid;gap:14px;margin:16px 0;padding:0;list-style:none}
+.fb-item{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.fb-item b{display:block}.fb-item .st{color:#d4a63e;letter-spacing:2px}.fb-item small{color:var(--muted)}
+.fb-item p{margin:8px 0 0;white-space:pre-wrap;word-break:break-word}
+</style>
+        <form class="fb-form" id="sp-form" novalidate>
+          <label>How to reach you (Telegram @name, email or phone)<input type="text" name="contact" maxlength="120" autocomplete="off"></label>
+          <label>What happened<textarea name="text" maxlength="2000" required></textarea></label>
+          <label>Order number (if any)<input type="text" name="order" maxlength="40"></label>
+          <div class="fb-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <button class="fb-btn" type="submit">Send message</button>
+          <div id="sp-msg" role="status"></div>
+        </form>
+        <p>Or write to us right away in <a href="https://t.me/Consul3_bot?start=consul">Telegram</a></p>
+<script>(function(){var C={"lang": "en", "ok": "Thank you. We have received your message and will reply in Telegram or by email.", "e": {"short": "Please write at least a few words (10 characters or more).", "contact": "Please tell us how to reach you.", "limit": "Too many submissions. Please try later.", "gen": "Could not send. Please try again or write to us in the bot."}};var F=document.getElementById('sp-form'),M=document.getElementById('sp-msg');
+try{var q=new URLSearchParams(location.search).get('order');if(q)F.elements.order.value=q.slice(0,40)}catch(e){}
+F.addEventListener('submit',function(ev){ev.preventDefault();M.className='';M.textContent='';var f=F.elements,b={contact:f.contact.value,text:f.text.value,order:f.order.value,website:f.website.value,lang:C.lang};
+ if(b.contact.trim().length<3){M.className='fb-msg err';M.textContent=C.e.contact;return}
+ if(b.text.trim().length<10){M.className='fb-msg err';M.textContent=C.e.short;return}
+ var btn=F.querySelector('button');btn.disabled=true;
+ fetch('/api/feedback/problem',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(d){return [r.status,d]})}).then(function(x){
+  btn.disabled=false;if(x[1]&&x[1].ok){M.className='fb-msg ok';M.textContent=C.ok;F.reset()}else{var k=x[1]&&x[1].error;M.className='fb-msg err';M.textContent=C.e[k]||C.e.gen}
+ }).catch(function(){btn.disabled=false;M.className='fb-msg err';M.textContent=C.e.gen});
+});})();</script>
+      </div>
+    </article>
+    <nav class="breadcrumbs breadcrumbs--bottom">
+      <a href="/checklists/en/">&larr; All checklists</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Konsul-Bot. A private service, not affiliated with government bodies.</p>
+    <p><a href="/offer-en.html">Offer</a> · <a href="/privacy.html">Privacy policy</a> · <a href="/reviews/en/">Reviews</a> · <a href="/support/en/">Report a problem</a></p>
+  </footer>
+</div>
+
+</body>
+</html>
