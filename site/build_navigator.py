@@ -26,8 +26,8 @@ NVCSS = """        <style>
         .nv-nav .btn{color:#fff!important;border-color:transparent}
         .nv-back{background:#1b4388!important}.nv-home{background:#1f6b4f!important}.nv-tg{background:#229ed9!important}
         .nv-nav .btn:hover{filter:brightness(1.1)}
-        .btn--check{background:#5c1a28!important;color:#fff!important;border-color:#5c1a28!important}
-        .btn--check:hover{background:#7a2436!important}
+        .btn--check{background:#b8452a!important;color:#fff!important;border-color:#b8452a!important}
+        .btn--check:hover{background:#9a3820!important}
         @media(max-width:700px){.nv-opts{grid-template-columns:1fr}.nv-q{font-size:24px}.nv-res__t{font-size:26px}}
         </style>
 """

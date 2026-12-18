@@ -131,11 +131,169 @@ def cl_green(s):
     out.append(s[pos:]);s=''.join(out)
     def box(m):
         seg=m.group(0)
-        return seg.replace('background:#eef1f7','background:#e2f0e4',1) if re.search(r'чек-лист|[Cc]hecklist|قوائم التحقق',s[m.end():m.end()+500]) else seg
+        return seg.replace('background:#eef1f7','background:#eaf6b8',1) if re.search(r'чек-лист|[Cc]hecklist|قوائم التحقق',s[m.end():m.end()+500]) else seg
     return re.sub(r'<div style="background:#eef1f7;border-radius:40px;[^"]*">',box,s)
+
+
+# ---------- ЕДИНАЯ ПАЛИТРА (утверждена Александром 18.12.2026) ----------
+PAL={ # ключ: (фон, текст, приглушённый текст, цвет цифры/подписи)
+ 'check':('#b8452a','#ffffff','#f6dcd2','#ffd98a'),
+ 'anketa':('#f7b267','#3a1c00','#6b3a0a','#8a4b00'),
+ 'uchet':('#a6e3df','#0c4a47','#2c6b68','#0c4a47'),
+ 'poa':('#e6d9fb','#36226b','#5b4a8f','#36226b'),
+ 'cl':('#d8ee82','#2d4700','#4d6a10','#2d4700'),
+ 'map':('linear-gradient(135deg,#163670,#1b4388)','#ffffff','#d8deec','#e8c987'),
+}
+PILL='margin-top:auto;align-self:flex-start;white-space:nowrap;background:#3fcf7a;color:#0a3b20;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:800'
+BGRE=r'background:\s*(?:linear-gradient\([^;]*\)|#[0-9a-fA-F]{3,8}|rgb\([^)]*\)|transparent)'
+def _paint(seg,key,pill=True):
+    bg,fg,mu,num=PAL[key]
+    j=seg.find('>'); op,rest=seg[:j+1],seg[j+1:]
+    keep=[]
+    def _save(x): keep.append(x.group(0)); return '@@K%d@@'%(len(keep)-1)
+    rest=re.sub(r'<span style="[^"]*background:#5c1a28[^"]*">[^<]*</span>',_save,rest)
+    rest=re.sub(r'<(span|a)\b[^>]*style="[^"]*background:[^"]*"[^>]*>[^<]*</\1>',_save,rest)
+    if re.search(BGRE,op): op=re.sub(BGRE,'background:'+bg,op,1)
+    else: op=op.replace('style="','style="background:'+bg+';',1)
+    if re.search(r'(?<![-a-z])color:#[0-9a-fA-F]{6}',op): op=re.sub(r'(?<![-a-z])color:#[0-9a-fA-F]{6}','color:'+fg,op,1)
+    else: op=op.replace('style="','style="color:'+fg+';',1)
+    op=re.sub(r'box-shadow:[^;"]*rgba\(16,40,92,0\.35\)','box-shadow:0 14px 34px rgba(0,0,0,0.25)',op)
+    rest=re.sub(r'(?<![-a-z])color:#(?:10285c|ffffff|1b4388)',lambda m:'color:'+fg,rest) if key!='map' else rest
+    rest=re.sub(r'(?<![-a-z])color:#(?:4a5675|d8deec)','color:'+mu,rest)
+    rest=re.sub(r'(class="hand" style="[^"]*?)color:#(?:c9a85c|5c1a28|8a6a24)',lambda m:m.group(1)+'color:'+num,rest)
+    if pill:
+        pl=lambda x:f'<span style="{PILL}">{x.group(1)}</span>'
+        rest=re.sub(r'<span style="margin-top:auto;[^"]*">((?:от )?[\d&nbsp; ]+(?:&nbsp;)?₽[^<]*)</span>',pl,rest)
+        rest=re.sub(r'<span style="font-size:\d+px;font-weight:800;color:#[0-9a-fA-F]{6}(?:;min-width:0)?">((?:от |from |من )?[\d&nbsp;, ]+(?:&nbsp;)?(?:₽|RUB|\$)[^<]*)</span>',lambda x:'<span style="'+PILL.replace('margin-top:auto;align-self:flex-start;','')+'">'+x.group(1)+'</span>',rest)
+        rest=re.sub(r'<span style="margin-top:auto;[^"]*">((?:from |من )?[\d&nbsp;, ]+(?:&nbsp;)?(?:₽|RUB|\$)[^<]*)</span>',pl,rest)
+    if key=='map': rest=re.sub(r'(?<![-a-z])color:#1b4388','color:#ffffff',rest)
+    rest=re.sub(r'@@K(\d+)@@',lambda x:keep[int(x.group(1))],rest)
+    return op+rest
+def _classify(op,h3):
+    m=re.search(r'service=(\w+)',op)
+    if m:
+        k=m.group(1)
+        return {'situation_check':'check','invitation_check':'check','passport_status':'check','visa':'anketa','passport':'anketa','registration':'uchet','poa':'poa'}.get(k)
+    if re.match(r'(Чек-лист|Checklist|قائمة تحقق|قائمة التحقق)',h3): return 'cl'
+    if re.match(r'(Маршрутная карта|Route card|خريطة المسار|بطاقة المسار)',h3): return 'map'
+    if re.match(r'(Проверка документов|Review of your documents|مراجعة المستندات|مراجعة مستنداتكم|Проверка приглашения|Invitation check|التحقق من وجود دعوة|Проверка готовности|فحص مستندات)',h3): return 'check'
+    if re.match(r'(Анкета на|Visa application|Application form|استمارة)',h3): return 'anketa'
+    return None
+def palette(s,page):
+    out=[];pos=0
+    for m in re.finditer(r'<(a|div) [^>]*style="[^"]*"[^>]*>',s):
+        i=m.start()
+        if i<pos: continue
+        op=m.group(0)
+        if not re.search(r'border-radius:\s*(?:24|28)px',op) or 'flex-direction:column' not in op: continue
+        e=_blk_end(s,i,m.group(1)); seg=s[i:e]
+        h=re.search(r'<h3[^>]*>([^<]*)</h3>',seg)
+        k=_classify(op,(h.group(1) if h else '').strip())
+        if not k: continue
+        out.append(s[pos:i]); out.append(_paint(seg,k)); pos=e
+    out.append(s[pos:]); s=''.join(out)
+    return s
+
+PAGE='main'
+TEAL='#0f6b6b'
+def _sub_bg(op,bg):
+    return re.sub(BGRE,'background:'+bg,op,1) if re.search(BGRE,op) else op.replace('style="','style="background:'+bg+';',1)
+def _teal_btn(tag,on_teal):
+    """кнопка «Написать консулу»: на тёмно-морской плашке белая, везде иначе морская с белой каймой"""
+    if on_teal:
+        t=re.sub(BGRE,'background:#ffffff',tag,1); t=re.sub(r'(?<![-a-z])color:#[0-9a-fA-F]{6}','color:#0f4a4a',t,1)
+        return t.replace('style="','style="border:2px solid #ffffff;',1) if 'border:' not in t else t
+    t=re.sub(BGRE,'background:'+TEAL,tag,1); t=re.sub(r'(?<![-a-z])color:#[0-9a-fA-F]{6}','color:#ffffff',t,1)
+    t=re.sub(r'border:[^;"]*;?','',t)
+    return t.replace('style="','style="border:2px solid #ffffff;box-shadow:0 4px 12px rgba(15,107,107,.4);',1)
+ASKBTN=re.compile(r'<a href="https://t\.me/Consul3_bot(?:\?start=consul)?"[^>]*style="[^"]*background:[^>]*>')
+def palette2(s,page):
+    # 1) плитки направлений в первом экране
+    HERO={'visa/':('#b8e8c4','#12532a','#12532a'),'#passport':('#d3dce8','#26324a','#26324a'),'#docs':('#d4c0f5','#36226b','#36226b')}
+    def hero(m):
+        op=m.group(0); key=m.group(1)
+        for k,(bg,fg,lab) in HERO.items():
+            if key.endswith(k):
+                op=_sub_bg(op,bg); op=re.sub(r'(?<![-a-z])color:#[0-9a-fA-F]{6}','color:'+fg,op,1); return op,lab
+        return op,None
+    out=[];pos=0
+    for m in re.finditer(r'<a href="([^"]*?(?:visa/|#passport|#docs))" style="[^"]*border-radius:28px[^"]*">',s):
+        i=m.start()
+        if i<pos: continue
+        e=_blk_end(s,i,'a'); seg=s[i:e]
+        op,lab=hero(m)
+        if not lab: continue
+        rest=seg[len(m.group(0)):]
+        rest=re.sub(r'(class="hand" style="[^"]*?)color:#(?:c9a85c|8a6a24|5c1a28)',lambda x:x.group(1)+'color:'+lab,rest)
+        out.append(s[pos:i]);out.append(op+rest);pos=e
+    out.append(s[pos:]);s=''.join(out)
+    # 2) плашка «Документы за сутки, срочно за 5 часов» — яркий красный
+    out=[];pos=0
+    for m in re.finditer(r'<div style="background:#5c1a28;color:#ffffff;border-radius:(?:32|24)px;[^"]*">',s):
+        i=m.start()
+        if i<pos: continue
+        e=_blk_end(s,i,'div'); seg=s[i:e]
+        if 'stroke="#c9a85c"' not in seg: continue
+        seg=seg.replace('background:#5c1a28','background:#e0283f',1).replace('stroke="#c9a85c"','stroke="#ffe9a8"').replace('color:#c9a85c','color:#ffe9a8').replace('rgba(201,168,92,0.6)','rgba(255,255,255,0.55)')
+        out.append(s[pos:i]);out.append(seg);pos=e
+    out.append(s[pos:]);s=''.join(out)
+    # 3) плашки «Не уверены… / Остались вопросы? Напишите консулу» — глубокий морской, кнопка белая
+    out=[];pos=0
+    for m in re.finditer(r'<div style="background:(?:#5c1a28|#e2f0e4);color:#(?:ffffff|10285c);border-radius:24px;[^"]*">',s):
+        i=m.start()
+        if i<pos: continue
+        e=_blk_end(s,i,'div'); seg=s[i:e]
+        if not ASKBTN.search(seg) or 'Сообщить' in seg: continue
+        seg=re.sub(r'^<div style="background:#[0-9a-f]{6};color:#[0-9a-f]{6}','<div style="background:'+TEAL+';color:#ffffff',seg,1)
+        seg=re.sub(r'(class="hand" style="[^"]*?)color:#(?:5c1a28|c9a85c)',r'\1color:#ffe08a',seg)
+        seg=ASKBTN.sub(lambda x:_teal_btn(x.group(0),True),seg)
+        out.append(s[pos:i]);out.append(seg);pos=e
+    out.append(s[pos:]);s=''.join(out)
+    # 4) остальные кнопки «Написать консулу» — глубокий морской с белой каймой
+    out=[];pos=0
+    for m in ASKBTN.finditer(s):
+        if m.start()<pos: continue
+        e=_blk_end(s,m.start(),'a'); seg=s[m.start():e]
+        if not re.search(r'Написать консулу|Write to the consul|اكتب للقنصل|اكتبوا للقنصل|اسألوا القنصل',seg): continue
+        if 'background:#ffffff' in m.group(0): continue
+        out.append(s[pos:m.start()]);out.append(_teal_btn(m.group(0),False)+seg[len(m.group(0)):]);pos=e
+    out.append(s[pos:]);s=''.join(out)
+    if page=='visa':
+        s=re.sub(r'(<div [^>]*style="background:)#eadfca(;border-radius:(?:40|26)px)',r'\1#b8e8c4\2',s)
+    if page=='main':
+        # 5) подложки разделов: по порядку «песочных» — визы, доверенности, соцсети
+        s=re.sub(r'(<div id="visa(?:-m)?" style="background:)#eadfca',r'\1#b8e8c4',s)
+        s=re.sub(r'(<div id="docs(?:-m)?" style="background:)#eadfca',r'\1#d4c0f5',s)
+        s=re.sub(r'(<div id="passport(?:-m)?" style="background:)#dde5f4',r'\1#d3dce8',s)
+        s=re.sub(r'(<div style="background:)#eadfca(;border-radius:(?:40|26)px)',r'\1#f3dfa4\2',s)
+        # отзывы — небесный, «Разбор ситуации» — малина, личная консультация — хвойный
+        def big(m):
+            i=m.start(); op=m.group(0); e=_blk_end(s,i,'div'); seg=s[i:e]
+            return None
+        out=[];pos=0
+        for m in re.finditer(r'<div style="(?:position:relative;overflow:hidden;)?background:#(?:ffffff|10285c);(?:color:#ffffff;)?border-radius:(?:40|26)px;[^"]*">',s):
+            i=m.start()
+            if i<pos: continue
+            e=_blk_end(s,i,'div'); seg=s[i:e]
+            if '★★★★★' in seg[:1800]:
+                seg=seg.replace('background:#ffffff','background:#bfe3f7',1)
+                seg=re.sub(r'<div style="border:1\.5px solid #d8deec;','<div style="background:#ffffff;border:1.5px solid #d8deec;',seg,1)
+                seg=re.sub(r'(class="hand" style="[^"]*?)color:#5c1a28',r'\1color:#0d3a56',seg,1)
+            elif 'Consul3_bot?start=consul' in seg and 'background:#ffffff' in seg[:60] and '★' not in seg:
+                seg=seg.replace('background:#ffffff;','background:#b5287f;color:#ffffff;',1)
+                seg=re.sub(r'(class="hand" style="[^"]*?)color:#5c1a28',r'\1color:#ffd1ea',seg,1)
+                seg=re.sub(r'(?<![-a-z])color:#4a5675','color:#fbe3f1',seg)
+                seg=ASKBTN.sub(lambda x:_teal_btn(x.group(0),False),seg)
+            elif 'overflow:hidden' in seg[:60] and 'background:#10285c' in seg[:90] and len(seg)<3500:
+                seg=seg.replace('background:#10285c','background:#1f4a3a',1)
+            else: continue
+            out.append(s[pos:i]);out.append(seg);pos=e
+        out.append(s[pos:]);s=''.join(out)
+    return s
 
 def polish(s):
     s=tg_try(s); s=ask_green(s); s=route_blue(s); s=tg_label(s); s=cl_green(s)
+    s=palette(s,PAGE); s=palette2(s,PAGE)
     s=s.replace('display:flex;gap:12px;flex-wrap:wrap;align-items:center"><span class="hand" style="font-size:24px;color:#5c1a28"','display:flex;gap:12px;flex-wrap:wrap;align-items:center"><span class="hand" style="flex:0 0 100%;font-size:24px;color:#5c1a28"')
     s=re.sub(r'(<a href="/[^"]*") target="_blank" rel="noopener"',r'\1',s)
     """Правки 16.12 (вечер): фото консула на всю высоту плашки, «Оставить отзыв» крупнее и золотой, Telegram-канал голубой."""
@@ -186,6 +344,8 @@ def visa_fix(s,l,mobile):
     return pb.sub(g,s,1)
 
 def build(page,l):
+    global PAGE
+    PAGE=page
     suf={'ru':'','en':'En','ar':'Ar'}[l]
     dn='Main9' if page=='main' else 'Visa10'; mn='Mobile9' if page=='main' else 'MobileVisa'
     d=open(f'{SRC}/{dn}{suf}.html',encoding='utf-8').read(); m=open(f'{SRC}/{mn}{suf}.html',encoding='utf-8').read()

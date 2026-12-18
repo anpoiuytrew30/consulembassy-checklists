@@ -41,7 +41,7 @@ body.np{margin:0;background:#f4efe6;color:#10285c;font:16px/1.6 Manrope,system-u
 .cl-badges{pointer-events:none}
 .cl-badges a{pointer-events:auto}
 .cl-badge{border:1.5px solid #c9a85c;border-radius:999px;padding:3px 12px;color:#4a5675;background:#fff;font-weight:700}
-.cl-badge--ok{background:#c9a85c;border-color:#c9a85c;color:#10285c}
+.cl-badge--ok{background:#d8ee82;border-color:#b9d04d;color:#2d4700}
 a.cl-badge{text-decoration:none;display:inline-flex;align-items:center;min-height:36px;padding:4px 16px}
 .cl-actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 22px}
 .cl-box{background:#f7f3ea;border-radius:22px;border-inline-start:6px solid #c9a85c;padding:20px 24px;margin:26px 0}
@@ -57,7 +57,7 @@ a.cl-badge{text-decoration:none;display:inline-flex;align-items:center;min-heigh
  .article{border-radius:24px;padding:22px 18px}.article__body h2{font-size:23px}
  .cl-list{grid-template-columns:1fr}
 }
-.btn--check{background:#5c1a28!important;color:#fff!important;border-color:#5c1a28!important}.btn--check:hover{background:#7a2436!important}
+.btn--check{background:#b8452a!important;color:#fff!important;border-color:#b8452a!important}.btn--check:hover{background:#9a3820!important}
 /* единая система плашек и кнопок (16.12.2026)
    синяя плашка + золотая кнопка: вопросы, «Написать консулу»; бордовая плашка + золотая кнопка: платная проверка документов;
    золотая плашка + синяя кнопка: личная консультация; синяя кнопка: основное действие; контурная: второстепенное */
@@ -65,11 +65,11 @@ a.cl-badge{text-decoration:none;display:inline-flex;align-items:center;min-heigh
 .cta__t{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1 1 280px}
 .cta__t b{font-size:20px;line-height:1.25;color:#fff}.cta__t span{font-size:15px;line-height:1.45;color:rgba(255,255,255,.85)}
 .cta__b{display:flex;flex-wrap:wrap;gap:10px}
-.cta--ask{background:#e2f0e4;color:#10285c;box-shadow:0 10px 26px rgba(31,107,79,.14)}
-.cta--ask .cta__t b{color:#10285c}.cta--ask .cta__t span{color:#3f5a4a}
-.cta--ask .btn--gold{border:2px solid #8a6a24!important;box-shadow:0 4px 12px rgba(138,106,36,.35)}
+.cta--ask{background:#0f6b6b;color:#fff;box-shadow:0 10px 26px rgba(15,107,107,.28)}
+.cta--ask .cta__t b{color:#fff}.cta--ask .cta__t span{color:rgba(255,255,255,.88)}
+.cta--ask .btn--gold{background:#fff!important;color:#0f4a4a!important;border:2px solid #fff!important;box-shadow:0 4px 12px rgba(0,0,0,.2)}
 .cta--check .cta__t b{font-size:18px}
-.cta--check{background:#5c1a28;box-shadow:0 14px 34px rgba(92,26,40,.28)}
+.cta--check{background:#b8452a;box-shadow:0 14px 34px rgba(184,69,42,.3)}
 .cta--consult{background:#c9a85c;color:#10285c}.cta--consult .cta__t b{color:#10285c}.cta--consult .cta__t span{color:#3a3a2a}
 .btn--gold{background:#c9a85c!important;color:#10285c!important;border-color:#c9a85c!important}.btn--gold:hover{background:#d8b96c!important}
 .btn--ghost{background:transparent!important;color:#fff!important;border-color:rgba(255,255,255,.7)!important}.btn--ghost:hover{background:rgba(255,255,255,.12)!important}
@@ -145,7 +145,17 @@ a.cl-badge{text-decoration:none;display:inline-flex;align-items:center;min-heigh
 .nv-pl--rc:hover{filter:brightness(1.1)}
 .nv-price{background:#3fcf7a;color:#0a3b20;border-radius:999px;padding:3px 12px;margin-inline-start:4px;white-space:nowrap}
 a.nv-pl,a.nv-pl:hover{text-decoration:none!important;border-bottom:0!important}
-a.nv-pl--cl{color:#10285c!important}
+a.nv-pl--cl{color:#2d4700!important}
 a.nv-pl--rc{color:#fff!important}
 a.nv-pl--rc .nv-price{color:#0a3b20!important}
-.nv-pl--cl{background:#e2f0e4!important;border-color:#b7d6bb!important}.nv-pl--cl:hover{background:#d3e8d6!important}
+.nv-pl--cl{background:#d8ee82!important;border-color:#b9d04d!important;color:#2d4700!important}.nv-pl--cl:hover{background:#cde66a!important}
+
+/* палитра 18.12.2026: «Написать консулу» — глубокий морской с белой каймой */
+.np__cta{background:#0f6b6b!important;color:#fff!important;border:2px solid #fff;box-shadow:0 4px 12px rgba(15,107,107,.4)!important}
+/* отзывы — небесный (18.12.2026) */
+.article:has(#fb-list){background:#bfe3f7}
+.article:has(#fb-list) .fb-item{background:#fff}
+/* чек-листы — лайм (18.12.2026): панель скачивания */
+.cl-dl{background:#d8ee82;color:#2d4700;box-shadow:0 14px 34px rgba(90,120,0,.22)}
+.cl-dl__tag{background:rgba(45,71,0,.12);color:#2d4700}
+.cl-dl .btn--primary{background:#2d4700!important;color:#fff!important;border-color:#2d4700!important}
