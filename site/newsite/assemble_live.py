@@ -323,6 +323,13 @@ for _f in _g.glob(OUT+'/**/*.html',recursive=True):
     _m=_re2.sub(r'(<a [^>]*?)align-self:flex-start([^>]*>[^<]*(?:اكتبوا|أبلغ|أعلمو)[^<]*)',r'\1align-self:center\2',_m)
     if _m!=_o: open(_f,'w',encoding='utf-8').write(_h+_m)
 
+
+# сброс кэша стилей блога
+for _f in _g.glob(OUT+'/blog/**/*.html',recursive=True):
+    _t=open(_f,encoding='utf-8').read()
+    _n=_t.replace('new.css?v=3','new.css?v=20261218b').replace('list.css?v=3','list.css?v=20261218b')
+    if _n!=_t: open(_f,'w',encoding='utf-8').write(_n)
+
 # цена маршрутной карты в статьях блога: зелёная таблетка (18.12.2026)
 import re as _re, glob as _gl
 _pcss="""
