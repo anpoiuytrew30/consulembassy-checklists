@@ -240,7 +240,7 @@ def soon_links(s):
                 else: lg='ru'
                 kind='cl' if re.search(r'Чек-лист|Checklist|قائمة',t) else 'map' if re.search(r'Маршрутн|Route|خريطة',t) else None
                 if not kind: continue
-                res.append(seg[p:a]); res.append('<a href="https://t.me/Consul3_bot?start=wait_%s_%s_%s" style="display:contents;color:inherit;text-decoration:none">'%(sec,kind,lg)+card+'</a>'); p=b
+                res.append(seg[p:a]); res.append('<a href="https://t.me/Consul3_bot?start=wait_%s_%s" style="display:contents;color:inherit;text-decoration:none">'%(sec,lg)+card+'</a>'); p=b
             res.append(seg[p:])
             new=''.join(res)
             if new!=seg: out.append(s[pos:i]); out.append(new); pos=e

@@ -98,6 +98,14 @@ for dp,_,fs in os.walk(OUT):
         if '/blog/' in p.replace(OUT,'') or p.startswith(OUT+'/index') or True:
             n=fix(t,lang)
             if n!=t: open(p,'w',encoding='utf-8').write(n)
+# ссылки на старые адреса статей /blog/(en|ar)/slug/ -> новые страницы .html
+for dp,_,fs in os.walk(OUT):
+    for f in fs:
+        if not f.endswith('.html'): continue
+        p=os.path.join(dp,f); t=open(p,encoding='utf-8').read()
+        n=re.sub(r'(href=")'+re.escape(PRE)+r'/blog/(en|ar)/([a-z0-9-]+)/(?=")',lambda m:m.group(1)+PRE+'/blog/'+m.group(2)+'/'+m.group(3)+'.html',t)
+        n=re.sub(r'(href=")'+re.escape(PRE)+r'/blog/(?!en/|ar/|ru/)([a-z0-9-]+)/(?=")',lambda m:m.group(1)+PRE+'/blog/ru/'+m.group(2)+'.html',n)
+        if n!=t: open(p,'w',encoding='utf-8').write(n)
 # проверка внутренних ссылок
 bad=set(); tot=0
 for dp,_,fs in os.walk(OUT):
