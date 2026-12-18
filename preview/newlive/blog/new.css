@@ -147,8 +147,8 @@ a.help.help--g .help__b{background:#c9a85c;color:#10285c;border:2px solid #8a6a2
 @media(min-width:701px){
 .hero{padding-bottom:44px}
 .hero .nav a.navcta{bottom:42px;inset-inline-end:44px}
-.hero--blog .search{max-width:480px}
-.hero--blog .nav a.navcta{bottom:48px}
+.hero--blog .search{max-width:420px}
+.hero--blog .nav a.navcta{bottom:80px}
 }
 
 /* статья: ценник */

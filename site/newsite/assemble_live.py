@@ -345,8 +345,8 @@ _bcss3="""
 @media(min-width:701px){
 .hero{padding-bottom:44px}
 .hero .nav a.navcta{bottom:42px;inset-inline-end:44px}
-.hero--blog .search{max-width:480px}
-.hero--blog .nav a.navcta{bottom:48px}
+.hero--blog .search{max-width:420px}
+.hero--blog .nav a.navcta{bottom:80px}
 }
 """
 if os.path.exists(_nc) and '/* блог: кнопка на уровне поиска и даты */' not in open(_nc,encoding='utf-8').read():
@@ -382,6 +382,20 @@ for _f in _gl.glob(OUT+'/blog/**/*.html',recursive=True):
     _t=_re.sub(r'(<a class="sd sd--p"[^>]*>.*?<br>)<em>([^<]*\d{3}[^<]*)</em>',r'\1<em class="pr">\2</em>',_t,flags=_re.S)
     _t=_re.sub(r'(<div class="dc dc--w">.*?<span class="dc__f">)<b>([^<]*\d{3}[^<]*)</b>',r'\1<b class="pr">\2</b>',_t,flags=_re.S)
     if _t!=_o: open(_f,'w',encoding='utf-8').write(_t)
+
+
+# версии стилей и скрипта — по содержимому файла (кэш браузера и nginx сбрасывается сам)
+import hashlib as _hl, re as _re5
+_vf={'new.css':OUT+'/blog/new.css','list.css':OUT+'/blog/list.css','pages.css':OUT+'/assets/pages.css','site.css':OUT+'/assets/site.css','site.js':OUT+'/assets/site.js'}
+_vv={}
+for _k,_p in _vf.items():
+    if os.path.exists(_p): _vv[_k]=_hl.md5(open(_p,'rb').read()).hexdigest()[:8]
+_rx=_re5.compile(r'(new\.css|list\.css|pages\.css|site\.css|site\.js)\?v=[A-Za-z0-9]+')
+for _f in _g.glob(OUT+'/**/*.html',recursive=True):
+    _t=open(_f,encoding='utf-8').read()
+    _n=_rx.sub(lambda m: m.group(1)+'?v='+_vv.get(m.group(1),'1'),_t)
+    if _n!=_t: open(_f,'w',encoding='utf-8').write(_n)
+print('VERSIONS',_vv)
 # боевая сборка: снять запрет индексации с новых страниц (старые noindex-страницы, где только "noindex", остаются)
 for _r,_d,_fs in os.walk(OUT):
     for _f in _fs:
