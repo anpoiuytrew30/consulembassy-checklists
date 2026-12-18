@@ -41,11 +41,11 @@ function btn(txt,fn,cls){var b=el("button","btn"+(cls?" "+cls:""),txt);b.type="b
 function cl(slug){return X.cl+slug+"/";}
 var KEYS=D.keys, N=D.n2;
 // шаги: S = [ключ цели, ответ2 (если есть), место]
-function needQ2(p){return p==="tour"||p==="biz"||p==="work"||p==="study"||p==="hum"||p==="rel";}
+function needQ2(p){return p==="other"||p==="tour"||p==="biz"||p==="work"||p==="study"||p==="hum"||p==="rel";}
 function F(){var g=S[0];if(g===undefined)return [];if(g==="tour")return ["tour"].concat(S.slice(1));return S.slice(1);}
-function elig(p){return p==="tour"||p==="rel"||p==="guest"||p==="biz"||p==="work"||p==="hum";}
+function elig(p){return p==="other"||p==="tour"||p==="rel"||p==="guest"||p==="biz"||p==="work"||p==="hum";}
 function askStay(p){return p==="rel"||p==="guest"||p==="work";}
-function total(){var g=S[0],f=F();if(g===undefined||f.length===0)return "3–5";var p=f[0];if(p==="other")return 2;var b0=needQ2(p)?2:1,n=(g==="tour"?1:2)+(needQ2(p)?1:0)+1;if(elig(p)){n+=1;var e=f[b0];if(askStay(p)&&e!==2)n+=1;}return n;}
+function total(){var g=S[0],f=F();if(g===undefined||f.length===0)return "3–5";var p=f[0];var b0=needQ2(p)?2:1,n=(g==="tour"?1:2)+(needQ2(p)?1:0)+1;if(elig(p)){n+=1;var e=f[b0];if(askStay(p)&&e!==2)n+=1;}return n;}
 function nav(box,first,last){
  var row=el("p","cl-actions nv-nav");
  if(S.length>0&&!last){row.appendChild(btn(D.t.back,function(){S.pop();draw();},"nv-back"));}
@@ -71,7 +71,6 @@ function step(){
  var g=S[0];
  if(g!=="tour"&&S.length===1){var r=D.t.refine[g];ask(r.t,r.o,function(k){push(r.k[k]);});return;}
  var f=F(),p=f[0];
- if(p==="other"){result();return;}
  if(f.length===1&&needQ2(p)){
   if(p==="tour"){var h=el("p","");h.appendChild(document.createTextNode(D.t.tour_h+" "));h.appendChild(link(cl(D.t13),"",D.titles[D.t13]));
    ask(D.t.tour_t,D.t.tour_o,function(k){push(k===0?"c13":"cx");},h);}
