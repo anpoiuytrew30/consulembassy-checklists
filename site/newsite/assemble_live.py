@@ -209,3 +209,18 @@ for _r,_d,_fs in os.walk(OUT):
             _n=_t.replace('<meta name="robots" content="noindex,nofollow">','')
             if _n!=_t: open(_q,'w',encoding='utf-8').write(_n)
 print('LIVE_BUILD_DONE', sum(len(f) for _,_,f in os.walk(OUT)))
+# sitemap.xml нового сайта: все индексируемые страницы + юридические страницы, которые остаются на месте
+import datetime as _dt
+_urls=['/','/offer.html','/offer-en.html','/privacy.html','/terms.html','/refund.html']
+for _r,_d,_fs in os.walk(OUT):
+    for _f in sorted(_fs):
+        if not _f.endswith('.html'): continue
+        _q=os.path.join(_r,_f); _t=open(_q,encoding='utf-8').read()
+        if 'name="robots" content="noindex' in _t or 'http-equiv="refresh"' in _t or '/moderate' in _q: continue
+        _u=_q[len(OUT):].replace('\\','/')
+        if _u.endswith('/index.html'): _u=_u[:-10]
+        _urls.append(_u)
+_urls=sorted(set(_urls),key=lambda u:(u!='/',u))
+_today=_dt.date.today().isoformat()
+open(OUT+'/sitemap.xml','w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('  <url><loc>https://consulembassy.ru%s</loc><lastmod>%s</lastmod></url>\n'%(u,_today) for u in _urls)+'</urlset>\n')
+print('SITEMAP',len(_urls))

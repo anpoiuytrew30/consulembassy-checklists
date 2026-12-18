@@ -227,11 +227,11 @@ def build_catalog(lang):
             badge = '<span class="cl-badge cl-badge--ok">%s</span><span class="cl-badge cl-badge--price">%s</span>' % (E(x["pdf"](c["pages"][lang])), E(x["price"]))
         else:
             badge = '<span class="cl-badge">%s</span>' % E(x["soon"])
-        rows.append('<li class="cl-item"><a class="cl-name" href="%s">%s</a><span class="cl-badges">%s</span></li>'
+        rows.append('<li class="cl-item cl-item--map"><a class="cl-name" href="%s">%s</a><span class="cl-badges">%s</span></li>'
                     % (card_url(lang, c["slug"]), E(c["title"][lang]), badge))
     body = ('        <ul class="cl-list" id="cards">\n          %s\n        </ul>\n' % "\n          ".join(rows) +
-            '        <div class="cl-box"><h2>%s</h2><p>%s</p><p><a class="btn" href="%s">%s</a></p></div>\n'
-            % (E(x["free_h"]), E(x["free_t"]), bs.base(lang), E(x["free_b"])))
+            '        <div class="cl-box cl-box--free"><h2>%s</h2><p>%s</p></div>\n'
+            % (E(x["free_h"]), E(x["free_t"])))
     return page(lang, x["cat_title"], x["cat_meta"], cards_url(lang), alts_for(cards_url), x["cat_h1"], x["cat_lede"], body,
                 back=(bs.base(lang), T[lang]["back"]))
 

@@ -173,3 +173,10 @@ a.nv-pl--rc .nv-price{color:#0a3b20!important}
 .cl-item .cl-badge--ok:not(.cl-pdf){color:#fff!important}
 .cl-item:has(.cl-badge--price) .cl-badge--ok{color:#10285c!important}
 .cl-item .cl-badge.cl-badge--price{background:#3fcf7a!important;border-color:#2fb865!important;color:#0a3b20!important}
+/* каталог карт: все карточки синие (и «Готовится»), «Готовится» белой плашкой; блок бесплатных чек-листов лаймовый */
+.cl-item--map{background:linear-gradient(135deg,#163670,#1b4388)!important;border-color:#163670!important}
+.cl-item--map a.cl-name{color:#fff!important}
+.cl-item--map .cl-badge{background:#fff!important;border-color:#fff!important;color:#10285c!important}
+.cl-item--map .cl-badge.cl-badge--price{background:#3fcf7a!important;border-color:#2fb865!important;color:#0a3b20!important}
+.cl-box--free{background:#d8ee82!important;border:1.5px solid #b9d04d!important;color:#2d4700}
+.cl-box--free h2,.cl-box--free p{color:#2d4700!important}
