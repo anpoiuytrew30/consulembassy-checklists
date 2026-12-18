@@ -108,6 +108,37 @@ def polish(s):
         s=s.replace(x,y)
     s=re.sub(r'(<a href="https://t\.me/consulembassy"[^>]*style=")background:rgba\(255,255,255,0\.14\);color:#ffffff',r'\1background:#229ed9;color:#ffffff',s)
     return s
+NAVBTN={'ru':('Открыть бесплатный навигатор →','начните отсюда','Проверка документов для визы в Россию'),
+        'en':('Open the free navigator →','start here','Review of your documents for a Russian visa'),
+        'ar':('افتح المرشد المجاني ←','ابدؤوا من هنا','مراجعة مستنداتكم لتأشيرة روسيا')}
+def visa_fix(s,l,mobile):
+    btn,lab,chk=NAVBTN[l]
+    # 1) четыре карточки «Начните отсюда» -> одна кнопка навигатора
+    st=('<div style="display:flex;gap:10px;flex-direction:column;align-items:stretch;order:4">' if mobile else '<div style="display:flex;gap:14px"><div style="flex:1;min-width:0;background:#ffffff')
+    i=s.find(st); assert i>0,'4cards'
+    j=s.find('href="#steps',i); e=s.find('</a></div></div>',j)+len('</a></div></div>')
+    blk=s[i:e]; href=re.search(r"href=\"([^\"]*navigator[^\"]*)\"",blk).group(1)
+    one=f'<div style="display:flex;{"order:4;" if mobile else ""}"><a href="{href}" style="background:#c9a85c;color:#10285c;border:2px solid #8a6a24;box-shadow:0 4px 12px rgba(138,106,36,.35);padding:{"14px 22px" if mobile else "16px 32px"};border-radius:999px;font-weight:800;font-size:{"15" if mobile else "17"}px">{btn}</a></div>'
+    s=s[:i]+one+s[e:]
+    # 2) метка на шаге 1
+    pat=re.compile(r'<span class="hand" style="(font-size:\d+px;line-height:1;color:#c9a85c)">1</span>')
+    assert pat.search(s),'step1'
+    s=pat.sub(lambda m:f'<div style="display:flex;align-items:baseline;gap:12px"><span class="hand" style="{m.group(1)}">1</span><span class="hand" style="font-size:24px;color:#5c1a28">{lab}</span></div>',s,1)
+    # 3) шаг 6: бордовый, как плашка проверки на картах; название единое
+    k=s.find('>6</span><h3'); assert k>0,'step6'
+    a=s.rfind('<div style="background:#10285c;color:#ffffff;border-radius:24px;',0,k); assert a>0 and k-a<600
+    h3=re.compile(r'(>6</span><h3[^>]*>)[^<]*(</h3>)')
+    seg=s[a:k+400].replace('background:#10285c;color:#ffffff','background:#5c1a28;color:#ffffff',1).replace('rgba(16,40,92,0.35)','rgba(92,26,40,0.35)',1)
+    seg=h3.sub(lambda m:m.group(1)+chk+m.group(2),seg,1)
+    s=s[:a]+seg+s[k+400:]
+    # 4) бордовая плашка «Не уверены…» -> светло-зелёная
+    pb=re.compile(r'<div style="background:#5c1a28;color:#ffffff;border-radius:24px;(padding:(?:22px 30px|18px 18px)[^"]*)">(.*?)</a></div>',re.S)
+    def g(m):
+        body=m.group(2).replace('background:#c9a85c;color:#10285c;padding:14px 24px','background:#c9a85c;color:#10285c;border:2px solid #8a6a24;box-shadow:0 4px 12px rgba(138,106,36,.35);padding:12px 22px',1)
+        return f'<div style="background:#e2f0e4;color:#10285c;border-radius:24px;{m.group(1)}">{body}</a></div>'
+    assert pb.search(s),'bordo'
+    return pb.sub(g,s,1)
+
 def build(page,l):
     suf={'ru':'','en':'En','ar':'Ar'}[l]
     dn='Main9' if page=='main' else 'Visa10'; mn='Mobile9' if page=='main' else 'MobileVisa'
@@ -117,7 +148,9 @@ def build(page,l):
     bd=body(d).replace('<a href="#visa"',f'<a href="{vp(l)}"',1) if page=='main' else body(d)
     bm=body(m).replace('<a href="#visa"',f'<a href="{vp(l)}"',1) if page=='main' else body(m)
     D=blobs(langlinks(bd,l)); M=blobs(langlinks(suffix_ids(bm,'-m'),l))
-    D=polish(svc_links(D,page)); M=polish(svc_links(M,page))
+    D=svc_links(D,page); M=svc_links(M,page)
+    if page=='visa': D=visa_fix(D,l,False); M=visa_fix(M,l,True)
+    D=polish(D); M=polish(M)
     if page=='visa':
         lg=re.compile(r'<a href="https://t\.me/consulembassy" target="_blank" rel="noopener" (style="position:absolute;(left|right):\d+px;top:\d+px;width:\d+px;height:\d+px;z-index:3;display:block[^"]*")>')
         D=lg.sub(lambda m:f'<a href="{lp(l)}" title="{NAVT[l][0]}" {m.group(1)}>',D,1); M=lg.sub(lambda m:f'<a href="{lp(l)}" title="{NAVT[l][0]}" {m.group(1)}>',M,1)
