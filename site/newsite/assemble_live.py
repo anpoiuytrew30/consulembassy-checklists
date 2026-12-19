@@ -439,6 +439,15 @@ try:
     _im=_Im.open(OUT+'/blog/assets/consul_plaque.jpg').convert('RGB').crop((130,0,750,620)).resize((220,220),_Im.LANCZOS)
     _im.save(OUT+'/assets/consul_avatar.jpg',quality=86)
 except Exception as _e: print('AVATAR_FAIL',_e)
+# премиальные блоки главной (19.12.2026)
+import premium as _pm
+for _l,_f in (('ru',OUT+'/index.html'),('en',OUT+'/en/index.html'),('ar',OUT+'/ar/index.html')):
+    if os.path.exists(_f):
+        _t=open(_f,encoding='utf-8').read(); _n=_pm.inject(_t,_l,PRE)
+        if _n!=_t: open(_f,'w',encoding='utf-8').write(_n)
+_sc=OUT+'/assets/site.css'
+if os.path.exists(_sc) and '/* премиальные блоки' not in open(_sc,encoding='utf-8').read():
+    open(_sc,'a',encoding='utf-8').write(_pm.CSS)
 # строгая гамма и строка про сроки у блока оплаты (19.12.2026)
 _PAYN={'ru':'Документы готовим за сутки после оплаты, срочно — за 5 часов (пн–пт, 8:00–22:00 по Москве).','en':'Documents are ready within a day after payment; urgent service takes 5 hours (Mon–Fri, 8:00–22:00 Moscow time).','ar':'نجهّز المستندات خلال يوم بعد الدفع، والخدمة العاجلة خلال 5 ساعات (من الاثنين إلى الجمعة، 8:00–22:00 بتوقيت موسكو).'}
 _payrx=_re.compile(r'(font-size:18px;font-weight:800;color:#10285c">[^<]*</span><div style="display:flex;flex-wrap:wrap;gap:12px">)')

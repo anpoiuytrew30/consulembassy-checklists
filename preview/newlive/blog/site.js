@@ -96,3 +96,34 @@ function ready(){
 if(document.readyState==='complete')setTimeout(ready,1500);else window.addEventListener('load',function(){setTimeout(ready,1500);});
 }catch(e){}
 })();
+
+/* Слайдер ошибок, плавное появление блоков и нижняя кнопка на телефоне (19.12.2026) */
+(function(){
+try{
+var lg=(document.documentElement.lang||'ru').slice(0,2);
+document.querySelectorAll('.pb-cmp').forEach(function(c){
+  var touched=false;
+  function set(s){c.setAttribute('data-s',s);c.querySelectorAll('.pb-tab').forEach(function(b){var on=b.getAttribute('data-s')===s;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});}
+  c.querySelectorAll('.pb-tab').forEach(function(b){b.addEventListener('click',function(){touched=true;set(b.getAttribute('data-s'));});});
+  if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){o.disconnect();setTimeout(function(){if(!touched)set('good');},2800);}});},{threshold:.6});o.observe(c);}
+});
+if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)&&'IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08});
+  document.querySelectorAll('.pb,[id=visa],[id=visa-m],[id=passport],[id=passport-m],[id=citizenship],[id=citizenship-m],[id=docs],[id=docs-m]').forEach(function(el){
+    var r=el.getBoundingClientRect();
+    if(r.top>window.innerHeight*0.9){el.classList.add('rv');io.observe(el);}
+  });
+}
+var L={ru:'✍ Написать консулу',en:'✍ Write to the consul',ar:'✍ اكتبوا للقنصل'}[lg];
+if(L&&document.querySelector('.mob,.sfoot,footer,.hero')){
+  var a=document.createElement('a');a.id='ce-sticky';a.href='https://t.me/Consul3_bot?start=consul';a.target='_blank';a.rel='noopener';a.textContent=L;
+  document.body.appendChild(a);
+  function upd(){
+    var busy=document.querySelector('[role=status]');
+    var on=window.scrollY>420&&!busy;
+    a.classList.toggle('on',on);
+  }
+  window.addEventListener('scroll',upd,{passive:true});setInterval(upd,600);upd();
+}
+}catch(e){}
+})();
