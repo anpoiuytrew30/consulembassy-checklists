@@ -548,3 +548,6 @@ _hf.fix(OUT)
 _pp3=OUT+'/assets/pages.css'
 if os.path.exists(_pp3) and '.wl__b' not in open(_pp3,encoding='utf-8').read():
     open(_pp3,'a',encoding='utf-8').write('\n'+open('wlcss.txt',encoding='utf-8').read()+'\n')
+
+import cardsfix as _cf
+_cf.fix(OUT)

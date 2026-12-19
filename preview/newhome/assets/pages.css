@@ -245,3 +245,13 @@ a.nv-pl--rc .nv-price{color:#0a3b20!important}
 
 .vnav a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:6px 0;border-bottom:2px solid transparent;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.55)}.vnav a:hover{color:#c9a85c;border-bottom-color:#c9a85c}
 
+
+/* правки 19.12.2026: плашки карт светлее, PDF читаемо, кнопка шапки выше */
+.cl-item:has(.cl-badge--price){background:linear-gradient(135deg,#3068c2,#4f8be0)!important;border-color:#3068c2!important}
+.cl-item:has(.cl-badge--price) .cl-badge--ok{background:#f3fad0!important;border-color:#b9d04d!important;color:#2d4700!important}
+@media(min-width:821px){.np__cta{bottom:46px!important}}
+
+/* О нас: кнопка выше, шапка короче; названия на светлых плашках карт белые (19.12.2026) */
+@media(min-width:821px){body:has(.ab-art) .np__cta{bottom:auto!important;top:96px!important}
+body:has(.ab-art) .np__hero{min-height:0!important;padding-bottom:30px!important}}
+.cl-item:has(.cl-badge--price) .cl-name{color:#fff!important}
