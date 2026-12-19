@@ -72,18 +72,19 @@ function card(){
   setTimeout(function(){d.style.opacity='1';d.style.transform='none';},30);
 }
 function plane(){
+  try{localStorage.setItem(K,'1');}catch(e){}
   if(calm||!document.body.animate){card();return;}
   var w=document.createElement('div');w.setAttribute('aria-hidden','true');
+  w.style.cssText='position:fixed;z-index:9997;left:0;bottom:262px;pointer-events:none;display:flex;align-items:center;direction:ltr;filter:drop-shadow(0 10px 14px rgba(16,40,92,.28));'+(rtl?'flex-direction:row-reverse;':'');
+  var ban='<div style="display:flex;align-items:center"><div style="background:#10285c;border:1.5px solid #c9a85c;border-radius:3px;padding:7px 16px;font:700 15px/1 Onest,system-ui,sans-serif;letter-spacing:.04em;color:#e8c987;white-space:nowrap;box-shadow:inset 0 0 0 2px #10285c,inset 0 0 0 3px rgba(201,168,92,.55)">'+T.p+'</div><div style="width:34px;height:1.5px;background:#10285c"></div></div>';
   var fl=rtl?'transform:scaleX(-1);':'';
-  w.style.cssText='position:fixed;z-index:9997;left:0;bottom:250px;pointer-events:none;display:flex;align-items:center;direction:ltr;'+(rtl?'flex-direction:row-reverse;':'');
-  var ban='<div style="'+(rtl?'':'')+'display:flex;align-items:center"><div style="width:46px;height:2px;background:#10285c;opacity:.6"></div><div style="background:#fff;border:2px solid #10285c;border-radius:6px;padding:6px 14px;font:800 17px/1 Onest,system-ui,sans-serif;color:#c4283c;white-space:nowrap;box-shadow:0 6px 16px rgba(16,40,92,.25)">'+T.p+'</div><div style="width:10px;height:2px;background:#10285c;opacity:.6"></div></div>';
-  var pl='<svg width="132" height="55" viewBox="0 0 96 40" style="display:block;'+fl+'"><ellipse cx="50" cy="21" rx="38" ry="8.5" fill="#fff" stroke="#10285c" stroke-width="2.5"/><path d="M84 18 Q96 20 90 24 L82 24Z" fill="#fff" stroke="#10285c" stroke-width="2.5"/><path d="M14 17 L6 4 L18 4 L30 16Z" fill="#c9a85c" stroke="#10285c" stroke-width="2"/><path d="M40 26 L26 38 L40 38 L58 27Z" fill="#c9a85c" stroke="#10285c" stroke-width="2"/><path d="M46 15 L38 4 L50 4 L60 14Z" fill="#c9a85c" stroke="#10285c" stroke-width="2"/><circle cx="66" cy="20" r="2.4" fill="#10285c"/><circle cx="74" cy="20" r="2.4" fill="#10285c"/><circle cx="58" cy="20" r="2.4" fill="#10285c"/><rect x="40" y="22.5" width="40" height="2.5" fill="#c4283c"/></svg>';
+  var pl='<svg width="210" height="64" viewBox="0 0 200 60" style="display:block;'+fl+'"><path d="M24 31 L12 5 L27 5 L56 27Z" fill="#10285c"/><path d="M12 5 L27 5 L25 9 L14 9Z" fill="#c9a85c"/><path d="M30 34 L14 44 L27 44 L50 36Z" fill="#1b4388" stroke="#10285c" stroke-width="1.2"/><path d="M18 30 C26 22 110 21 168 25 C184 27 195 31 197 34 C195 37 186 39 170 40 L34 40 C23 40 14 36 18 30Z" fill="#ffffff" stroke="#10285c" stroke-width="2"/><path d="M96 35 L66 56 L86 56 L128 38Z" fill="#e3e8f2" stroke="#10285c" stroke-width="1.8"/><ellipse cx="103" cy="45" rx="11" ry="4.6" fill="#10285c"/><ellipse cx="94" cy="45" rx="3" ry="3.6" fill="#c9a85c"/><path d="M22 35 L192 35.5" stroke="#c9a85c" stroke-width="2.2" fill="none"/><path d="M174 27 L187 30 L177 31Z" fill="#10285c"/><g fill="#10285c"><circle cx="58" cy="29" r="1.7"/><circle cx="67" cy="29" r="1.7"/><circle cx="76" cy="29" r="1.7"/><circle cx="85" cy="29" r="1.7"/><circle cx="94" cy="29" r="1.7"/><circle cx="103" cy="29" r="1.7"/><circle cx="112" cy="29" r="1.7"/><circle cx="121" cy="29" r="1.7"/><circle cx="130" cy="29" r="1.7"/><circle cx="139" cy="29" r="1.7"/><circle cx="148" cy="29" r="1.7"/></g></svg>';
   w.innerHTML=(rtl?pl+ban:ban+pl);
   document.body.appendChild(w);
-  var vw=window.innerWidth,wid=w.offsetWidth||260,dur=4600;
+  var vw=window.innerWidth,wid=w.offsetWidth||360,dur=10500;
   var from=rtl?vw+10:-wid-10,to=rtl?-wid-10:vw+10;
-  var an=w.animate([{transform:'translate('+from+'px,40px)'},{transform:'translate('+(from+(to-from)*.35)+'px,-6px)',offset:.35},{transform:'translate('+(from+(to-from)*.7)+'px,12px)',offset:.7},{transform:'translate('+to+'px,-30px)'}],{duration:dur,easing:'ease-in-out',fill:'forwards'});
-  setTimeout(card,dur*.62);
+  var an=w.animate([{transform:'translate('+from+'px,34px)'},{transform:'translate('+(from+(to-from)*.3)+'px,-4px)',offset:.3},{transform:'translate('+(from+(to-from)*.62)+'px,6px)',offset:.62},{transform:'translate('+to+'px,-26px)'}],{duration:dur,easing:'cubic-bezier(.3,.1,.5,1)',fill:'forwards'});
+  setTimeout(card,dur*.55);
   an.onfinish=function(){w.remove();};
 }
 function ready(){
