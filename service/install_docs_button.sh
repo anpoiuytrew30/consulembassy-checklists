@@ -9,7 +9,7 @@ python3 - <<'PY'
 p='/tmp/ce_db/consulembassy/services/situation_check.py'
 s=open(p,encoding='utf-8').read()
 n=0
-for a,b in [('"docs_done": "Загрузка завершена"','"docs_done": "Продолжить"'),('"docs_done": "Upload complete"','"docs_done": "Continue"'),('"docs_done": "اكتمل الرفع"','"docs_done": "متابعة"')]:
+for a,b in [('Загрузка завершена','Продолжить'),('Upload complete','Continue'),('اكتمل الرفع','متابعة')]:
     n+=s.count(a); s=s.replace(a,b)
 open(p,'w',encoding='utf-8').write(s)
 print('SC_REPLACED',n)
