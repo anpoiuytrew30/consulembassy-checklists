@@ -138,7 +138,7 @@ function close(){var o=document.getElementById('wc');if(o)o.remove();document.bo
 function open(href){close();document.body.style.overflow='hidden';
 var o=document.createElement('div');o.id='wc';o.className='wl';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
 o.innerHTML='<div class="wl__b"><button type="button" class="wl__x" aria-label="'+t.x+'">\u00d7</button><div class="wl__p"><h2>'+t.h+'</h2><p>'+t.s+'</p><a class="wl__btn" target="_blank" rel="noopener"></a><a class="wl__btn wl__btn--o" id="wcs"></a></div></div>';
-document.body.appendChild(o);var b=o.querySelectorAll('a');b[0].href=href;b[0].textContent=t.tg;b[1].href='/anketa.html?service=other&lang='+lang;b[1].textContent=t.st;b[0].focus();
+document.body.appendChild(o);var b=o.querySelectorAll('a');b[0].href=href;b[0].textContent=t.tg;b[1].href='/anketa.html?service=other&go=site&lang='+lang;b[1].textContent=t.st;b[0].focus();
 o.querySelector('.wl__x').onclick=close;o.onclick=function(e){if(e.target===o)close()};b[0].onclick=function(){setTimeout(close,300)}}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$="Consul3_bot?start=consul"]');if(!a||document.getElementById('wl'))return;e.preventDefault();open(a.href)});
