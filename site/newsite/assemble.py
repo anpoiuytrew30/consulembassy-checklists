@@ -455,13 +455,13 @@ _BT={'ru':('нестандартный вопрос?','✍ Написать ко
 for _lg,(_mk,_team,_old,_new) in _BT.items():
     _f=OUT+('/index.html' if _lg=='ru' else '/%s/index.html'%_lg)
     if not os.path.exists(_f): continue
-    _t=open(_f,encoding='utf-8').read(); _n=_t.replace('>'+_old+'</a>','>'+_new+'</a>')
+    _t=open(_f,encoding='utf-8').read(); _n=_re.sub(r'(<a href="https://t\.me/Consul3_bot\?start=)consul("[^>]*>)'+_re.escape(_old)+'</a>',lambda m:m.group(1)+'consul_me'+m.group(2)+_new+'</a>',_t).replace('>'+_old+'</a>','>'+_new+'</a>')
     _o=[];_p=0
     for _m in _re.finditer(_re.escape(_mk),_n):
         _i=_n.find('<a href="https://t.me/Consul3_bot?start=consul"',_m.end())
         if _i<0 or _i<_p: continue
         _j=_n.find('>',_i)+1; _k=_n.find('</a>',_j)
-        _o.append(_n[_p:_j]); _o.append(_team); _p=_k
+        _s=_n[_p:_j]; _z=_s.rfind('start=consul"'); _o.append(_s[:_z]+'start=consul_team"'+_s[_z+len('start=consul"'):]); _o.append(_team); _p=_k
     _o.append(_n[_p:]); _n=''.join(_o)
     if _n!=_t: open(_f,'w',encoding='utf-8').write(_n)
 _BB={'ru':('✍ Написать команде консула',('Записаться к консулу',)),'en':('✍ Write to the consul’s team',('Book the consul',)),'ar':('✍ اكتب إلى فريق القنصل',('احجز موعداً مع القنصل',))}
@@ -470,8 +470,8 @@ for _lg in ('ru','en','ar'):
     for _f in _g.glob(OUT+'/blog/%s/*.html'%_lg):
         if _f.endswith('index.html'): continue
         _t=open(_f,encoding='utf-8').read()
-        _n=_re.sub(r'(<div class="t1">.*?<a [^>]*>)[^<]*(</a>)',lambda m:m.group(1)+_BB[_lg][0]+m.group(2),_t,count=1,flags=_re.S)
-        _n=_re.sub(r'(<div class="t2">.*?<a [^>]*>)[^<]*(</a>)',lambda m:m.group(1)+_BN[_lg]+m.group(2),_n,count=1,flags=_re.S)
+        _n=_re.sub(r'(<div class="t1">.*?<a [^>]*>)[^<]*(</a>)',lambda m:m.group(1).replace('start=consul"','start=consul_team"')+_BB[_lg][0]+m.group(2),_t,count=1,flags=_re.S)
+        _n=_re.sub(r'(<div class="t2">.*?<a [^>]*>)[^<]*(</a>)',lambda m:m.group(1).replace('start=consul"','start=consul_me"')+_BN[_lg]+m.group(2),_n,count=1,flags=_re.S)
         if _n!=_t: open(_f,'w',encoding='utf-8').write(_n)
 # страница «О нас»: блок с главной -> отдельная страница; ссылка в подвале (19.12.2026)
 import about_page as _ab
