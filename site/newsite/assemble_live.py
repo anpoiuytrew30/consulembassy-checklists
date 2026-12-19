@@ -509,6 +509,27 @@ for _f in _g.glob(OUT+'/**/*.html',recursive=True)+_g.glob(OUT+'/**/*.css',recur
             _lg=(_re.search(r'<html[^>]*lang="(\w\w)',_n) or [0,'ru'])[1]
             _n=_n[:_e]+'<p class="pay-note" style="font-size:13px;line-height:1.5;color:#4a5675;margin:2px 0 0">'+_PAYN.get(_lg,_PAYN['ru'])+'</p>'+_n[_e:]
     if _n!=_t: open(_f,'w',encoding='utf-8').write(_n)
+
+# единые подписи: везде «команде консула», кроме личной консультации (start=consul_me) (19.12.2026)
+_TEAM=[('Написать консулу','Написать команде консула'),('Write to the consul’s team','Write to the consul’s team'),('اكتب إلى القنصل','اكتب إلى فريق القنصل'),('اكتبوا للقنصل','اكتبوا لفريق القنصل')]
+_PERS=[('Написать команде консула','Написать консулу'),('Write to the consul’s team','Write to the consul'),('اكتب إلى فريق القنصل','اكتب إلى القنصل'),('اكتبوا لفريق القنصл','اكتبوا للقنصل')]
+_PERS[3]=('اكتبوا لفريق القنصل','اكتبوا للقنصل')
+_anc=_re.compile(r'(<a\b[^>]*>)((?:(?!</a>).)*?)(</a>)',_re.S)
+def _fix_a(m):
+    _h,_b,_c=m.groups()
+    if 'Consul3_bot' not in _h and 'consul' not in _h.lower() and '✍' not in _b: return m.group(0)
+    if 'start=consul_me' in _h:
+        for _a,_z in _PERS: _b=_b.replace(_a,_z)
+    elif '✍' in _b or 'Consul3_bot?start=consul' in _h:
+        _b=_re.sub(r'Write to the consul(?!’s)','Write to the consul’s team',_b)
+        for _a,_z in _TEAM[:1]+_TEAM[2:]: _b=_b.replace(_a,_z)
+        _b=_b.replace('Написать команде команде','Написать команде')
+    return _h+_b+_c
+for _f in _g.glob(OUT+'/**/*.html',recursive=True):
+    _t=open(_f,encoding='utf-8').read()
+    if 'Consul3_bot' not in _t: continue
+    _n=_anc.sub(_fix_a,_t)
+    if _n!=_t: open(_f,'w',encoding='utf-8').write(_n)
 import hashlib as _hl, re as _re5
 _vf={'new.css':OUT+'/blog/new.css','list.css':OUT+'/blog/list.css','pages.css':OUT+'/assets/pages.css','site.css':OUT+'/assets/site.css','site.js':OUT+'/assets/site.js'}
 _vv={}
