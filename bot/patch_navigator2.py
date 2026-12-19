@@ -11,9 +11,11 @@ import navigator2_data as D2
 
 SRC = sys.argv[1]
 text = open(SRC, encoding="utf-8").read()
-if "(nv-v2)" in text:
+if "(nv-v3)" in text:
     print("ALREADY_PATCHED"); sys.exit(0)
 START = "# ---------- навигатор «Какая виза мне нужна?» (nv-v1) ----------"
+if START not in text:
+    START = "# ---------- навигатор «Какая виза мне нужна?» (nv-v2) ----------"
 if text.count(START) != 1 or text.count("def nv_callback(") != 1:
     print("STOP anchors"); print("PATCH_FAIL"); sys.exit(0)
 i = text.index(START)
@@ -45,7 +47,7 @@ for lang in ("ru", "en", "ar"):
     DATA[lang] = t
 EXTRA = {"gkeys": D2.GKEYS, "slugs": D2.SLUG, "t13": "turisticheskaya-viza-13-stran"}
 
-BLOCK = r'''# ---------- навигатор «Какая виза мне нужна?» (nv-v2) ----------
+BLOCK = r'''# ---------- навигатор «Какая виза мне нужна?» (nv-v3) ----------
 NVD = __DATA__
 NV_X = __EXTRA__
 NV = {l: {"btn": NVD[l]["btn"]} for l in NVD}
