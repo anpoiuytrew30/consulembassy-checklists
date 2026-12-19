@@ -38,7 +38,7 @@ _hits: dict = {}
 SITE = "https://consulembassy.ru"
 LANGS = ("ru", "en", "ar")
 EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+\-]{1,64}@[A-Za-z0-9.\-]{1,190}\.[A-Za-z]{2,24}$")
-TOPIC_RE = re.compile(r"^(passport|poa|registration|citizenship|transit|cl_\d{1,2}|map_\d{1,2})$")
+TOPIC_RE = re.compile(r"^(passport|poa|registration|citizenship|transit|cl_\d{1,2}|map_\d{1,2}|n_[a-z0-9-]{1,18})$")
 LIMIT_PER_HOUR = 6
 
 NAMES = {
@@ -76,6 +76,8 @@ def topic_name(topic: str, lang: str) -> str:
     if m:
         t = _load_titles().get(m.group(2), {})
         return "%s «%s»" % (KIND[m.group(1)][lang], t.get(lang) or t.get("ru") or "№" + m.group(2))
+    if topic.startswith("n_"):
+        return "%s «%s»" % (KIND["map"][lang], topic[2:])
     return topic
 
 

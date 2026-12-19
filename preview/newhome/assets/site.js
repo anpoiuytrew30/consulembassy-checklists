@@ -17,7 +17,7 @@ fetch('/api/wait/email',{method:'POST',headers:{'Content-Type':'application/json
 function step3(m){p.innerHTML='<h2 id="wlh">'+t.h3+'</h2><p><b></b></p><p>'+t.s3+'</p><button type="button" class="wl__btn" id="wlo">'+t.ok+'</button>';p.querySelector('b').textContent=m;p.querySelector('#wlo').onclick=close;p.querySelector('#wlo').focus()}
 step1();o.querySelector('.wl__x').onclick=close;o.onclick=function(e){if(e.target===o)close()}}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="Consul3_bot?start=wait_"]');if(!a)return;var m=a.href.match(/start=wait_([a-z0-9_]+?)_(ru|en|ar)$/i);if(!m)return;e.preventDefault();open(a.href,m[1])});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="Consul3_bot?start=wait_"],a[href*="Consul3_bot?start=notify_"]');if(!a)return;var m=a.href.match(/start=wait_([a-z0-9_]+?)_(ru|en|ar)$/i),tp;if(m)tp=m[1];else{m=a.href.match(/start=notify_([a-z0-9-]+?)_(ru|en|ar)$/i);if(!m)return;tp=('n_'+m[1]).slice(0,20)}e.preventDefault();open(a.href,tp)});
 })();
 
 /* масштаб страницы-макета под ширину экрана и меню на телефоне */
