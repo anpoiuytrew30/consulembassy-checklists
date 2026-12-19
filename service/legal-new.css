@@ -1,0 +1,19 @@
+/* Юридические страницы в новом оформлении (19.12.2026) */
+.doc-new{max-width:880px;color:#10285c}
+.doc-new .doc__meta{margin:0 0 18px;font-size:14px;color:#4a5675}
+.doc-new .doc__toc{margin:0 0 30px;padding:20px 24px;background:#eef1f7;border-radius:20px}
+.doc-new .doc__toc ol{margin:0;padding-inline-start:22px;columns:2;column-gap:36px}
+.doc-new .doc__toc li{margin:0 0 7px;break-inside:avoid;font-size:14.5px}
+.doc-new .doc__toc a{color:#1b4388;text-decoration:none}
+.doc-new .doc__toc a:hover{text-decoration:underline}
+.doc-new section{margin:0 0 26px;scroll-margin-top:16px}
+.doc-new h2{margin:30px 0 12px;font-size:24px;line-height:1.25;font-weight:800;color:#10285c}
+.doc-new h3{margin:22px 0 8px;font-size:18px;font-weight:800;color:#10285c}
+.doc-new p,.doc-new li{font-size:16px;line-height:1.65;color:#1d2f5f}
+.doc-new ul,.doc-new ol{padding-inline-start:24px}
+.doc-new a{color:#1b4388;text-decoration:underline;text-underline-offset:3px}
+.doc-new .doc__note{margin:14px 0;padding:14px 18px;background:#f7f9fd;border-inline-start:4px solid #c9a85c;border-radius:12px}
+.doc-new table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.doc-new th,.doc-new td{padding:10px 12px;border:1px solid #d8deec;text-align:start;vertical-align:top}
+.doc-new th{background:#eef1f7;font-weight:800}
+@media(max-width:700px){.doc-new .doc__toc ol{columns:1}.doc-new h2{font-size:21px}}
