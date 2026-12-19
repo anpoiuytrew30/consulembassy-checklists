@@ -22,9 +22,9 @@ STRINGS: dict[str, dict[str, str]] = {
         ),
         "docs": (
             "Приложите документы, если они нужны для ответа: фото или сканы, до 10 файлов. "
-            "Если документов нет, сразу нажмите «Загрузка завершена»."
+            "Если документов нет, нажмите «Продолжить без документов»."
         ),
-        "docs_done": "Загрузка завершена",
+        "docs_done": "Продолжить без документов",
         "contact": (
             "Укажите, пожалуйста, контакт для ответа: адрес электронной почты, "
             "WhatsApp, номер телефона или другой мессенджер."
@@ -38,9 +38,9 @@ STRINGS: dict[str, dict[str, str]] = {
         ),
         "docs": (
             "Attach documents if they are needed for the reply: photos or scans, up to "
-            "10 files. If you have none, just press “Upload complete”."
+            "10 files. If you have none, just press “Continue without documents”."
         ),
-        "docs_done": "Upload complete",
+        "docs_done": "Continue without documents",
         "contact": (
             "Please provide a contact for our reply: an e-mail address, WhatsApp, "
             "a telephone number or another messenger."
@@ -54,9 +54,9 @@ STRINGS: dict[str, dict[str, str]] = {
         ),
         "docs": (
             "أرفقوا المستندات إن لزم الأمر للرد: صور أو نسخ ممسوحة، حتى 10 ملفات. "
-            "وإن لم تكن لديكم مستندات فاضغطوا مباشرة «اكتمل الرفع»."
+            "وإن لم تكن لديكم مستندات فاضغطوا مباشرة «المتابعة بدون مستندات»."
         ),
-        "docs_done": "اكتمل الرفع",
+        "docs_done": "المتابعة بدون مستندات",
         "contact": (
             "يرجى تزويدنا بوسيلة تواصل للرد عليكم: بريد إلكتروني أو واتساب أو رقم هاتف "
             "أو تطبيق مراسلة آخر."
