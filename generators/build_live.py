@@ -12,7 +12,7 @@ for dp,dn,fn in os.walk(OUT):
         try: t=open(p,encoding='utf-8').read()
         except Exception: continue
         o=t
-        t=t.replace('https://consulembassy.ru/new-home','https://consulembassy.ru').replace('/new-home/','/').replace('"/new-home"','"/"').replace("'/new-home'","'/'").replace('/new-home','')
+        t=t.replace('/^(.*?\\/new-home)(\\/|$)/','/^()(\\/|$)/').replace('https://consulembassy.ru/new-home','https://consulembassy.ru').replace('/new-home/','/').replace('"/new-home"','"/"').replace("'/new-home'","'/'").replace('/new-home','')
         t=t.replace('<meta name="robots" content="noindex,nofollow">','')
         if t!=o: open(p,'w',encoding='utf-8').write(t)
 
