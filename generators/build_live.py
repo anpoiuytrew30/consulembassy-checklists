@@ -15,6 +15,20 @@ for dp,dn,fn in os.walk(OUT):
         t=t.replace('https://consulembassy.ru/new-home','https://consulembassy.ru').replace('/new-home/','/').replace('"/new-home"','"/"').replace("'/new-home'","'/'").replace('/new-home','')
         t=t.replace('<meta name="robots" content="noindex,nofollow">','')
         if t!=o: open(p,'w',encoding='utf-8').write(t)
+
+# счётчик Яндекс.Метрики 113812211 на всех страницах боевой сборки
+SNIP='''
+<script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js?id=113812211","ym");ym(113812211,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true});</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/113812211" style="position:absolute;left:-9999px" alt=""></div></noscript>
+'''
+_n=0
+for dp,dn,fn in os.walk(OUT):
+    for f in fn:
+        if not f.endswith('.html'): continue
+        p=os.path.join(dp,f); t=open(p,encoding='utf-8').read()
+        if 'mc.yandex.ru' not in t and t.count('</body>')==1 and 'http-equiv="refresh"' not in t:
+            open(p,'w',encoding='utf-8').write(t.replace('</body>',SNIP+'</body>')); _n+=1
+print('METRIKA_PAGES',_n)
 urls=['/','/offer.html','/offer-en.html','/privacy.html','/terms.html','/refund.html']
 for r,d,fs in os.walk(OUT):
     for f in sorted(fs):
