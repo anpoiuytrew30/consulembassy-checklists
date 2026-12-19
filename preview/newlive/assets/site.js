@@ -17,7 +17,7 @@ fetch('/api/wait/email',{method:'POST',headers:{'Content-Type':'application/json
 function step3(m){p.innerHTML='<h2 id="wlh">'+t.h3+'</h2><p><b></b></p><p>'+t.s3+'</p><button type="button" class="wl__btn" id="wlo">'+t.ok+'</button>';p.querySelector('b').textContent=m;p.querySelector('#wlo').onclick=close;p.querySelector('#wlo').focus()}
 step1();o.querySelector('.wl__x').onclick=close;o.onclick=function(e){if(e.target===o)close()}}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="Consul3_bot?start=wait_"]');if(!a)return;var m=a.href.match(/start=wait_([a-z0-9_]+?)_(ru|en|ar)$/i);if(!m)return;e.preventDefault();open(a.href,m[1])});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="Consul3_bot?start=wait_"],a[href*="Consul3_bot?start=notify_"]');if(!a)return;var m=a.href.match(/start=wait_([a-z0-9_]+?)_(ru|en|ar)$/i),tp;if(m)tp=m[1];else{m=a.href.match(/start=notify_([a-z0-9-]+?)_(ru|en|ar)$/i);if(!m)return;tp=('n_'+m[1]).slice(0,20)}e.preventDefault();open(a.href,tp)});
 })();
 
 /* масштаб страницы-макета под ширину экрана и меню на телефоне */
@@ -168,4 +168,20 @@ if(L&&document.querySelector('.mob,.sfoot,footer,.hero')){
   window.addEventListener('scroll',upd,{passive:true});setInterval(upd,600);upd();
 }
 }catch(e){}
+})();
+
+/* Окно «Написать команде консула»: на сайте или в Telegram (19.12.2026) */
+(function(){
+var T={ru:{h:'Где Вам удобнее написать?',s:'Команда консула ответит там, где Вам удобно',tg:'В Telegram',st:'На сайте',x:'Закрыть'},
+en:{h:'Where would you like to write?',s:'The consul\u2019s team will reply wherever suits you',tg:'In Telegram',st:'On the website',x:'Close'},
+ar:{h:'أين تفضّل أن تكتب؟',s:'سيرد فريق القنصل حيث يناسبك',tg:'عبر تيليغرام',st:'على الموقع',x:'إغلاق'}};
+var lang=(document.documentElement.lang||'ru').slice(0,2);if(!T[lang])lang='ru';var t=T[lang];
+function close(){var o=document.getElementById('wc');if(o)o.remove();document.body.style.overflow=''}
+function open(href){close();document.body.style.overflow='hidden';
+var o=document.createElement('div');o.id='wc';o.className='wl';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+o.innerHTML='<div class="wl__b"><button type="button" class="wl__x" aria-label="'+t.x+'">\u00d7</button><div class="wl__p"><h2>'+t.h+'</h2><p>'+t.s+'</p><a class="wl__btn" target="_blank" rel="noopener"></a><a class="wl__btn wl__btn--o" id="wcs"></a></div></div>';
+document.body.appendChild(o);var b=o.querySelectorAll('a');b[0].href=href;b[0].textContent=t.tg;b[1].href='/anketa.html?service=other&lang='+lang;b[1].textContent=t.st;b[0].focus();
+o.querySelector('.wl__x').onclick=close;o.onclick=function(e){if(e.target===o)close()};b[0].onclick=function(){setTimeout(close,300)}}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$="Consul3_bot?start=consul"]');if(!a||document.getElementById('wl'))return;e.preventDefault();open(a.href)});
 })();
