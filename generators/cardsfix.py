@@ -9,9 +9,23 @@ body:has(.ab-art) .np__cta{bottom:auto!important;top:96px!important}
 body:has(.ab-art) .np__hero{min-height:0!important;padding-bottom:30px!important}}
 .cl-item:has(.cl-badge--price) .cl-name{color:#fff!important}
 '''
+CSS2='''
+/* правки 19.12.2026 (2): кнопка ниже к краю шапки, шапка короче, плашки карт как были */
+@media(min-width:821px){
+.np__cta{bottom:22px!important}
+.np__hero{padding-bottom:22px!important;min-height:0!important}
+body:has(.np__globe) .np__cta{inset-inline-end:236px!important}
+body:has(.np__globe) .np__globe{top:62px!important}
+}
+.cl-item:has(.cl-badge--price){background:linear-gradient(135deg,#163670,#1b4388)!important;border-color:#163670!important}
+'''+'''
+@media(min-width:821px){body:has(.np__globe) .np__lede{max-width:590px!important}body:has(.np__globe) .np__cta{inset-inline-end:226px!important}}
+'''
 def fix(OUT):
     p=OUT+'/assets/pages.css'; s=open(p,encoding='utf-8').read()
     if 'body:has(.ab-art) .np__cta' not in s: open(p,'a',encoding='utf-8').write(CSS)
+    s=open(p,encoding='utf-8').read()
+    if '/* правки 19.12.2026 (2)' not in s: open(p,'a',encoding='utf-8').write(CSS2)
     for f in (OUT+'/r/cards/index.html',OUT+'/r/en/cards/index.html',OUT+'/r/ar/cards/index.html'):
         if not os.path.exists(f): continue
         t=open(f,encoding='utf-8').read()
