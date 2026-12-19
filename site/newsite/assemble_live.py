@@ -386,6 +386,14 @@ for _f in _gl.glob(OUT+'/blog/**/*.html',recursive=True):
 
 
 # версии стилей и скрипта — по содержимому файла (кэш браузера и nginx сбрасывается сам)
+# пастельная палитра (19.12.2026): финальный проход по главной и «Визе» RU/EN/AR
+_bsrc=open('build.py',encoding='utf-8').read()
+exec(_bsrc[_bsrc.index('def _blk_end'):_bsrc.index('def route_blue')])
+exec(_bsrc[_bsrc.index('# ---- пастельная палитра'):_bsrc.index('def build(page,l)')])
+for _f in [OUT+'/index.html',OUT+'/visa/index.html']+[OUT+'/%s/%sindex.html'%(_l,_p) for _l in ('en','ar') for _p in ('','visa/')]:
+    if os.path.exists(_f):
+        _t=open(_f,encoding='utf-8').read(); _n=soften(_t)
+        if _n!=_t: open(_f,'w',encoding='utf-8').write(_n)
 import hashlib as _hl, re as _re5
 _vf={'new.css':OUT+'/blog/new.css','list.css':OUT+'/blog/list.css','pages.css':OUT+'/assets/pages.css','site.css':OUT+'/assets/site.css','site.js':OUT+'/assets/site.js'}
 _vv={}
