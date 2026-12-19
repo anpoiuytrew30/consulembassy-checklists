@@ -183,5 +183,5 @@ o.innerHTML='<div class="wl__b"><button type="button" class="wl__x" aria-label="
 document.body.appendChild(o);var b=o.querySelectorAll('a');b[0].href=href;b[0].textContent=t.tg;b[1].href='/anketa.html?service=other&go=site&lang='+lang;b[1].textContent=t.st;b[0].focus();
 o.querySelector('.wl__x').onclick=close;o.onclick=function(e){if(e.target===o)close()};b[0].onclick=function(){setTimeout(close,300)}}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$="Consul3_bot?start=consul"]');if(!a||document.getElementById('wl'))return;e.preventDefault();open(a.href)});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$="Consul3_bot?start=consul"],a[href$="Consul3_bot?start=consul_me"],a[href$="Consul3_bot?start=consul_team"]');if(!a||document.getElementById('wl'))return;e.preventDefault();open(a.href)});
 })();
