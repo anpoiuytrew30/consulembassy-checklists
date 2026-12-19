@@ -404,6 +404,98 @@ def visa_fix(s,l,mobile):
     assert pb.search(s),'bordo'
     return pb.sub(g,s,1)
 
+
+# ---- пастельная палитра (19.12.2026): плитки шагов белые, яркие плашки мягче ----
+def _each(s,pat,fn):
+    out=[];pos=0
+    for m in re.finditer(pat,s):
+        i=m.start()
+        if i<pos: continue
+        tag=re.match(r'<(\w+)',m.group(0)).group(1)
+        e=_blk_end(s,i,tag); out.append(s[pos:i]); out.append(fn(s[i:e])); pos=e
+    out.append(s[pos:]); return ''.join(out)
+
+def _plate(seg):
+    m=re.match(r'<a href="[^"]*" style="([^"]*)">',seg)
+    if not m or 'border-radius:24px' not in m.group(1) or 'min-width:0' not in m.group(1): return seg
+    if not re.match(r'<span class="hand"',seg[m.end():m.end()+30]): return seg
+    st=m.group(1)
+    st=re.sub(r'background:[^;]+;','background:#ffffff;',st,1)
+    st=re.sub(r'(?<![-a-z])color:#[0-9a-fA-F]{6}','color:#10285c',st,1)
+    st=re.sub(r'box-shadow:[^;]+;?','',st)
+    st=re.sub(r'dashed #[0-9a-fA-F]{6}','dashed #c9a85c',st)
+    head='<a href="%s" style="%s">'%(re.match(r'<a href="([^"]*)"',seg).group(1),st)
+    rest=seg[m.end():]
+    rest=re.sub(r'(<span class="hand" style="[^"]*?)color:#[0-9a-fA-F]{6}',r'\1color:#c9a85c',rest,1)
+    rest=re.sub(r'(<p style="[^"]*?)color:#[0-9a-fA-F]{6}',r'\1color:#4a5675',rest)
+    rest=rest.replace('color:#2d4700">','color:#1b4388">')
+    return head+rest
+
+
+def _dplate(seg):
+    m=re.match(r'<div style="([^"]*)">',seg)
+    st=m.group(1)
+    st=re.sub(r'background:[^;]+;','background:#ffffff;',st,1)
+    st=re.sub(r'(?<![-a-z])color:#[0-9a-fA-F]{6}','color:#10285c',st,1)
+    if not re.search(r'(?<![-a-z])color:',st): st='color:#10285c;'+st
+    rest=seg[m.end():]
+    rest=re.sub(r'(<span class="hand" style="[^"]*?)color:#[0-9a-fA-F]{6}',r'\1color:#c9a85c',rest,1)
+    rest=re.sub(r'(<p style="[^"]*?)color:#[0-9a-fA-F]{6}',r'\1color:#4a5675',rest)
+    rest=rest.replace('color:#2d4700">','color:#1b4388">')
+    return '<div style="%s">%s'%(st,rest)
+
+
+def _vplate(seg):
+    m=re.match(r'<div style="([^"]*)">',seg)
+    st=m.group(1)
+    st=re.sub(r'background:[^;]+;','background:#ffffff;',st,1)
+    st=re.sub(r'(?<![-a-z])color:#[0-9a-fA-F]{6};?','color:#10285c;',st,1)
+    st=re.sub(r'box-shadow:[^;]+;?','',st)
+    rest=seg[m.end():]
+    rest=re.sub(r'(<span class="hand" style="[^"]*?)color:#[0-9a-fA-F]{6}',r'\1color:#c9a85c',rest,1)
+    rest=re.sub(r'color:#(?:4d6a10|8a4a3a|6b3a0a|d8deec|e6e9f2|b9c4dc|f6dcd2|f3cfc2|ffe9d9)',r'color:#4a5675',rest)
+    rest=rest.replace('color:#2d4700"','color:#1b4388"').replace('color:#ffffff;opacity','color:#4a5675;opacity')
+    rest=rest.replace('background:#ffffff;color:#10285c;padding:10px 18px','background:#10285c;color:#ffffff;padding:10px 18px')
+    return '<div style="%s">%s'%(st,rest)
+
+def _redbar(seg):
+    seg=seg.replace('background:#e0283f;color:#ffffff','background:#ffffff;color:#c4283c;border:1.5px solid #f2c4ca',1)
+    seg=seg.replace('stroke="#ffe9a8"','stroke="#c4283c"')
+    seg=re.sub(r'color:\s*(?:#ffe9a8|#e6e9f2|rgb\(201, 168, 92\)|rgb\(230, 233, 242\))','color:#c4283c',seg)
+    seg=seg.replace('rgba(255,255,255,0.55)','rgba(196,40,60,0.3)').replace('rgba(255, 255, 255, 0.55)','rgba(196, 40, 60, 0.3)')
+    return seg
+
+def soften(s):
+    # плитки шагов — только внутри трёх разделов
+    def sect(blk):
+        return re.sub(r'<a href="[^"]*" style="[^"]*">.*?</a>',lambda m:_plate(m.group(0)) if 'class="hand"' in m.group(0)[:520] else m.group(0),blk,flags=re.S)
+    s=_each(s,r'<div id="(?:visa|visa-m|passport|passport-m|citizenship|citizenship-m)"[^>]*>',sect)
+    s=_each(s,r'<div id="(?:passport|passport-m|citizenship|citizenship-m)"[^>]*>',lambda blk:_each(blk,r'<div style="[^"]*min-width:0;background:[^"]*dashed[^"]*">',_dplate))
+    s=_each(s,r'<div style="background:[^"]*border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:10px[^"]*"><span class="hand" style="font-size:54px',_vplate)
+    s=s.replace('<a href="#passport-m" style="background:#1b4388;color:#ffffff;','<a href="#passport-m" style="background:#f6c9cd;color:#6e1620;').replace('<a href="#docs-m" style="background:#c9a85c;color:#10285c;','<a href="#docs-m" style="background:#d4c0f5;color:#36226b;')
+    s=re.sub(r'(<a href="#passport-m"[^>]*>\\s*<span class="hand" style="[^"]*?)color:#c9a85c',r'\\1color:#6e1620',s)
+    s=s.replace('<a href="#citizenship-m" style="background:#5c1a28;color:#ffffff;','<a href="#citizenship-m" style="background:#ead2d6;color:#5c1a28;')
+    s=re.sub(r'(<a href="#citizenship-m"[^>]*>\\s*<span class="hand" style="[^"]*?)color:\\s*#c9a85c',r'\\1color:#5c1a28',s)
+    s=re.sub(r'(<a href="#docs-m"[^>]*>\\s*<span class="hand" style="[^"]*?)color:#5c1a28',r'\\1color:#36226b',s)
+    s=_each(s,r'<div style="background:#e0283f;color:#ffffff[^"]*">',_redbar)
+    # плитки направлений в первом экране
+    s=s.replace('<a href="#passport" style="background:#b02a37;color:#ffffff;','<a href="#passport" style="background:#f6c9cd;color:#6e1620;')
+    s=re.sub(r'(<a href="#passport"[^>]*>\s*<span class="hand" style="[^"]*?)color:#ffd98a',r'\1color:#6e1620',s)
+    s=s.replace('<a href="#citizenship" style="background:#5c1a28;color:#ffffff;','<a href="#citizenship" style="background:#ead2d6;color:#5c1a28;')
+    s=re.sub(r'(<a href="#citizenship"[^>]*>\s*<span class="hand" style="[^"]*?)color:\s*#c9a85c',r'\1color:#5c1a28',s)
+    # бордовая плашка «Сообщим, когда выйдет»
+    def bordo(seg):
+        if 'Сообщ' not in seg and 'notify' not in seg.lower(): return seg
+        return seg.replace('background:#5c1a28;color:#ffffff','background:#ead2d6;color:#5c1a28',1)
+    s=_each(s,r'<div style="background:#5c1a28;color:#ffffff;border-radius:24px;[^"]*">',bordo)
+    # «Разбор Вашей ситуации» и «Личная консультация»
+    def razbor(seg):
+        seg=seg.replace('background:#b5287f;color:#ffffff','background:#f1cfe3;color:#5a1743',1)
+        seg=re.sub(r'(class="hand" style="[^"]*?)color:#ffd1ea',r'\1color:#8a2a63',seg)
+        return seg.replace('color:#fbe3f1','color:#5a1743')
+    s=_each(s,r'<div style="[^"]*background:#b5287f[^"]*">',razbor)
+    return s
+
 def build(page,l):
     global PAGE
     PAGE=page
@@ -437,6 +529,7 @@ def build(page,l):
     path=('' if l=='ru' else f'/{l}')+('' if page=='main' else '/visa')
     robots='<meta name="robots" content="noindex,nofollow">' if PRE else ''
     alts='' if PRE else ''.join(f'<link rel="alternate" hreflang="{x}" href="https://consulembassy.ru{("" if x=="ru" else "/"+x)}{("" if page=="main" else "/visa")}/">' for x in LANGS)
+    D=soften(D); M=soften(M)
     fonts=''.join(re.findall(r'<link href="https://fonts[^>]*>',hd))
     css=re.search(r'<style>(.*?)</style>',hd,re.S).group(1)
     dirn='rtl' if l=='ar' else 'ltr'
