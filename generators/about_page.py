@@ -56,8 +56,8 @@ def page(toks,ch,l,shell,pre):
 _VT={'ru':'Познакомьтесь: консул','en':'Meet the consul','ar':'تعرّفوا على القنصل'}
 def _vid(l,pre):
     v=pre+'/assets/video/'
-    return ('<div class="ab-vid"><video class="vh" controls preload="none" playsinline poster="%sposter_%s.jpg" aria-label="%s"><source src="%svizitka_%s_h.mp4" type="video/mp4"></video>'
-            '<video class="vv" controls preload="none" playsinline poster="%sposter_%s_v.jpg" aria-label="%s"><source src="%svizitka_%s_v.mp4" type="video/mp4"></video></div>')%(v,l,_VT[l],v,l,v,l,_VT[l],v,l)
+    return ('<div class="ab-vid"><video id="abv" controls preload="metadata" playsinline data-h="%svizitka_%s_h.mp4" data-v="%svizitka_%s_v.mp4" data-ph="%sposter_%s.jpg" data-pv="%sposter_%s_v.jpg" aria-label="%s"></video></div>'
+            '<script>(function(){var v=document.getElementById("abv");if(!v)return;var m=matchMedia("(max-width:820px)").matches;v.poster=m?v.dataset.pv:v.dataset.ph;v.src=m?v.dataset.v:v.dataset.h;if(m)v.classList.add("vv")})()</script>')%(v,l,v,l,v,l,v,l,_VT[l])
 CSS='''
 /* страница «О нас» (19.12.2026) */
 .ab-art{background:transparent!important;box-shadow:none!important;padding:0!important}
@@ -83,4 +83,10 @@ CSS='''
 .ab-vid video{width:100%;display:block;background:#10285c}
 .ab-vid .vv{display:none;max-height:80vh;margin:0 auto;width:auto;max-width:100%}
 @media(max-width:820px){.ab-vid .vh{display:none}.ab-vid .vv{display:block}}
+
+.ab-vid .vv{max-height:80vh;margin:0 auto;width:auto;max-width:100%}
+.ab-grid{grid-template-columns:1.6fr 1fr!important;align-items:start!important}
+.ab-ph{min-height:0!important;background:#10285c}
+.ab-ph img{height:auto!important;object-fit:contain!important}
+@media(max-width:820px){.ab-grid{grid-template-columns:1fr!important}}
 '''
