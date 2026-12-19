@@ -2,7 +2,7 @@
 """Патч бота @Consul3_bot: навигатор «Какая виза мне нужна?» по новой схеме сайта (nv-v2, 19.12.2026).
 Заменяет блок nv-v1. Идемпотентен, якоря ровно по одному разу. Использование: python3 patch_navigator2.py <путь к quizbot.py>
 Данные берёт из site/navigator_data.py и site/navigator2_data.py (один источник с сайтом)."""
-import json, os, sys
+import json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "site"))
@@ -14,12 +14,18 @@ text = open(SRC, encoding="utf-8").read()
 if "(nv-v2)" in text:
     print("ALREADY_PATCHED"); sys.exit(0)
 START = "# ---------- навигатор «Какая виза мне нужна?» (nv-v1) ----------"
-END = "def setup_profile():"
-if text.count(START) != 1 or text.count(END) != 1:
-    print("STOP anchors", text.count(START), text.count(END)); print("PATCH_FAIL"); sys.exit(0)
-i, j = text.index(START), text.index(END)
-if i > j:
+if text.count(START) != 1 or text.count("def nv_callback(") != 1:
+    print("STOP anchors"); print("PATCH_FAIL"); sys.exit(0)
+i = text.index(START)
+k = text.index("def nv_callback(")
+if k < i:
     print("STOP order"); print("PATCH_FAIL"); sys.exit(0)
+m = re.search(r"\n\n\n(?=\S)", text[k:])
+j = k + m.end() if m else len(text)
+removed = text[i:j]
+for bad in ("def wl_", "def cards", "def setup_profile", "CARDS", "(wl-", "(cards"):
+    if bad in removed:
+        print("STOP: в заменяемом блоке чужой код:", bad); print("PATCH_FAIL"); sys.exit(0)
 
 KEEP = ("btn", "back", "home", "restart", "res_head", "main", "extra_h", "card_ready", "card_soon",
         "check_btn", "check_text", "order_note", "complex_h", "complex", "notes_h", "disc")
