@@ -5,7 +5,10 @@ cp $Q/quizbot.py /root/backups/quizbot.py.$TS-nv2 && echo BAK_OK
 rm -rf /tmp/nv2x && mkdir -p /tmp/nv2x && cp $Q/quizbot.py /tmp/nv2x/quizbot.py
 python3 /root/cl/bot/patch_navigator2.py /tmp/nv2x/quizbot.py | tee /tmp/nv2x/log
 python3 -m py_compile /tmp/nv2x/quizbot.py && echo COMPILE_OK
-if grep -q NAVIGATOR2_PATCH_OK /tmp/nv2x/log; then
+grep -o '^def [a-zA-Z_0-9]*' $Q/quizbot.py | sort > /tmp/nv2x/f_old; grep -o '^def [a-zA-Z_0-9]*' /tmp/nv2x/quizbot.py | sort > /tmp/nv2x/f_new
+LOST=$(comm -23 /tmp/nv2x/f_old /tmp/nv2x/f_new | grep -v '^def nv_' | wc -l)
+echo "LOST_FUNCS=$LOST"
+if [ "$LOST" != "0" ]; then echo "ПОТЕРЯНЫ ФУНКЦИИ, бот не изменён:"; comm -23 /tmp/nv2x/f_old /tmp/nv2x/f_new | grep -v '^def nv_'; elif grep -q NAVIGATOR2_PATCH_OK /tmp/nv2x/log; then
   cp /tmp/nv2x/quizbot.py $Q/quizbot.py
   MOUNTS=$(docker inspect -f '{{range .Mounts}}{{.Source}}:{{.Destination}} {{end}}' $C 2>/dev/null)
   case "$MOUNTS" in *"$Q/quizbot.py:"*|*"$Q:"*) BIND=1;; *) BIND=0;; esac
