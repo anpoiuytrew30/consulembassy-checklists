@@ -65,7 +65,7 @@ a.cl-badge{text-decoration:none;display:inline-flex;align-items:center;min-heigh
 .cta__t{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1 1 280px}
 .cta__t b{font-size:20px;line-height:1.25;color:#fff}.cta__t span{font-size:15px;line-height:1.45;color:rgba(255,255,255,.85)}
 .cta__b{display:flex;flex-wrap:wrap;gap:10px}
-.cta--ask{background:#0f6b6b;color:#fff;box-shadow:0 10px 26px rgba(15,107,107,.28)}
+.cta--ask{background:#1b4388;color:#fff;box-shadow:0 10px 26px rgba(27,67,136,.28)}
 .cta--ask .cta__t b{color:#fff}.cta--ask .cta__t span{color:rgba(255,255,255,.88)}
 .cta--ask .btn--gold{background:#fff!important;color:#0f4a4a!important;border:2px solid #fff!important;box-shadow:0 4px 12px rgba(0,0,0,.2)}
 .cta--check .cta__t b{font-size:18px}
@@ -151,7 +151,7 @@ a.nv-pl--rc .nv-price{color:#0a3b20!important}
 .nv-pl--cl{background:#d8ee82!important;border-color:#b9d04d!important;color:#2d4700!important}.nv-pl--cl:hover{background:#cde66a!important}
 
 /* палитра 18.12.2026: «Написать консулу» — глубокий морской с белой каймой */
-.np__cta{background:#0f6b6b!important;color:#fff!important;border:2px solid #fff;box-shadow:0 4px 12px rgba(15,107,107,.4)!important}
+.np__cta{background:#1b4388!important;color:#fff!important;border:2px solid #fff;box-shadow:0 4px 12px rgba(27,67,136,.4)!important}
 /* отзывы — небесный (18.12.2026) */
 .article:has(#fb-list){background:#bfe3f7}
 .article:has(#fb-list) .fb-item{background:#fff}
@@ -187,3 +187,13 @@ a.nv-pl--rc .nv-price{color:#0a3b20!important}
 .np__cta{position:absolute!important;inset-inline-end:24px;bottom:20px;margin:0!important;width:auto!important;z-index:4}
 .np__hero{padding-bottom:84px!important}
 @media(max-width:700px){.np__bar{padding-inline-end:136px}.np__hero{padding-bottom:80px!important}}
+
+/* строгая гамма страниц (19.12.2026) */
+.cl-item{background:#eef1f7!important;border-color:#d8deec!important;border-top:5px solid #2f8f5b!important}
+.cl-dl{background:#eef1f7!important;color:#10285c!important;border-top:6px solid #2f8f5b;box-shadow:0 8px 24px rgba(16,40,92,.12)!important}
+.cl-badge--ok.cl-pdf,.nv-pl--cl,.cl-box--free{background:#ffffff!important;border-color:#d8deec!important;color:#10285c!important}
+.cl-item a.cl-name,.cl-item .cl-name{color:#10285c!important}
+.cl-box--free h2,.cl-box--free p,.cl-box--free a{color:#10285c}
+.cl-badge--ok:not(.cl-pdf){background:#1b4388!important;border-color:#1b4388!important;color:#fff!important}
+.article:has(#fb-list){background:#eef1f7!important}
+.btn--check,.cta--check{background:#7a2e3e!important;border-color:#7a2e3e!important;color:#fff!important;box-shadow:none!important}

@@ -45,3 +45,35 @@ d.querySelector('a').onclick=function(ev){try{localStorage.setItem(K,'1');}catch
 document.body.appendChild(d);
 }catch(e){}
 })();
+
+/* Выезжающая карточка «документы за сутки, срочно за 5 часов» (19.12.2026): справа внизу, крестик, один раз */
+(function(){
+try{
+var K='ce_urgent_card_v1';
+try{if(localStorage.getItem(K))return;}catch(e){}
+var lg=(document.documentElement.lang||'ru').slice(0,2);
+var T={
+ru:{h:'Документы за сутки, срочно за 5 часов',a:'Обычный режим',at:'Документы и подробные ответы на запрос «проверки документов» будут готовы в течение суток после оплаты.',b:'Срочный тариф',bt:'За 5 часов, в 2 раза дороже. Возможен только пн–пт, с 8:00 до 22:00 по Москве.',x:'Закрыть'},
+en:{h:'Documents in a day, urgent in 5 hours',a:'Standard',at:'Documents and detailed answers to a “document check” request will be ready within a day after payment.',b:'Urgent rate',bt:'Within 5 hours, twice the price. Only Mon–Fri, 8:00–22:00 Moscow time.',x:'Close'},
+ar:{h:'المستندات خلال يوم، وعاجلًا خلال 5 ساعات',a:'الوضع العادي',at:'ستكون المستندات والإجابات المفصلة على طلب «مراجعة المستندات» جاهزة خلال يوم واحد بعد الدفع.',b:'التعرفة العاجلة',bt:'خلال 5 ساعات وبضعف السعر. متاح فقط من الاثنين إلى الجمعة، من 8:00 حتى 22:00 بتوقيت موسكو.',x:'إغلاق'}
+}[lg]||null;
+if(!T)return;
+var rtl=lg==='ar';
+function show(){
+  if(document.getElementById('ce-urgent'))return;
+  var d=document.createElement('div');d.id='ce-urgent';d.setAttribute('role','status');
+  d.style.cssText='box-sizing:border-box;position:fixed;bottom:16px;'+(rtl?'left':'right')+':16px;z-index:9998;width:min(380px,calc(100vw - 24px));background:#fff;color:#1a1a1a;border:1.5px solid #d8deec;border-top:5px solid #c4283c;border-radius:22px;padding:18px 44px 18px 20px;box-shadow:0 14px 36px rgba(16,40,92,.28);font:500 14px/1.45 Onest,system-ui,sans-serif;opacity:0;transform:translateY(40px) scale(.97);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.9,.3,1.2)'+(rtl?';direction:rtl;padding:18px 20px 18px 44px':'');
+  d.innerHTML='<div style="font-weight:800;font-size:17px;line-height:1.25;color:#c4283c;margin-bottom:8px">'+T.h+'</div><div style="margin-bottom:6px"><b>'+T.a+'.</b> '+T.at+'</div><div><b>'+T.b+'.</b> '+T.bt+'</div><button type="button" aria-label="'+T.x+'" style="position:absolute;top:8px;'+(rtl?'left':'right')+':10px;background:none;border:0;font-size:26px;line-height:1;color:#4a5675;cursor:pointer;padding:4px 8px">×</button>';
+  d.querySelector('button').onclick=function(){d.style.opacity='0';d.style.transform='translateY(40px) scale(.97)';setTimeout(function(){d.remove();},450);try{localStorage.setItem(K,'1');}catch(e){}};
+  document.body.appendChild(d);
+  setTimeout(function(){d.style.opacity='1';d.style.transform='none';},30);
+}
+function ready(){
+  var t=setInterval(function(){
+    if(document.querySelector('[role=status]:not(#ce-urgent)'))return;
+    clearInterval(t);setTimeout(show,2500);
+  },700);
+}
+if(document.readyState==='complete')setTimeout(ready,1500);else window.addEventListener('load',function(){setTimeout(ready,1500);});
+}catch(e){}
+})();

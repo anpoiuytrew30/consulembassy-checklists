@@ -459,12 +459,38 @@ def _vplate(seg):
     return '<div style="%s">%s'%(st,rest)
 
 def _redbar(seg):
-    seg=seg.replace('background:#e0283f;color:#ffffff','background:#ffffff;color:#1a1a1a;border:1.5px solid #e4e4e4',1)
-    seg=seg.replace('stroke="#ffe9a8"','stroke="#c4283c"')
-    seg=re.sub(r'<span style="(font-size:(?:19|16)px;font-weight:800;line-height:1.15)">',r'<span style="\1;color:#c4283c">',seg,1)
-    seg=re.sub(r'color:\s*(?:#ffe9a8|#e6e9f2|rgb\(201, 168, 92\)|rgb\(230, 233, 242\))','color:#1a1a1a',seg)
-    seg=seg.replace('rgba(255,255,255,0.55)','rgba(0,0,0,0.15)').replace('rgba(255, 255, 255, 0.55)','rgba(0, 0, 0, 0.15)')
-    return seg
+    return ''  # плашка «за сутки» теперь выезжающая карточка (site.js)
+
+MARK={'visa':('#2f8f5b','#2f7a4f'),'passport':('#1b4388','#1b4388'),'citizenship':('#7a2e3e','#7a2e3e'),'docs':('#b8923c','#8a6a24')}
+def grey(s):
+    # разделы: единый светло-серый фон, раздел отличает тонкая цветная полоса сверху
+    for k,(c,tc) in MARK.items():
+        for suf in ('','-m'):
+            s=re.sub(r'(<div id="%s%s" style=")background:#[0-9a-fA-F]{6};'%(k,suf),lambda m:m.group(1)+'background:#eef1f7;border-top:6px solid %s;'%c,s)
+    # плитки первого экрана
+    tiles={'/visa/':'visa','#passport':'passport','#citizenship':'citizenship','#docs':'docs'}
+    def tile(m):
+        seg=m.group(0); href=m.group(1)
+        key='visa' if href.endswith('/visa/') else href.lstrip('#').replace('-m','')
+        c,tc=MARK[key]
+        seg=re.sub(r'^(<a href="[^"]*" style=")background:#[0-9a-fA-F]{6};color:#[0-9a-fA-F]{6};',lambda q:q.group(1)+'background:#eef1f7;color:#10285c;border-top:6px solid %s;'%c,seg,1)
+        seg=re.sub(r'(class="hand" style="[^"]*?)color:#[0-9a-fA-F]{6}',lambda q:q.group(1)+'color:'+tc,seg)
+        return seg
+    s=re.sub(r'<a href="([^"#]*?/visa/|#passport|#citizenship|#docs)(?:-m)?" style="background:#[0-9a-fA-F]{6};color:#[0-9a-fA-F]{6};[^"]*">.*?</a>',tile,s,flags=re.S)
+    s=s.replace('background:#ead2d6;color:#5c1a28;border-radius:24px','background:#ffffff;border:1.5px solid #d8deec;color:#5c1a28;border-radius:24px')
+    s=re.sub(r'background:#(?:b8e8c4|d8ee82);border-radius:(40|26)px',lambda m:'background:#eef1f7;border-top:6px solid #2f8f5b;border-radius:%spx'%m.group(1),s)
+    s=s.replace('background:#d8ee82;color:#2d4700;border-radius:24px','background:#ffffff;color:#10285c;border:1.5px solid #d8deec;border-radius:24px')
+    s=s.replace('background:#f3dfa4;border-radius:26px','background:#eef1f7;border-radius:26px')
+    # разбор, соцсети, отзывы
+    s=s.replace('background:#e3d6f7;color:#3a1f6e;border-radius:40px','background:#eef1f7;color:#10285c;border-radius:40px')
+    s=s.replace('color:#6a3fb0','color:#8a6a24').replace('color:#3a1f6e','color:#4a5675')
+    s=s.replace('background:#f3dfa4;border-radius:40px','background:#eef1f7;border-radius:40px')
+    s=s.replace('background:#bfe3f7;border-radius:40px','background:#eef1f7;border-radius:40px')
+    s=s.replace('color:#0d3a56','color:#8a6a24')
+    s=s.replace('<span class="hand" style="font-size:30px;color:#5c1a28">будьте в курсе','<span class="hand" style="font-size:30px;color:#8a6a24">будьте в курсе')
+    # личная консультация и «Написать консулу»: строгий синий вместо зелёного
+    s=s.replace('#1f4a3a','#163670').replace('#d3ece0','#c9d3ea').replace('#0f6b6b','#1b4388').replace('rgba(15,107,107','rgba(27,67,136')
+    return s
 
 def soften(s):
     # плитки шагов — только внутри трёх разделов
@@ -500,6 +526,7 @@ def soften(s):
         seg=re.sub(r'(class="hand" style="[^"]*?)color:#ffd1ea',r'\1color:#6a3fb0',seg)
         return seg.replace('color:#fbe3f1','color:#3a1f6e')
     s=_each(s,r'<div style="[^"]*background:#b5287f[^"]*">',razbor)
+    s=grey(s)
     return s
 
 def build(page,l):

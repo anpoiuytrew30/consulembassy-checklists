@@ -235,12 +235,12 @@ for _r,_d,_fs in os.walk(OUT):
             if _n!=_t: open(_q,'w',encoding='utf-8').write(_n)
 # блог: цвета тем по единой палитре, кнопка «Написать консулу» морская
 def _blogpal():
-    G={'visa':('#c9a85c','#10285c','#3a3a2a','#10285c','#c4ecd0','#12532a','#2f6b45','#12532a'),
-       'pass':('#5c1a28','#ffffff','#e8d5da','#c9a85c','#f6c9cd','#6e1620','#8a4048','#6e1620'),
-       'poa':('#1b4388','#ffffff','#c9d3ea','#c9a85c','#d4c0f5','#36226b','#5a458f','#36226b'),
-       'reg':('#1f5f5b','#ffffff','#cfe5e2','#c9a85c','#a6e3df','#0c4a47','#2f6a67','#0c4a47'),
-       'cit':('#4b3f72','#ffffff','#ddd7ee','#c9a85c','#ead2d6','#5c1a28','#7a4a55','#5c1a28'),
-       'cons':('#10285c','#ffffff','#c9d3ea','#c9a85c','#f3dfa4','#10285c','#6b5a2a','#8a6a24')}
+    G={'visa':('#c9a85c','#10285c','#3a3a2a','#10285c','#eef1f7','#10285c','#4a5675','#2f7a4f'),
+       'pass':('#5c1a28','#ffffff','#e8d5da','#c9a85c','#eef1f7','#10285c','#4a5675','#1b4388'),
+       'poa':('#1b4388','#ffffff','#c9d3ea','#c9a85c','#eef1f7','#10285c','#4a5675','#8a6a24'),
+       'reg':('#1f5f5b','#ffffff','#cfe5e2','#c9a85c','#eef1f7','#10285c','#4a5675','#2f7f86'),
+       'cit':('#4b3f72','#ffffff','#ddd7ee','#c9a85c','#eef1f7','#10285c','#4a5675','#7a2e3e'),
+       'cons':('#10285c','#ffffff','#c9d3ea','#c9a85c','#eef1f7','#10285c','#4a5675','#4a5675')}
     for lg in ('ru','en','ar'):
         f=OUT+'/blog/%s/index.html'%lg
         if not os.path.exists(f): continue
@@ -249,7 +249,7 @@ def _blogpal():
             c=m.group(0); g=m.group(1)
             if g not in G: return c
             ob,ot,om,oa,nb,nt,nm,na=G[g]
-            c=c.replace('background:%s;color:%s;--mu:%s;--ac:%s'%(ob,ot,om,oa),'background:%s;color:%s;--mu:%s;--ac:%s'%(nb,nt,nm,na),1)
+            c=c.replace('background:%s;color:%s;--mu:%s;--ac:%s'%(ob,ot,om,oa),'background:%s;color:%s;--mu:%s;--ac:%s;border-top:6px solid %s'%(nb,nt,nm,na,na),1)
             c=c.replace('style="color:%s"'%om,'style="color:%s"'%nm)
             c=c.replace('stroke="%s"'%ot,'stroke="%s"'%nt).replace('fill="%s"'%ot,'fill="%s"'%nt)
             c=c.replace('border-color:%s'%oa,'border-color:%s'%na)
@@ -259,8 +259,8 @@ def _blogpal():
             c=m.group(0); g=m.group(1)
             if g not in G: return c
             ob,ot,om,oa,nb,nt,nm,na=G[g]
-            c=re.sub(r'style="background:#[0-9a-f]{6};color:#[0-9a-f]{3,6}"','style="background:%s;color:%s"'%(nb,nt),c,1)
-            return c.replace('stroke="%s"'%ot,'stroke="%s"'%nt)
+            c=re.sub(r'style="background:#[0-9a-f]{6};color:#[0-9a-f]{3,6}"','style="background:%s;color:%s;border:1.5px solid #d8deec;border-bottom:3px solid %s"'%(nb,na,na),c,1)
+            return c.replace('stroke="%s"'%ot,'stroke="%s"'%na)
         t=re.sub(r'<button type="button" class="chip[^"]*" data-g="([a-z]+)".*?</button>',chip,t,flags=re.S)
         open(f,'w',encoding='utf-8').write(t)
     for css in ('list.css','new.css'):
@@ -274,7 +274,7 @@ _blogpal()
 
 _nc=OUT+'/blog/new.css'
 if os.path.exists(_nc) and 'статья: цвета услуг' not in open(_nc,encoding='utf-8').read():
-    open(_nc,'a',encoding='utf-8').write('\n/* статья: цвета услуг по единой палитре (18.12.2026) */\n.sd--f,.dc--n{background:#d8ee82!important;border:1.5px solid #b9d04d!important;color:#2d4700!important}\n.sd--f .sd__i{background:#bcd850!important;color:#2d4700!important}\n.sd--f em{color:#4a6a00!important}\n.dc--n .dc__f{border-top-color:#8fa82a!important}\n.dc--n .dc__f a{background:#2d4700!important;color:#fff!important}\n.sd--p,.dc--w{background:linear-gradient(135deg,#163670,#1b4388)!important;color:#fff!important}\n.sd--p .sd__i{background:#fff!important;color:#10285c!important}\n.sd--p em{color:#cfe0ff!important}\n.dc--w .dc__f{border-top-color:#fff!important}\n.dc--w .dc__f a{background:#fff!important;color:#10285c!important}\n.t1{background:#b5287f!important;color:#fff!important}\n.t1 i{color:#ffd9ef!important}\n.t1 span{color:#ffe6f4!important}\n.t1 a{background:#fff!important;color:#7a1a57!important;border:0!important;box-shadow:none!important}\n.t2{background:#1f4a3a!important;color:#fff!important}\n.t2 i{color:#ffd98a!important}\n.t2 span{color:#d3ece0!important}\n.t2 a{background:#fff!important;color:#1f4a3a!important}\n')
+    open(_nc,'a',encoding='utf-8').write('\n/* статья: цвета услуг по единой палитре (18.12.2026) */\n.sd--f,.dc--n{background:#d8ee82!important;border:1.5px solid #b9d04d!important;color:#2d4700!important}\n.sd--f .sd__i{background:#bcd850!important;color:#2d4700!important}\n.sd--f em{color:#4a6a00!important}\n.dc--n .dc__f{border-top-color:#8fa82a!important}\n.dc--n .dc__f a{background:#2d4700!important;color:#fff!important}\n.sd--p,.dc--w{background:linear-gradient(135deg,#163670,#1b4388)!important;color:#fff!important}\n.sd--p .sd__i{background:#fff!important;color:#10285c!important}\n.sd--p em{color:#cfe0ff!important}\n.dc--w .dc__f{border-top-color:#fff!important}\n.dc--w .dc__f a{background:#fff!important;color:#10285c!important}\n.t1{background:#b5287f!important;color:#fff!important}\n.t1 i{color:#ffd9ef!important}\n.t1 span{color:#ffe6f4!important}\n.t1 a{background:#fff!important;color:#7a1a57!important;border:0!important;box-shadow:none!important}\n.t2{background:#163670!important;color:#fff!important}\n.t2 i{color:#ffd98a!important}\n.t2 span{color:#c9d3ea!important}\n.t2 a{background:#fff!important;color:#163670!important}\n')
 
 
 # блог: кнопка «Написать консулу» внизу справа, читаемый заголовок, содержание и карточки над статьёй (18.12.2026)
@@ -358,18 +358,21 @@ _bcss4="""
 /* блог: пастель как на главной */
 .t1{background:#e3d6f7!important;color:#3a1f6e!important}.t1 i{color:#6a3fb0!important}.t1 span{color:#3a1f6e!important}.t1 a{background:#ffffff!important;color:#3a1f6e!important}
 .help,.help--g{display:none!important}
+.t1{background:#eef1f7!important;color:#10285c!important}.t1 i{color:#8a6a24!important}.t1 span{color:#4a5675!important}.t1 a{background:#1b4388!important;color:#fff!important}
+.t2{background:#163670!important}
+.sd--f,.dc--n{background:#eef1f7!important;border:1.5px solid #d8deec!important;border-top:6px solid #2f8f5b!important;color:#10285c!important}.sd--f .sd__i{background:#dfe5f0!important;color:#2f7a4f!important}.sd--f em{color:#4a5675!important}.dc--n .dc__f{border-top-color:#c8d0e0!important}.dc--n .dc__f a{background:#1b4388!important;color:#fff!important}
 .hero .back,.hero .topic,.hero .meta,.hero .meta *,.hero .pill{color:#10285c!important}.hero .topic{opacity:.8}
 .rl{background:#ffffff!important;border:1.5px solid #d8deec!important}.rl b{color:#10285c!important}.rl span{color:#4a5675!important}
 """
 if os.path.exists(_nc) and '/* блог: пастель как на главной */' not in open(_nc,encoding='utf-8').read():
     open(_nc,'a',encoding='utf-8').write(_bcss4)
-_HERO={'#c9a85c':'#c4ecd0','#5c1a28':'#f6c9cd','#1b4388':'#d4c0f5','#1f5f5b':'#a6e3df','#4b3f72':'#ead2d6','#10285c':'#f3dfa4'}
+_HERO={'#c9a85c':'#2f7a4f','#5c1a28':'#1b4388','#1b4388':'#8a6a24','#1f5f5b':'#2f7f86','#4b3f72':'#7a2e3e','#10285c':'#4a5675'}
 for _lg in ('ru','en','ar'):
     for _f in _g.glob(OUT+'/blog/%s/*.html'%_lg):
         if _f.endswith('index.html'): continue
         _t=open(_f,encoding='utf-8').read(); _n=_t
         _n=re.sub(r'<a class="help[^"]*"[^>]*>.*?</a>\s*','',_n,flags=re.S)
-        _n=re.sub(r'(<section class="hero" style=")background:(#[0-9a-fA-F]{6});color:#[0-9a-fA-F]{3,6}(")',lambda m:m.group(1)+'background:'+_HERO.get(m.group(2),m.group(2))+';color:#10285c'+m.group(3),_n,count=1)
+        _n=re.sub(r'(<section class="hero" style=")background:(#[0-9a-fA-F]{6});color:#[0-9a-fA-F]{3,6}(")',lambda m:m.group(1)+'background:#eef1f7;color:#10285c;border-top:8px solid '+_HERO.get(m.group(2),'#4a5675')+m.group(3),_n,count=1)
         if _n!=_t: open(_f,'w',encoding='utf-8').write(_n)
 import re as _re4
 for _f in _g.glob(OUT+'/**/*.html',recursive=True):
@@ -413,6 +416,32 @@ for _f in [OUT+'/index.html',OUT+'/visa/index.html']+[OUT+'/%s/%sindex.html'%(_l
     if os.path.exists(_f):
         _t=open(_f,encoding='utf-8').read(); _n=soften(_t)
         if _n!=_t: open(_f,'w',encoding='utf-8').write(_n)
+_pcss="""
+/* строгая гамма страниц (19.12.2026) */
+.cl-item{background:#eef1f7!important;border-color:#d8deec!important;border-top:5px solid #2f8f5b!important}
+.cl-dl{background:#eef1f7!important;color:#10285c!important;border-top:6px solid #2f8f5b;box-shadow:0 8px 24px rgba(16,40,92,.12)!important}
+.cl-badge--ok.cl-pdf,.nv-pl--cl,.cl-box--free{background:#ffffff!important;border-color:#d8deec!important;color:#10285c!important}
+.cl-item a.cl-name,.cl-item .cl-name{color:#10285c!important}
+.cl-box--free h2,.cl-box--free p,.cl-box--free a{color:#10285c}
+.cl-badge--ok:not(.cl-pdf){background:#1b4388!important;border-color:#1b4388!important;color:#fff!important}
+.article:has(#fb-list){background:#eef1f7!important}
+.btn--check,.cta--check{background:#7a2e3e!important;border-color:#7a2e3e!important;color:#fff!important;box-shadow:none!important}
+"""
+_pp=OUT+'/assets/pages.css'
+if os.path.exists(_pp) and '/* строгая гамма страниц' not in open(_pp,encoding='utf-8').read():
+    open(_pp,'a',encoding='utf-8').write(_pcss)
+# строгая гамма и строка про сроки у блока оплаты (19.12.2026)
+_PAYN={'ru':'Документы готовим за сутки после оплаты, срочно — за 5 часов (пн–пт, 8:00–22:00 по Москве).','en':'Documents are ready within a day after payment; urgent service takes 5 hours (Mon–Fri, 8:00–22:00 Moscow time).','ar':'نجهّز المستندات خلال يوم بعد الدفع، والخدمة العاجلة خلال 5 ساعات (من الاثنين إلى الجمعة، 8:00–22:00 بتوقيت موسكو).'}
+_payrx=_re.compile(r'(font-size:18px;font-weight:800;color:#10285c">[^<]*</span><div style="display:flex;flex-wrap:wrap;gap:12px">)')
+for _f in _g.glob(OUT+'/**/*.html',recursive=True)+_g.glob(OUT+'/**/*.css',recursive=True):
+    _t=open(_f,encoding='utf-8').read(); _n=_t.replace('#0f6b6b','#1b4388').replace('rgba(15,107,107','rgba(27,67,136')
+    if _f.endswith('.html') and 'pay-note' not in _n:
+        _m=_payrx.search(_n)
+        if _m:
+            _e=_blk_end(_n,_m.start(1)+len(_m.group(1))-len('<div style="display:flex;flex-wrap:wrap;gap:12px">'),'div')
+            _lg=(_re.search(r'<html[^>]*lang="(\w\w)',_n) or [0,'ru'])[1]
+            _n=_n[:_e]+'<p class="pay-note" style="font-size:13px;line-height:1.5;color:#4a5675;margin:2px 0 0">'+_PAYN.get(_lg,_PAYN['ru'])+'</p>'+_n[_e:]
+    if _n!=_t: open(_f,'w',encoding='utf-8').write(_n)
 import hashlib as _hl, re as _re5
 _vf={'new.css':OUT+'/blog/new.css','list.css':OUT+'/blog/list.css','pages.css':OUT+'/assets/pages.css','site.css':OUT+'/assets/site.css','site.js':OUT+'/assets/site.js'}
 _vv={}
