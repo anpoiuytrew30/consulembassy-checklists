@@ -12,11 +12,12 @@ import build_cards as BC
 
 SRC = sys.argv[1]
 text = open(SRC, encoding="utf-8").read()
-if "(nv-v3)" in text:
+if "(nv-v4)" in text:
     print("ALREADY_PATCHED"); sys.exit(0)
 START = "# ---------- навигатор «Какая виза мне нужна?» (nv-v1) ----------"
-if START not in text:
-    START = "# ---------- навигатор «Какая виза мне нужна?» (nv-v2) ----------"
+for _v in ("v2", "v3"):
+    if START not in text:
+        START = "# ---------- навигатор «Какая виза мне нужна?» (nv-%s) ----------" % _v
 if text.count(START) != 1 or text.count("def nv_callback(") != 1:
     print("STOP anchors"); print("PATCH_FAIL"); sys.exit(0)
 i = text.index(START)
@@ -54,7 +55,7 @@ for _l in DATA:
     DATA[_l]["extra_line"] = LINE[_l]
 EXTRA = {"ready": READY, "gkeys": D2.GKEYS, "slugs": D2.SLUG, "t13": "turisticheskaya-viza-13-stran"}
 
-BLOCK = r'''# ---------- навигатор «Какая виза мне нужна?» (nv-v3) ----------
+BLOCK = r'''# ---------- навигатор «Какая виза мне нужна?» (nv-v4) ----------
 NVD = __DATA__
 NV_X = __EXTRA__
 NV = {l: {"btn": NVD[l]["btn"]} for l in NVD}
