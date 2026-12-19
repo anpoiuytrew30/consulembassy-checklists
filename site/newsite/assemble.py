@@ -235,11 +235,11 @@ for _r,_d,_fs in os.walk(OUT):
             if _n!=_t: open(_q,'w',encoding='utf-8').write(_n)
 # блог: цвета тем по единой палитре, кнопка «Написать консулу» морская
 def _blogpal():
-    G={'visa':('#c9a85c','#10285c','#3a3a2a','#10285c','#b8e8c4','#12532a','#2f6b45','#12532a'),
-       'pass':('#5c1a28','#ffffff','#e8d5da','#c9a85c','#b02a37','#ffffff','#f6d3d6','#ffd98a'),
+    G={'visa':('#c9a85c','#10285c','#3a3a2a','#10285c','#c4ecd0','#12532a','#2f6b45','#12532a'),
+       'pass':('#5c1a28','#ffffff','#e8d5da','#c9a85c','#f6c9cd','#6e1620','#8a4048','#6e1620'),
        'poa':('#1b4388','#ffffff','#c9d3ea','#c9a85c','#d4c0f5','#36226b','#5a458f','#36226b'),
        'reg':('#1f5f5b','#ffffff','#cfe5e2','#c9a85c','#a6e3df','#0c4a47','#2f6a67','#0c4a47'),
-       'cit':('#4b3f72','#ffffff','#ddd7ee','#c9a85c','#5c1a28','#ffffff','#e8d5da','#c9a85c'),
+       'cit':('#4b3f72','#ffffff','#ddd7ee','#c9a85c','#ead2d6','#5c1a28','#7a4a55','#5c1a28'),
        'cons':('#10285c','#ffffff','#c9d3ea','#c9a85c','#f3dfa4','#10285c','#6b5a2a','#8a6a24')}
     for lg in ('ru','en','ar'):
         f=OUT+'/blog/%s/index.html'%lg
@@ -352,6 +352,25 @@ _bcss3="""
 """
 if os.path.exists(_nc) and '/* блог: кнопка на уровне поиска и даты */' not in open(_nc,encoding='utf-8').read():
     open(_nc,'a',encoding='utf-8').write(_bcss3)
+
+# блог: цвета как на главной, без плашки «С какими документами помочь», «Читайте также» на белом (19.12.2026)
+_bcss4="""
+/* блог: пастель как на главной */
+.t1{background:#e3d6f7!important;color:#3a1f6e!important}.t1 i{color:#6a3fb0!important}.t1 span{color:#3a1f6e!important}.t1 a{background:#ffffff!important;color:#3a1f6e!important}
+.help,.help--g{display:none!important}
+.hero .back,.hero .topic,.hero .meta,.hero .meta *,.hero .pill{color:#10285c!important}.hero .topic{opacity:.8}
+.rl{background:#ffffff!important;border:1.5px solid #d8deec!important}.rl b{color:#10285c!important}.rl span{color:#4a5675!important}
+"""
+if os.path.exists(_nc) and '/* блог: пастель как на главной */' not in open(_nc,encoding='utf-8').read():
+    open(_nc,'a',encoding='utf-8').write(_bcss4)
+_HERO={'#c9a85c':'#c4ecd0','#5c1a28':'#f6c9cd','#1b4388':'#d4c0f5','#1f5f5b':'#a6e3df','#4b3f72':'#ead2d6','#10285c':'#f3dfa4'}
+for _lg in ('ru','en','ar'):
+    for _f in _g.glob(OUT+'/blog/%s/*.html'%_lg):
+        if _f.endswith('index.html'): continue
+        _t=open(_f,encoding='utf-8').read(); _n=_t
+        _n=re.sub(r'<a class="help[^"]*"[^>]*>.*?</a>\s*','',_n,flags=re.S)
+        _n=re.sub(r'(<section class="hero" style=")background:(#[0-9a-fA-F]{6});color:#[0-9a-fA-F]{3,6}(")',lambda m:m.group(1)+'background:'+_HERO.get(m.group(2),m.group(2))+';color:#10285c'+m.group(3),_n,count=1)
+        if _n!=_t: open(_f,'w',encoding='utf-8').write(_n)
 import re as _re4
 for _f in _g.glob(OUT+'/**/*.html',recursive=True):
     _t=open(_f,encoding='utf-8').read()

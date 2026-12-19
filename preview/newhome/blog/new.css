@@ -152,5 +152,11 @@ a.help.help--g .help__b{background:#c9a85c;color:#10285c;border:2px solid #8a6a2
 .hero--blog .nav a.navcta{bottom:44px;height:52px;box-sizing:border-box;display:inline-flex;align-items:center;padding:0 26px;font-size:16px}
 }
 
+/* блог: пастель как на главной */
+.t1{background:#e3d6f7!important;color:#3a1f6e!important}.t1 i{color:#6a3fb0!important}.t1 span{color:#3a1f6e!important}.t1 a{background:#ffffff!important;color:#3a1f6e!important}
+.help,.help--g{display:none!important}
+.hero .back,.hero .topic,.hero .meta,.hero .meta *,.hero .pill{color:#10285c!important}.hero .topic{opacity:.8}
+.rl{background:#ffffff!important;border:1.5px solid #d8deec!important}.rl b{color:#10285c!important}.rl span{color:#4a5675!important}
+
 /* статья: ценник */
 .sd--p em.pr,.dc--w .dc__f b.pr{display:inline-block;background:#3fcf7a!important;color:#0a3b20!important;padding:3px 12px;border-radius:999px;font-weight:800;font-style:normal}

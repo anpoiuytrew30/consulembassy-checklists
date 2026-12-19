@@ -459,18 +459,24 @@ def _vplate(seg):
     return '<div style="%s">%s'%(st,rest)
 
 def _redbar(seg):
-    seg=seg.replace('background:#e0283f;color:#ffffff','background:#ffffff;color:#c4283c;border:1.5px solid #f2c4ca',1)
+    seg=seg.replace('background:#e0283f;color:#ffffff','background:#ffffff;color:#1a1a1a;border:1.5px solid #e4e4e4',1)
     seg=seg.replace('stroke="#ffe9a8"','stroke="#c4283c"')
-    seg=re.sub(r'color:\s*(?:#ffe9a8|#e6e9f2|rgb\(201, 168, 92\)|rgb\(230, 233, 242\))','color:#c4283c',seg)
-    seg=seg.replace('rgba(255,255,255,0.55)','rgba(196,40,60,0.3)').replace('rgba(255, 255, 255, 0.55)','rgba(196, 40, 60, 0.3)')
+    seg=re.sub(r'<span style="(font-size:(?:19|16)px;font-weight:800;line-height:1.15)">',r'<span style="\1;color:#c4283c">',seg,1)
+    seg=re.sub(r'color:\s*(?:#ffe9a8|#e6e9f2|rgb\(201, 168, 92\)|rgb\(230, 233, 242\))','color:#1a1a1a',seg)
+    seg=seg.replace('rgba(255,255,255,0.55)','rgba(0,0,0,0.15)').replace('rgba(255, 255, 255, 0.55)','rgba(0, 0, 0, 0.15)')
     return seg
 
 def soften(s):
     # плитки шагов — только внутри трёх разделов
     def sect(blk):
         return re.sub(r'<a href="[^"]*" style="[^"]*">.*?</a>',lambda m:_plate(m.group(0)) if 'class="hand"' in m.group(0)[:520] else m.group(0),blk,flags=re.S)
-    s=_each(s,r'<div id="(?:visa|visa-m|passport|passport-m|citizenship|citizenship-m)"[^>]*>',sect)
+    s=_each(s,r'<div id="(?:visa|visa-m|passport|passport-m|citizenship|citizenship-m|docs|docs-m)"[^>]*>',sect)
     s=_each(s,r'<div id="(?:passport|passport-m|citizenship|citizenship-m)"[^>]*>',lambda blk:_each(blk,r'<div style="[^"]*min-width:0;background:[^"]*dashed[^"]*">',_dplate))
+    def freepills(seg):
+        seg=seg.replace('flex:0 0 100%;','flex:1 1 auto;',1).replace('font-size:24px','font-size:21px',1)
+        seg=seg.replace('background:#d8ee82;color:#2d4700;border:1.5px solid #b9d04d;padding:12px 20px;border-radius:999px;font-weight:800;font-size:14px','background:#ffffff;color:#10285c;border:1.5px solid #d8deec;padding:8px 14px;border-radius:999px;font-weight:800;font-size:12px;flex:0 0 auto')
+        return seg
+    s=_each(s,r'<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><span class="hand" style="flex:0 0 100%',freepills)
     s=_each(s,r'<div style="background:[^"]*border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:10px[^"]*"><span class="hand" style="font-size:54px',_vplate)
     s=s.replace('<a href="#passport-m" style="background:#1b4388;color:#ffffff;','<a href="#passport-m" style="background:#f6c9cd;color:#6e1620;').replace('<a href="#docs-m" style="background:#c9a85c;color:#10285c;','<a href="#docs-m" style="background:#d4c0f5;color:#36226b;')
     s=re.sub(r'(<a href="#passport-m"[^>]*>\\s*<span class="hand" style="[^"]*?)color:#c9a85c',r'\\1color:#6e1620',s)
@@ -490,9 +496,9 @@ def soften(s):
     s=_each(s,r'<div style="background:#5c1a28;color:#ffffff;border-radius:24px;[^"]*">',bordo)
     # «Разбор Вашей ситуации» и «Личная консультация»
     def razbor(seg):
-        seg=seg.replace('background:#b5287f;color:#ffffff','background:#f1cfe3;color:#5a1743',1)
-        seg=re.sub(r'(class="hand" style="[^"]*?)color:#ffd1ea',r'\1color:#8a2a63',seg)
-        return seg.replace('color:#fbe3f1','color:#5a1743')
+        seg=seg.replace('background:#b5287f;color:#ffffff','background:#e3d6f7;color:#3a1f6e',1)
+        seg=re.sub(r'(class="hand" style="[^"]*?)color:#ffd1ea',r'\1color:#6a3fb0',seg)
+        return seg.replace('color:#fbe3f1','color:#3a1f6e')
     s=_each(s,r'<div style="[^"]*background:#b5287f[^"]*">',razbor)
     return s
 
