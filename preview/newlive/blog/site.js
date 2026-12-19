@@ -32,7 +32,7 @@ en:{t:'We are just getting started and testing payments, so prices are at their 
 ar:{t:'نحن في بداية الطريق ونختبر الدفع، لذلك الأسعار الآن في أدنى مستوى لها.',b:'اختر الخدمة',x:'إغلاق'}
 }[lg]||null;
 if(!T)return;
-var m=location.pathname.match(/^(.*?\/new-home)(\/|$)/);var base=m?m[1]:'';
+var m=location.pathname.match(/^(.*?\)(\/|$)/);var base=m?m[1]:'';
 var home=base+(lg==='ru'?'/':'/'+lg+'/');
 var el=document.getElementById('services')||document.getElementById('visa');
 var onHome=(location.pathname===home||location.pathname===home+'index.html');var href=onHome?'#top':home;
@@ -59,7 +59,7 @@ ar:{k:'قنصلكم على تواصل معكم',h:'المستندات خلال �
 }[lg]||null;
 if(!T)return;
 var rtl=lg==='ar';
-var m=location.pathname.match(/^(.*?\/new-home)(\/|$)/);var base=m?m[1]:'';
+var m=location.pathname.match(/^(.*?\)(\/|$)/);var base=m?m[1]:'';
 var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var S=rtl?'left':'right';
 function card(){
