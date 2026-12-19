@@ -37,6 +37,8 @@ for lang in ("ru", "en", "ar"):
     for k in KEEP:
         t[k] = t1[k]
     notes = dict(n2["n"])
+    notes["tour_13"] = t1["notes"]["tour_13"]
+    t["tour_unknown"] = t1["q"][0]["o"][2]
     for k in ("long", "tour_multi", "multi_year", "study_note"):
         notes[k] = n2[k]
     t["n"] = notes
@@ -111,8 +113,8 @@ def nv_step(S, lang):
     p = f[0]
     if len(f) == 1 and nv_need_q2(p):
         if p == "tour":
-            h = "%s %s" % (t["tour_h"], "«" + nv_title(NV_X["t13"], lang) + "»")
-            return ("ask", t["tour_t"], list(zip(t["tour_o"], ["c13", "cx"])), h)
+            h = "%s «%s»" % (t["tour_h"], nv_title(NV_X["t13"], lang))
+            return ("ask", t["tour_t"], list(zip(t["tour_o"] + [t["tour_unknown"]], ["c13", "cx", "cu"])), h)
         if p == "rel":
             return ("ask", t["rel_t"], list(zip(t["rel_o"], ["yes", "no"])), "")
         return ("ask", t["inv_t"], list(zip(t["inv_o"], ["mvd", "mid", "no"])), "")
@@ -164,6 +166,8 @@ def nv_result(S, lang):
         if p == "tour" and q2 == "c13":
             extra.append("turisticheskaya-viza")
         extra += ["pasport-dlya-vizy", "foto-na-vizu", "vizovaya-anketa"]
+        if q2 == "cu":
+            notes.append("tour_13")
         if q2 == "no":
             notes.append("rel_no" if p == "rel" else "inv_no")
         if p == "rvp":
@@ -185,29 +189,27 @@ def nv_result(S, lang):
             title = t["title_fmt"].replace("%a", t["adj"][tk]).replace("%e", t["ent_adj"][ent])
         else:
             title = nv_title(main, lang)
-        text = "%s\n<b>%s</b>" % (esc(t["res_lead"]), esc(title))
+        text = "🛂 %s\n\n<blockquote><b>%s</b></blockquote>" % (esc(t["res_lead"]), esc(title))
         if hl:
-            text += "\n\n<b>%s</b>\n%s" % (esc(t["hl_h"]), esc(hl))
+            text += "\n\n✅ <b>%s</b>\n%s" % (esc(t["hl_h"]), esc(hl))
         if notes:
-            text += "\n\n<b>%s</b>\n" % esc(t["notes_h"]) + "\n".join("• " + esc(N[k]) for k in notes)
+            text += "\n\n⚠️ <b>%s</b>\n" % esc(t["notes_h"]) + "\n\n".join("▫️ " + esc(N[k]) for k in notes)
         stat_inc("nv_result", main)
-        text += "\n\n<b>%s</b>" % esc(t["useful_h"])
+        text += "\n\n👇 <b>%s</b>" % esc(t["useful_h"])
         i = nv_idx(main)
         if i >= 0:
-            kb.append([{"text": t["main"] % CL_TOPICS[i][1][lang], "callback_data": "d:%d" % i}])
+            kb.append([{"text": "📋 " + t["main"] % CL_TOPICS[i][1][lang], "callback_data": "d:%d" % i, "style": "success"}])
             if CL_TOPICS[i][2] == "ready":
-                kb.append([{"text": t["card_ready"], "url": cl_page(main, lang)}])
+                kb.append([{"text": "🗺 " + t["card_ready"], "url": cl_page(main, lang), "style": "primary"}])
             else:
-                kb.append([{"text": t["card_soon"], "callback_data": "nt:%d" % i}])
+                kb.append([{"text": "🗺 " + t["card_soon"], "callback_data": "nt:%d" % i, "style": "primary"}])
         for s in extra + ["otkaz-v-vize"]:
             k = nv_idx(s)
             if k >= 0:
                 lab = CL_TOPICS[k][1][lang]
-                if s == "otkaz-v-vize":
-                    lab = t["extra_old"] + ": " + lab
-                kb.append([{"text": lab, "callback_data": "d:%d" % k}])
-    text += "\n\n" + esc(t["check_text"])
-    kb.append([{"text": t["check_btn"], "url": nv_url_order(lang)}])
+                kb.append([{"text": ("🔁 " if s == "otkaz-v-vize" else "📄 ") + lab, "callback_data": "d:%d" % k}])
+    text += "\n\n💬 <i>%s</i>" % esc(t["check_text"])
+    kb.append([{"text": "🔎 " + t["check_btn"], "url": nv_url_order(lang), "style": "danger"}])
     kb.append([{"text": t["restart"], "callback_data": "nv:"}, {"text": t["home"], "callback_data": "m"}])
     return text, kb
 
@@ -233,10 +235,6 @@ def nv_show(chat_id, lang, mid, path):
         nav.append({"text": t["home"], "callback_data": "m"})
         kb.append(nav)
         stat_inc("nv_step", str(n))
-        if st[3] and S and S[0] == "tour":
-            k = nv_idx(NV_X["t13"])
-            if k >= 0:
-                kb.insert(len(kb) - 1, [{"text": nv_title(NV_X["t13"], lang), "callback_data": "d:%d" % k}])
     else:
         text, kb = nv_result(S, lang)
     if mid:
