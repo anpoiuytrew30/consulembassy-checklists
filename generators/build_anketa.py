@@ -46,7 +46,7 @@ html = '''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Анкета на сайте — Консул-бот</title>
+<title>Заявка на сайте — Консул-бот</title>
 <meta name="description" content="Заполните анкету на консульские документы прямо на сайте: те же вопросы, что в Telegram-боте. Готовые документы — в течение суток после оплаты.">
 <link rel="canonical" href="https://consulembassy.ru/anketa.html">
 <meta name="robots" content="noindex, follow">
@@ -56,7 +56,7 @@ html = '''<!DOCTYPE html>
 <script>document.documentElement.classList.add("js");</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=Caveat:wght@700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="@CSS@">
-<link rel="stylesheet" href="anketa-new.css?v=ax1">
+<link rel="stylesheet" href="anketa-new.css?v=ax2">
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=113812211','ym');
@@ -72,12 +72,10 @@ ym(113812211,'init',{ssr:true,clickmap:true,referrer:document.referrer,url:locat
     <div class="np__bar">
       @BAR@<div class="np__lang"><button class="lang-btn" type="button" data-lang="ru">RU</button><button class="lang-btn" type="button" data-lang="en">EN</button><button class="lang-btn" type="button" data-lang="ar">AR</button></div>
     </div>
-    <h1 data-i18n="anketa.title">Заполнить анкету прямо здесь</h1>
+    <h1 id="ax-h1">Оформить заявку на сайте</h1>
   </header>
   <main class="np__main" id="anketa">
     <article class="article"><div class="article__body ax">
-      <p class="notice" data-i18n="anketa.notice">Всё, что вы заполните ниже, попадёт к одному человеку — Фёдорову Андрею Андреевичу, который и готовит документы. Ответы и сканы останутся на сервере в Москве и за пределы России не передаются: исполнитель получает только уведомление о новой заявке и забирает её оттуда же. До нажатия кнопки отправки ничего никуда не уходит — всё, что вы набрали, остаётся в этом окне.</p>
-
       <p id="loading">Загружаем анкету…</p>
 
       <div class="picker" id="picker" hidden></div>
@@ -115,8 +113,8 @@ ym(113812211,'init',{ssr:true,clickmap:true,referrer:document.referrer,url:locat
     </div></article>
   </main>
 @FOOTS@</div>
-<script src="anketa.js?v=ax1"></script>
-<script>/* ax-lang-v1: шапка, подвал и направление письма по языку */(function(){function v(){var l=document.documentElement.lang||"ru";if(l!=="en"&&l!=="ar"){l="ru";}document.documentElement.dir=l==="ar"?"rtl":"ltr";var n=document.querySelectorAll("[data-v]");for(var i=0;i<n.length;i++){n[i].hidden=n[i].getAttribute("data-v")!==l;}var b=document.querySelectorAll(".np__lang .lang-btn");for(var j=0;j<b.length;j++){b[j].classList.toggle("on",b[j].getAttribute("data-lang")===l);}}v();new MutationObserver(v).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});document.addEventListener("DOMContentLoaded",v);})();</script>
+<script src="anketa.js?v=ax2"></script>
+<script>/* ax-lang-v1: шапка, подвал и направление письма по языку */(function(){function v(){var l=document.documentElement.lang||"ru";if(l!=="en"&&l!=="ar"){l="ru";}document.documentElement.dir=l==="ar"?"rtl":"ltr";var n=document.querySelectorAll("[data-v]");for(var i=0;i<n.length;i++){n[i].hidden=n[i].getAttribute("data-v")!==l;}var H={ru:"Оформить заявку на сайте",en:"Submit your request online",ar:"تقديم الطلب عبر الموقع"},h=document.getElementById("ax-h1");if(h){h.textContent=H[l];}var b=document.querySelectorAll(".np__lang .lang-btn");for(var j=0;j<b.length;j++){b[j].classList.toggle("on",b[j].getAttribute("data-lang")===l);}}v();new MutationObserver(v).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});document.addEventListener("DOMContentLoaded",v);})();</script>
 <script src="@SITEJS@"></script>
 <!-- ym-goals-v1 --><script>(function(){try{document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a"):null;if(!a)return;var h=a.getAttribute("href")||"",g=null;if(/t\\.me\\/consul111bot/i.test(h))g="bot_click";else if(/t\\.me\\/consulembassy/i.test(h))g="channel_click";else if(/prodamus|robokassa/i.test(h))g="pay_click";else if(/anketa/i.test(h))g="anketa_click";if(g&&window.ym)ym(113812211,"reachGoal",g);}, true);}catch(x){}})();</script>
 </body>
