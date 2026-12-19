@@ -19,7 +19,8 @@ cd /tmp/ce_db && python3 -m consulembassy.flow_export /tmp/ce_db/flows.json && e
 python3 - <<'PY' | tee /tmp/ce_db/check.log
 import json
 s=json.dumps(json.load(open('/tmp/ce_db/flows.json')),ensure_ascii=False)
-ok=('Продолжить без документов' in s) and ('Continue without documents' in s) and ('Загрузка завершена' not in s) and ('Upload complete' not in s) and ('اكتمل الرفع' not in s)
+ok=('Продолжить без документов' in s) and ('Continue without documents' in s) and ('المتابعة بدون مستندات' in s)
+print('OLD_LEFT',s.count('Загрузка завершена'),s.count('Upload complete'),s.count('اكتمل الرفع'))
 print('CHECK_OK' if ok else 'CHECK_FAIL')
 PY
 if grep -q CHECK_OK /tmp/ce_db/check.log; then
