@@ -264,7 +264,7 @@ def nv_callback(chat_id, mid, lang, parts):
         log("nv error", type(e).__name__, e)
 
 
-'''.replace("__DATA__", json.dumps(DATA, ensure_ascii=False)).replace("__EXTRA__", json.dumps(EXTRA, ensure_ascii=False))
+'''.replace("__DATA__", json.dumps(DATA, ensure_ascii=False)).replace("__EXTRA__", repr(EXTRA))
 
 text = text[:i] + BLOCK + text[j:]
 tmp = SRC + ".new"
