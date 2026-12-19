@@ -54,7 +54,7 @@ var mn=document.getElementById('mn');if(mn){document.body.appendChild(mn);
         if(c.getAttribute('role')==='status') return; c.style.cursor='pointer';
         c.addEventListener('click',function(e){
           if(e.target.closest('a')||e.target.closest('[role=status]')) return;
-          if(a.target==='_blank'){window.open(a.href,'_blank','noopener');}else{location.href=a.href;}
+          if(/Consul3_bot\?start=consul(_me|_team)?$/.test(a.href)){a.click();return;}if(a.target==='_blank'){window.open(a.href,'_blank','noopener');}else{location.href=a.href;}
         });
       })(cards[i]);
     }
