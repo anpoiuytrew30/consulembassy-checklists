@@ -360,6 +360,10 @@ _bcss4="""
 .help,.help--g{display:none!important}
 .t1{background:#eef1f7!important;color:#10285c!important}.t1 i{color:#8a6a24!important}.t1 span{color:#4a5675!important}.t1 a{background:#1b4388!important;color:#fff!important}
 .t2{background:#163670!important}
+.sd--p,.dc--w,.t1{background:#eef1f7!important;border:1.5px solid #d8deec!important;border-top:6px solid #2f8f5b!important;color:#10285c!important;box-shadow:none!important}
+.sd--p .sd__i{background:#dfe5f0!important;color:#2f7a4f!important}.sd--p em{color:#4a5675!important}
+.dc--w .dc__f{border-top-color:#c8d0e0!important}.dc--w .dc__f a{background:#1b4388!important;color:#fff!important}
+.dc--w .dc__l,.dc--w .dc__t,.dc--w .dc__s{color:#10285c!important}.dc--w .dc__s{opacity:.85}
 .sd--f,.dc--n{background:#eef1f7!important;border:1.5px solid #d8deec!important;border-top:6px solid #2f8f5b!important;color:#10285c!important}.sd--f .sd__i{background:#dfe5f0!important;color:#2f7a4f!important}.sd--f em{color:#4a5675!important}.dc--n .dc__f{border-top-color:#c8d0e0!important}.dc--n .dc__f a{background:#1b4388!important;color:#fff!important}
 .hero .back,.hero .topic,.hero .meta,.hero .meta *,.hero .pill{color:#10285c!important}.hero .topic{opacity:.8}
 .rl{background:#ffffff!important;border:1.5px solid #d8deec!important}.rl b{color:#10285c!important}.rl span{color:#4a5675!important}
@@ -430,6 +434,11 @@ _pcss="""
 _pp=OUT+'/assets/pages.css'
 if os.path.exists(_pp) and '/* строгая гамма страниц' not in open(_pp,encoding='utf-8').read():
     open(_pp,'a',encoding='utf-8').write(_pcss)
+try:
+    from PIL import Image as _Im
+    _im=_Im.open(OUT+'/blog/assets/consul_plaque.jpg').convert('RGB').crop((130,0,750,620)).resize((220,220),_Im.LANCZOS)
+    _im.save(OUT+'/assets/consul_avatar.jpg',quality=86)
+except Exception as _e: print('AVATAR_FAIL',_e)
 # строгая гамма и строка про сроки у блока оплаты (19.12.2026)
 _PAYN={'ru':'Документы готовим за сутки после оплаты, срочно — за 5 часов (пн–пт, 8:00–22:00 по Москве).','en':'Documents are ready within a day after payment; urgent service takes 5 hours (Mon–Fri, 8:00–22:00 Moscow time).','ar':'نجهّز المستندات خلال يوم بعد الدفع، والخدمة العاجلة خلال 5 ساعات (من الاثنين إلى الجمعة، 8:00–22:00 بتوقيت موسكو).'}
 _payrx=_re.compile(r'(font-size:18px;font-weight:800;color:#10285c">[^<]*</span><div style="display:flex;flex-wrap:wrap;gap:12px">)')
