@@ -8,6 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "site"))
 import navigator_data as D1
 import navigator2_data as D2
+import build_cards as BC
 
 SRC = sys.argv[1]
 text = open(SRC, encoding="utf-8").read()
@@ -45,7 +46,13 @@ for lang in ("ru", "en", "ar"):
         notes[k] = n2[k]
     t["n"] = notes
     DATA[lang] = t
-EXTRA = {"gkeys": D2.GKEYS, "slugs": D2.SLUG, "t13": "turisticheskaya-viza-13-stran"}
+READY = {c["slug"]: bool(c["ready"]) for c in BC.CARDS}
+LINE = {"ru": "Ниже: основной чек-лист, маршрутная карта и другие бесплатные чек-листы по теме.",
+        "en": "Below: the main checklist, the route card and other free checklists on the topic.",
+        "ar": "في الأسفل: قائمة التحقق الرئيسية وبطاقة المسار وقوائم تحقق مجانية أخرى حول الموضوع."}
+for _l in DATA:
+    DATA[_l]["extra_line"] = LINE[_l]
+EXTRA = {"ready": READY, "gkeys": D2.GKEYS, "slugs": D2.SLUG, "t13": "turisticheskaya-viza-13-stran"}
 
 BLOCK = r'''# ---------- навигатор «Какая виза мне нужна?» (nv-v3) ----------
 NVD = __DATA__
@@ -197,11 +204,11 @@ def nv_result(S, lang):
         if notes:
             text += "\n\n⚠️ <b>%s</b>\n" % esc(t["notes_h"]) + "\n\n".join("▫️ " + esc(N[k]) for k in notes)
         stat_inc("nv_result", main)
-        text += "\n\n👇 <b>%s</b>" % esc(t["useful_h"])
+        text += "\n\n👇 <b>%s</b>\n%s" % (esc(t["useful_h"]), esc(t["extra_line"]))
         i = nv_idx(main)
         if i >= 0:
             kb.append([{"text": "📋 " + t["main"] % CL_TOPICS[i][1][lang], "callback_data": "d:%d" % i, "style": "success"}])
-            if CL_TOPICS[i][2] == "ready":
+            if NV_X["ready"].get(main) or CL_TOPICS[i][2] == "ready":
                 kb.append([{"text": "🗺 " + t["card_ready"], "url": cl_page(main, lang), "style": "primary"}])
             else:
                 kb.append([{"text": "🗺 " + t["card_soon"], "callback_data": "nt:%d" % i, "style": "primary"}])
@@ -209,7 +216,12 @@ def nv_result(S, lang):
             k = nv_idx(s)
             if k >= 0:
                 lab = CL_TOPICS[k][1][lang]
-                kb.append([{"text": ("🔁 " if s == "otkaz-v-vize" else "📄 ") + lab, "callback_data": "d:%d" % k}])
+                if s == "otkaz-v-vize":
+                    kb.append([{"text": "🔁 " + lab, "callback_data": "d:%d" % k}])
+                else:
+                    kb.append([{"text": "📋 " + lab, "callback_data": "d:%d" % k, "style": "success"}])
+                    if NV_X["ready"].get(s):
+                        kb.append([{"text": "🗺 " + t["card_ready"], "url": cl_page(s, lang), "style": "primary"}])
     text += "\n\n💬 <i>%s</i>" % esc(t["check_text"])
     kb.append([{"text": "🔎 " + t["check_btn"], "url": nv_url_order(lang), "style": "danger"}])
     kb.append([{"text": t["restart"], "callback_data": "nv:"}, {"text": t["home"], "callback_data": "m"}])
