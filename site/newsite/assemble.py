@@ -448,6 +448,55 @@ for _l,_f in (('ru',OUT+'/index.html'),('en',OUT+'/en/index.html'),('ar',OUT+'/a
 _sc=OUT+'/assets/site.css'
 if os.path.exists(_sc) and '/* премиальные блоки' not in open(_sc,encoding='utf-8').read():
     open(_sc,'a',encoding='utf-8').write(_pm.CSS)
+# кнопки: команде консула (разбор) и лично консулу (личная консультация) (19.12.2026)
+_BT={'ru':('нестандартный вопрос?','✍ Написать команде консула','Записаться лично к консулу','✍ Написать консулу'),
+     'en':('non-standard question?','✍ Write to the consul’s team','Book a session with the consul','✍ Write to the consul'),
+     'ar':('سؤال غير معتاد؟','✍ اكتبوا لفريق القنصل','احجزوا موعدًا شخصيًا مع القنصل','✍ اكتبوا للقنصل')}
+for _lg,(_mk,_team,_old,_new) in _BT.items():
+    _f=OUT+('/index.html' if _lg=='ru' else '/%s/index.html'%_lg)
+    if not os.path.exists(_f): continue
+    _t=open(_f,encoding='utf-8').read(); _n=_t.replace('>'+_old+'</a>','>'+_new+'</a>')
+    _o=[];_p=0
+    for _m in _re.finditer(_re.escape(_mk),_n):
+        _i=_n.find('<a href="https://t.me/Consul3_bot?start=consul"',_m.end())
+        if _i<0 or _i<_p: continue
+        _j=_n.find('>',_i)+1; _k=_n.find('</a>',_j)
+        _o.append(_n[_p:_j]); _o.append(_team); _p=_k
+    _o.append(_n[_p:]); _n=''.join(_o)
+    if _n!=_t: open(_f,'w',encoding='utf-8').write(_n)
+_BB={'ru':('✍ Написать команде консула',('Записаться к консулу',)),'en':('✍ Write to the consul’s team',('Book the consul',)),'ar':('✍ اكتب إلى فريق القنصل',('احجز موعداً مع القنصل',))}
+_BN={'ru':'✍ Написать консулу','en':'✍ Write to the consul','ar':'✍ اكتب إلى القنصل'}
+for _lg in ('ru','en','ar'):
+    for _f in _g.glob(OUT+'/blog/%s/*.html'%_lg):
+        if _f.endswith('index.html'): continue
+        _t=open(_f,encoding='utf-8').read()
+        _n=_re.sub(r'(<div class="t1">.*?<a [^>]*>)[^<]*(</a>)',lambda m:m.group(1)+_BB[_lg][0]+m.group(2),_t,count=1,flags=_re.S)
+        _n=_re.sub(r'(<div class="t2">.*?<a [^>]*>)[^<]*(</a>)',lambda m:m.group(1)+_BN[_lg]+m.group(2),_n,count=1,flags=_re.S)
+        if _n!=_t: open(_f,'w',encoding='utf-8').write(_n)
+# страница «О нас»: блок с главной -> отдельная страница; ссылка в подвале (19.12.2026)
+import about_page as _ab
+_abx={}
+for _l,_f in (('ru',OUT+'/index.html'),('en',OUT+'/en/index.html'),('ar',OUT+'/ar/index.html')):
+    if not os.path.exists(_f): continue
+    _t=open(_f,encoding='utf-8').read(); _n,_blk=_ab.extract_and_remove(_t)
+    if _blk: _abx[_l]=_ab.parse(_blk)
+    if _n!=_t: open(_f,'w',encoding='utf-8').write(_n)
+for _l,_shell,_dst in (('ru',OUT+'/reviews/index.html',OUT+'/about/index.html'),('en',OUT+'/reviews/en/index.html',OUT+'/about/en/index.html'),('ar',OUT+'/reviews/ar/index.html',OUT+'/about/ar/index.html')):
+    if _l in _abx and os.path.exists(_shell):
+        _h=_ab.page(_abx[_l][0],_abx[_l][1],_l,open(_shell,encoding='utf-8').read(),PRE)
+        _h=_re.sub(r'(<div class="np__lang">.*?</div>)',lambda m:m.group(1).replace(PRE+'/reviews/en/',PRE+'/about/en/').replace(PRE+'/reviews/ar/',PRE+'/about/ar/').replace('href="'+PRE+'/reviews/"','href="'+PRE+'/about/"'),_h,count=1,flags=_re.S)
+        os.makedirs(os.path.dirname(_dst),exist_ok=True); open(_dst,'w',encoding='utf-8').write(_h)
+_AL={'ru':'О нас','en':'About us','ar':'من نحن'}
+for _f in _g.glob(OUT+'/**/*.html',recursive=True):
+    _t=open(_f,encoding='utf-8').read()
+    if 'ab-footlink' in _t or '/blog/' not in _t: continue
+    _lg=(_re.search(r'<html[^>]*lang="(\w\w)',_t) or [0,'ru'])[1]
+    _dst=PRE+'/about/'+('' if _lg=='ru' else _lg+'/')
+    _n=_re.sub(r'(<a href="[^"]*/blog/(?:ru|en|ar)/" style="font-size: ?15px[^>]*>[^<]*</a>)',lambda m:m.group(1)+'<a class="ab-footlink" href="'+_dst+'" style="font-size: 15px; color: rgb(74, 86, 117)">'+_AL.get(_lg,_AL['ru'])+'</a>',_t,count=1)
+    if _n!=_t: open(_f,'w',encoding='utf-8').write(_n)
+_pp2=OUT+'/assets/pages.css'
+if os.path.exists(_pp2) and '/* страница «О нас»' not in open(_pp2,encoding='utf-8').read():
+    open(_pp2,'a',encoding='utf-8').write(_ab.CSS)
 # строгая гамма и строка про сроки у блока оплаты (19.12.2026)
 _PAYN={'ru':'Документы готовим за сутки после оплаты, срочно — за 5 часов (пн–пт, 8:00–22:00 по Москве).','en':'Documents are ready within a day after payment; urgent service takes 5 hours (Mon–Fri, 8:00–22:00 Moscow time).','ar':'نجهّز المستندات خلال يوم بعد الدفع، والخدمة العاجلة خلال 5 ساعات (من الاثنين إلى الجمعة، 8:00–22:00 بتوقيت موسكو).'}
 _payrx=_re.compile(r'(font-size:18px;font-weight:800;color:#10285c">[^<]*</span><div style="display:flex;flex-wrap:wrap;gap:12px">)')
