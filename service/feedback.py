@@ -152,7 +152,7 @@ def add_review(root, body: dict, ip: str):
 def list_reviews(root):
     st = _read(root, "reviews.json", {"next": 1, "items": {}})
     out = [{"name": r["name"], "text": r["text"], "rating": r["rating"], "created": int(r["created"]),
-            "lang": r.get("lang", "ru")}
+            "lang": r.get("lang", "ru"), "reply": r.get("reply", "")}
            for r in st["items"].values() if r["status"] == "ok"]
     out.sort(key=lambda r: -r["created"])
     return 200, {"ok": True, "items": out[:200]}
@@ -187,18 +187,23 @@ def moderate(root, body: dict):
     rid = _clean(str(body.get("id", "")), 12)
     act = body.get("act")
     k = _clean(body.get("k"), 64)
-    if not rid.isdigit() or act not in ("approve", "reject", "view") or not hmac.compare_digest(k, _sig(root, "r" + rid)):
+    if not rid.isdigit() or act not in ("approve", "reject", "view", "reply") or not hmac.compare_digest(k, _sig(root, "r" + rid)):
         return 403, {"ok": False, "error": "k"}
     with _lock:
         st = _read(root, "reviews.json", {"next": 1, "items": {}})
         r = st["items"].get(rid)
         if not r:
             return 404, {"ok": False, "error": "nf"}
-        if act != "view":
+        if act == "reply":
+            r["reply"] = _clean(body.get("reply"), 1000)       # пустой ответ снимает ответ
+            r["reply_at"] = time.time() if r["reply"] else 0
+            _write(root, "reviews.json", st)
+        elif act != "view":
             r["status"] = "ok" if act == "approve" else "no"
             _write(root, "reviews.json", st)
     return 200, {"ok": True, "status": r["status"],
-                 "review": {"name": r["name"], "text": r["text"], "rating": r["rating"], "order": r.get("order", "")}}
+                 "review": {"name": r["name"], "text": r["text"], "rating": r["rating"], "order": r.get("order", ""),
+                            "reply": r.get("reply", "")}}
 
 
 def handle(h, method: str) -> bool:

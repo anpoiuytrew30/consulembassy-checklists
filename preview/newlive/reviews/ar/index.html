@@ -41,6 +41,7 @@
 .fb-item{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .fb-item b{display:block}.fb-item .st{color:#d4a63e;letter-spacing:2px}.fb-item small{color:var(--muted)}
 .fb-item p{margin:8px 0 0;white-space:pre-wrap;word-break:break-word}
+.fb-reply{margin:10px 0 0;padding:10px 12px;border-inline-start:3px solid #c9a85c;background:#f4f1e8;border-radius:8px}.fb-reply b{font-size:13px;color:#8a6a24}.fb-reply p{margin:4px 0 0}
 </style>
         <p class="fb-sort" id="fb-sort" hidden><label>الترتيب <select id="fb-sortsel"></select></label></p>
         <ul class="fb-list" id="fb-list"></ul>
@@ -64,7 +65,7 @@ fetch('/api/feedback/reviews',{cache:'no-store'}).then(function(r){return r.json
  function draw(){var m=+SS.value,b=a.slice();
   b.sort(function(x,y){return m===0?y.created-x.created:m===1?x.created-y.created:m===2?((y.rating||0)-(x.rating||0))||(y.created-x.created):((x.rating||0)-(y.rating||0))||(y.created-x.created)});
   L.innerHTML=b.map(function(x){var dt=new Date(x.created*1000).toLocaleDateString(C.lang==='ar'?'ar':C.lang==='en'?'en-GB':'ru-RU');
-   return '<li class="fb-item"><b>'+esc(x.name)+'</b>'+(x.rating?'<span class="st">'+'★'.repeat(x.rating)+'</span> ':'')+'<small>'+dt+'</small><p>'+esc(x.text)+'</p></li>'}).join('')}
+   return '<li class="fb-item"><b>'+esc(x.name)+'</b>'+(x.rating?'<span class="st">'+'★'.repeat(x.rating)+'</span> ':'')+'<small>'+dt+'</small><p>'+esc(x.text)+'</p>'+(x.reply?'<div class="fb-reply"><b>'+({ru:'Ответ консула',en:'Reply from the consul',ar:'رد القنصل'}[C.lang]||'')+'</b><p>'+esc(x.reply)+'</p></div>':'')+'</li>'}).join('')}
  SS.innerHTML=C.sorts.map(function(t,i){return '<option value="'+i+'">'+esc(t)+'</option>'}).join('');SS.onchange=draw;
  if(a.length>1){SP.hidden=false}draw();
 }).catch(function(){});

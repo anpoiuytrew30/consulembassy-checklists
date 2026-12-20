@@ -71,6 +71,7 @@ CSS = """<style>
 .fb-item{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .fb-item b{display:block}.fb-item .st{color:#d4a63e;letter-spacing:2px}.fb-item small{color:var(--muted)}
 .fb-item p{margin:8px 0 0;white-space:pre-wrap;word-break:break-word}
+.fb-reply{margin:10px 0 0;padding:10px 12px;border-inline-start:3px solid #c9a85c;background:#f4f1e8;border-radius:8px}.fb-reply b{font-size:13px;color:#8a6a24}.fb-reply p{margin:4px 0 0}
 </style>"""
 
 
@@ -101,7 +102,7 @@ fetch('/api/feedback/reviews',{{cache:'no-store'}}).then(function(r){{return r.j
  function draw(){{var m=+SS.value,b=a.slice();
   b.sort(function(x,y){{return m===0?y.created-x.created:m===1?x.created-y.created:m===2?((y.rating||0)-(x.rating||0))||(y.created-x.created):((x.rating||0)-(y.rating||0))||(y.created-x.created)}});
   L.innerHTML=b.map(function(x){{var dt=new Date(x.created*1000).toLocaleDateString(C.lang==='ar'?'ar':C.lang==='en'?'en-GB':'ru-RU');
-   return '<li class="fb-item"><b>'+esc(x.name)+'</b>'+(x.rating?'<span class="st">'+'★'.repeat(x.rating)+'</span> ':'')+'<small>'+dt+'</small><p>'+esc(x.text)+'</p></li>'}}).join('')}}
+   return '<li class="fb-item"><b>'+esc(x.name)+'</b>'+(x.rating?'<span class="st">'+'★'.repeat(x.rating)+'</span> ':'')+'<small>'+dt+'</small><p>'+esc(x.text)+'</p>'+(x.reply?'<div class="fb-reply"><b>'+({ru:'Ответ консула',en:'Reply from the consul',ar:'رد القنصل'}[C.lang]||'')+'</b><p>'+esc(x.reply)+'</p></div>':'')+'</li>'}}).join('')}}
  SS.innerHTML=C.sorts.map(function(t,i){{return '<option value="'+i+'">'+esc(t)+'</option>'}}).join('');SS.onchange=draw;
  if(a.length>1){{SP.hidden=false}}draw();
 }}).catch(function(){{}});
@@ -151,16 +152,21 @@ MODERATE = """<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta n
 <style>body{font:16px/1.5 system-ui,sans-serif;max-width:560px;margin:24px auto;padding:0 16px;color:#16213e}
 .card{border:1px solid #d9dde8;border-radius:12px;padding:16px;white-space:pre-wrap;word-break:break-word}
 button{font:inherit;font-weight:600;padding:12px 20px;border-radius:10px;border:0;margin:12px 8px 0 0;cursor:pointer}
-.y{background:#1a7a3a;color:#fff}.n{background:#a02626;color:#fff}#r{margin-top:14px;font-weight:600}</style></head><body>
+.y{background:#1a7a3a;color:#fff}.n{background:#a02626;color:#fff}.s{background:#16265a;color:#fff}#r{margin-top:14px;font-weight:600}
+h2{font-size:18px;margin:26px 0 6px}textarea{font:inherit;font-size:16px;width:100%;box-sizing:border-box;min-height:120px;padding:10px 12px;border:1px solid #d9dde8;border-radius:10px;resize:vertical}small{color:#5a6584}</style></head><body>
 <h1>Модерация отзыва</h1><div id="c" class="card">Загрузка…</div><div id="b" hidden>
-<button class="y" data-a="approve">Опубликовать</button><button class="n" data-a="reject">Отклонить</button></div><div id="r"></div>
-<script>(function(){var p=new URLSearchParams(location.search),id=p.get('id'),k=p.get('k'),C=document.getElementById('c'),R=document.getElementById('r');
-function call(a){return fetch('/api/feedback/moderate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:id,k:k,act:a})}).then(function(r){return r.json()})}
+<button class="y" data-a="approve">Опубликовать</button><button class="n" data-a="reject">Отклонить</button>
+<h2>Ваш ответ на отзыв</h2><textarea id="t" maxlength="1000" placeholder="Напишите ответ, он появится под отзывом на странице отзывов"></textarea>
+<small>Пустое поле снимает ответ. Ответ показывается только у опубликованного отзыва.</small><br>
+<button class="s" id="rs">Сохранить ответ</button></div><div id="r"></div>
+<script>(function(){var p=new URLSearchParams(location.search),id=p.get('id'),k=p.get('k'),C=document.getElementById('c'),R=document.getElementById('r'),T=document.getElementById('t');
+function call(a,x){var b={id:id,k:k,act:a};if(x!==undefined)b.reply=x;return fetch('/api/feedback/moderate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
 var NAME={ok:'Опубликован',no:'Отклонён',new:'Ожидает решения'};
 call('view').then(function(d){if(!d.ok){C.textContent='Ссылка недействительна.';return}var v=d.review;
- C.textContent=v.name+'  '+(v.rating?'★'.repeat(v.rating):'')+'\\n\\n'+v.text+(v.order?'\\n\\nЗаявка/карта: '+v.order:'')+'\\n\\nСтатус: '+NAME[d.status];document.getElementById('b').hidden=false})
+ C.textContent=v.name+'  '+(v.rating?'★'.repeat(v.rating):'')+'\\n\\n'+v.text+(v.order?'\\n\\nЗаявка/карта: '+v.order:'')+'\\n\\nСтатус: '+NAME[d.status];T.value=v.reply||'';document.getElementById('b').hidden=false})
 .catch(function(){C.textContent='Ошибка загрузки.'});
-document.querySelectorAll('button[data-a]').forEach(function(b){b.addEventListener('click',function(){call(b.getAttribute('data-a')).then(function(d){R.textContent=d.ok?('Готово: '+NAME[d.status]):'Не удалось'})})})})();</script></body></html>"""
+document.querySelectorAll('button[data-a]').forEach(function(b){b.addEventListener('click',function(){call(b.getAttribute('data-a')).then(function(d){R.textContent=d.ok?('Готово: '+NAME[d.status]):'Не удалось'})})});
+document.getElementById('rs').addEventListener('click',function(){call('reply',T.value).then(function(d){R.textContent=d.ok?(T.value.trim()?'Ответ сохранён':'Ответ снят'):'Не удалось'})})})();</script></body></html>"""
 
 
 def main():
