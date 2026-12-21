@@ -7,6 +7,11 @@ SRC = os.environ.get('NEWSRC', '/root/cl/preview/newlive')
 BAK = os.environ.get('BAK', '/root/backups/legal-old')
 os.makedirs(BAK, exist_ok=True)
 
+sys.path.insert(0, os.environ.get('SITEDIR', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')))
+PAIR = {'offer': ('offer', 'offer-en'), 'terms': ('terms', 'terms-en'), 'privacy': ('privacy', 'privacy-en'),
+        'refund': ('refund', 'refund-en'), 'offer-en': ('offer', 'offer-en'), 'terms-en': ('terms', 'terms-en'),
+        'privacy-en': ('privacy', 'privacy-en'), 'refund-en': ('refund', 'refund-en')}
+
 def rd(p): return open(p, encoding='utf-8').read()
 def grab(h, a, b):
     i = h.index(a); j = h.index(b, i); return h[i:j + len(b)]
@@ -17,24 +22,52 @@ sitejs = re.search(r'<script src="(/assets/site\.js\?v=[0-9a-f]+)"></script>', r
 logo = re.search(r'<img src="(/assets/img/[0-9a-f]+\.jpg)"', ref['ru']).group(1)
 HOME = {'ru': '/', 'en': '/en/'}
 
-def bar(l):
+def bar(l, name=None):
     h = ref[l]
     nav = re.search(r'<nav class="np__nav">(.*?)</nav>', h, re.S).group(1).replace(' class="on"', '')
     cta = re.search(r'<a class="np__cta" href="([^"]+)">(.*?)</a>', h, re.S)
     title = re.search(r'<a href="[^"]+" class="np__logo"><img [^>]*title="([^"]*)"', h).group(1)
     return ('<a href="%s" class="np__logo"><img src="%s" alt="Consulembassy" width="48" height="48" title="%s"></a>\n      '
-            '<nav class="np__nav">%s</nav>\n      <a class="np__cta" href="%s">%s</a>') % (HOME[l], logo, title, nav, cta.group(1), cta.group(2))
+            '<nav class="np__nav">%s</nav>\n      <a class="np__cta" href="%s">%s</a>%s') % (HOME[l], logo, title, nav, cta.group(1), cta.group(2), switch(l, name))
 
-def foot(l): return grab(ref[l], '<footer class="sfoot">', '</footer>')
+def switch(l, name):
+    if not name or name not in PAIR: return ''
+    ru, en = PAIR[name]
+    if l == 'ru':
+        return '\n      <div class="np__lang"><span class="on">RU</span><a href="/%s.html" hreflang="en">EN</a></div>' % en
+    return '\n      <div class="np__lang"><a href="/%s.html?lang=ru" hreflang="ru">RU</a><span class="on">EN</span></div>' % ru
+
+def redirect(name):
+    ru, en = PAIR[name]
+    return ('<script>(function(){try{if(/[?&]lang=ru/.test(location.search))return;var l=localStorage.getItem("language");'
+            'if(l==="en"||l==="ar")location.replace("/%s.html"+location.search+location.hash)}catch(e){}})();</script>') % en
+
+def foot(l):
+    f = grab(ref[l], '<footer class="sfoot">', '</footer>')
+    if l == 'en':
+        for n in ('offer', 'terms', 'privacy', 'refund'):
+            f = f.replace('https://consulembassy.ru/%s.html"' % n, 'https://consulembassy.ru/%s-en.html"' % n)
+    return f
 
 METRIKA = '''<!-- Yandex.Metrika counter -->
 <script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js?id=113812211","ym");ym(113812211,"init",{ssr:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});</script>
 <noscript><div><img src="https://mc.yandex.ru/watch/113812211" style="position:absolute;left:-9999px;" alt=""/></div></noscript>
 <!-- /Yandex.Metrika counter -->'''
 
+def head_extra(name, lang):
+    ru, en = PAIR[name]
+    x = ('\n<link rel="alternate" hreflang="ru" href="https://consulembassy.ru/%s.html">'
+         '\n<link rel="alternate" hreflang="en" href="https://consulembassy.ru/%s.html">') % (ru, en)
+    if lang == 'ru': x += '\n' + redirect(name)
+    return x
+
 def convert(name, lang):
     live = '%s/%s.html' % (WEB, name)
     bak = '%s/%s.html' % (BAK, name)
+    if name in ('terms-en', 'privacy-en', 'refund-en') and not os.path.exists(bak):
+        import build_legal_en
+        open(bak, 'w', encoding='utf-8').write(build_legal_en.render(name))
+        print('GENERATED', name)
     if not os.path.exists(live) and not os.path.exists(bak):
         print('SKIP_MISSING', name); return
     if not os.path.exists(bak):
@@ -92,11 +125,12 @@ def convert(name, lang):
 ''' % (lang, title.group(1) if title else title_h1,
        ('<meta name="description" content="%s">' % desc.group(1)) if desc else '',
        canon.group(0) if canon else '', robots.group(0) if robots else '',
-       css_link, ym.group(0) if ym else METRIKA,
+       css_link, (ym.group(0) if ym else METRIKA) + head_extra(name, lang),
        'Skip to content' if lang == 'en' else 'Перейти к содержимому',
-       bar(lang), title_h1, body, foot(lang), sitejs, goals.group(0) if goals else '')
+       bar(lang, name), title_h1, body, foot(lang), sitejs, goals.group(0) if goals else '')
     open(live, 'w', encoding='utf-8').write(out)
     print('CONVERTED', name, len(out))
 
-for n, l in (('offer', 'ru'), ('terms', 'ru'), ('privacy', 'ru'), ('refund', 'ru'), ('offer-en', 'en')):
+for n, l in (('offer', 'ru'), ('terms', 'ru'), ('privacy', 'ru'), ('refund', 'ru'), ('offer-en', 'en'),
+             ('terms-en', 'en'), ('privacy-en', 'en'), ('refund-en', 'en')):
     convert(n, l)
