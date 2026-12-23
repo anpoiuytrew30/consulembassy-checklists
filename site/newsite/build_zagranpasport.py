@@ -33,7 +33,7 @@ def tile(n, title, desc, bullets, left, btn, soon=False, free=False, hl=False):
 A = 'https://consulembassy.ru/anketa.html?service='
 STEPS = ''.join([
  tile(1, 'Навигатор', 'Ответьте на 4 вопроса, и мы определим Ваш случай и подскажем, какая маршрутная карта Вам подойдёт', ['Займёт меньше минуты', 'Без регистрации'], 'Бесплатно, онлайн', ('Пройти навигатор', '/navigator/zagranpasport/')),
- tile(2, 'Маршрутная карта', 'Пошаговый PDF с образцами: куда идти и что нести. Отдельные карты по возрастам', ['Пошаговый маршрут', 'Образцы и типичные ошибки'], '790 ₽, PDF', ('Выбрать карту', '/r/cards/')),
+ tile(2, 'Маршрутная карта', 'Пошаговый PDF с образцами: куда идти и что нести. Отдельные карты по возрастам', ['Пошаговый маршрут', 'Образцы и типичные ошибки'], '790 ₽, PDF', ('Выбрать карту', '/r/cards/#cards-passport')),
  tile(3, 'Заявление о выдаче загранпаспорта', 'Заполним заявление так, что к нему невозможно будет придраться', ['Заполнение занимает 5–10 минут', 'Документы готовы в течение суток', 'Срочно за 5 часов, цена в 2 раза выше'], '900 ₽, онлайн', ('Заполнить заявление', A + 'passport')),
  tile(4, 'Проверка готовности паспорта', 'Узнаем, на какой стадии готовности находится Ваш загранпаспорт', ['Запрос в уполномоченный орган', 'Результат в течение суток'], '450 ₽, онлайн', ('Проверить готовность', A + 'passport_status')),
  tile(5, 'Проверка документов на паспорт', 'Вы на 100% будете готовы к подаче документов на загранпаспорт', ['Подробные ответы по Вашему комплекту', 'Срочно за 5 часов, цена в 2 раза выше'], '1 499 ₽, онлайн', ('Проверить', A + 'passport_check'), hl=True),
@@ -51,7 +51,7 @@ def card_tile(t, price, href, soon=False):
                 f'<div style="display:flex;flex-direction:column;gap:6px;align-self:stretch;min-width:0"><h3 style="font-size:16px;line-height:1.25;font-weight:800">{t}</h3><span style="margin-top:auto;align-self:flex-start;background:#5c1a28;color:#ffffff;padding:5px 14px;border-radius:999px;font-size:13px;font-weight:700">Скоро</span></div></a>')
     return (f'<a href="{href}" style="background:#ffffff;border-radius:20px;padding:16px 18px;display:flex;gap:14px;align-items:center;min-height:99px">'
             f'<div style="display:flex;flex-direction:column;gap:6px;align-self:stretch;min-width:0"><h3 style="font-size:16px;line-height:1.25;font-weight:800">{t}</h3><span style="margin-top:auto;align-self:flex-start;background:#3fcf7a;color:#0a3b20;padding:5px 14px;border-radius:999px;font-size:14px;font-weight:800">{price}</span></div></a>')
-CARDS = card_tile('Загранпаспорт ребёнку до 14 лет', '', '', True) + card_tile('Загранпаспорт подростку 14–17 лет', '', '', True) + card_tile('Загранпаспорт за границей, взрослый (от 18 лет)', '790 ₽, PDF, 17 стр.', '/r/cards/')
+CARDS = card_tile('Загранпаспорт ребёнку до 14 лет', '', '', True) + card_tile('Загранпаспорт подростку 14–17 лет', '', '', True) + card_tile('Загранпаспорт за границей, взрослый (от 18 лет)', '790 ₽, PDF, 17 стр.', '/r/cards/#cards-passport')
 def faq(i, q, a):
     return (f'<details{" open" if i==0 else ""} style="background:#ffffff;border-radius:20px;padding:20px 26px"><summary style="cursor:pointer;font-size:18px;font-weight:800;display:flex;justify-content:space-between;gap:16px">{q}'
             f'<span class="pm" style="color:#c9a85c;font-size:22px;line-height:1">＋</span></summary><p style="margin-top:12px;font-size:15px;line-height:1.55;color:#4a5675">{a}</p></details>')
@@ -100,8 +100,10 @@ def convert(block, mobile):
             im = d.find('img'); im['src'] = '/assets/img/passport-compare.jpg'; im['alt'] = 'Загранпаспорт на 5 лет и биометрический загранпаспорт на 10 лет'
             if not mobile:
                 d.decompose()
-                hero.append(frag('<div style="position:absolute;right:40px;top:110px;width:300px;z-index:3;border:5px solid #c9a85c;border-radius:20px;overflow:hidden;box-shadow:0 18px 48px rgba(20,2,8,.55);background:#ffffff;transform:rotate(2deg)"><img src="/assets/img/passport-10.jpg" alt="Биометрический загранпаспорт на 10 лет" style="display:block;width:100%;height:auto"></div>'))
-                hero.append(frag('<div style="position:absolute;left:72px;bottom:40px;width:190px;z-index:3;border:5px solid #c9a85c;border-radius:20px;overflow:hidden;box-shadow:0 18px 48px rgba(20,2,8,.55);background:#ffffff;transform:rotate(-3deg)"><img src="/assets/img/passport-5.jpg" alt="Загранпаспорт старого образца на 5 лет" style="display:block;width:100%;height:auto"></div>'))
+                SH = 'filter:drop-shadow(0 14px 22px rgba(15,2,6,.6))'
+                LBL = lambda big, small, al: ('<div style="text-align:%s"><div class="hand" style="font-size:46px;line-height:1;color:#e3c27a;text-shadow:0 2px 12px rgba(20,2,8,.7)">%s</div><div style="margin-top:4px;font-size:15px;font-weight:800;line-height:1.25;color:#ffffff;text-shadow:0 2px 10px rgba(20,2,8,.8)">%s</div></div>' % (al, big, small))
+                hero.append(frag('<div style="position:absolute;right:56px;top:100px;width:250px;z-index:3;display:flex;flex-direction:column;gap:12px">' + LBL('10 лет', 'Биометрический загранпаспорт', 'right') + '<img src="/assets/img/passport-10-cut.png" alt="Биометрический загранпаспорт на 10 лет" style="display:block;width:100%;height:auto;transform:rotate(2deg);' + SH + '"></div>'))
+                hero.append(frag('<div style="position:absolute;left:72px;bottom:44px;width:190px;z-index:3;display:flex;flex-direction:column;gap:12px">' + LBL('5 лет', 'Загранпаспорт старого образца', 'left') + '<img src="/assets/img/passport-5-cut.png" alt="Загранпаспорт старого образца на 5 лет" style="display:block;width:100%;height:auto;transform:rotate(-3deg);' + SH + '"></div>'))
             break
         if d.find('img') and 'box-shadow' in d.get('style', ''):
             wrap = frag('<div style="position:%s;%swidth:%s;height:%s;z-index:2;margin:%s;pointer-events:none;order:11"><style>.pp{background:none!important}.pp .gl{opacity:.6}%s</style>%s</div>' % (
@@ -141,6 +143,8 @@ def convert(block, mobile):
     blk = BeautifulSoup('<div style="display:flex;flex-direction:column;gap:5px">%s</div><p style="font-size:15px;font-weight:800;color:#ffffff">Меньше, чем две чашки кофе, и Вы знаете весь путь до загранпаспорта без лишних поездок в консульство</p>' % li, 'html.parser')
     p0[1].insert_after(blk)
     mg = mp.find_all('div', recursive=False)[1]; mg.clear(); mg.append(frag(CARDS))
+    for a_ in mp.find_all('a'):
+        if a_.get_text().strip().startswith('Все карты'): a_['href'] = '/r/cards/#cards-passport'
     for im in mp.find_all('img'):
         im.decompose()
     if not mobile:
@@ -148,7 +152,7 @@ def convert(block, mobile):
         mp.append(frag('<div style="position:absolute;right:48px;top:28px;width:500px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px"><img src="/assets/img/passport-card-fan.png" alt="Маршрутная карта: загранпаспорт за границей, взрослый" style="display:block;width:100%;height:auto"><div style="display:flex;align-items:center;gap:14px"><span style="background:#3fcf7a;color:#0a3b20;padding:8px 18px;border-radius:999px;font-size:18px;font-weight:800">790 ₽, PDF, 17 стр.</span><span style="color:#ffffff;font-size:14px;line-height:1.35;max-width:230px">Весь путь до паспорта и все подводные камни в одном файле</span></div></div>'))
     for q in mp.find_all('p'):
         if 'Карты для всех типов виз' in q.get_text():
-            q.clear(); q.append(BeautifulSoup('Маршрутные карты по визам в Россию собраны в разделе <a href="/r/cards/" style="font-weight:800;text-decoration:underline;color:#ffffff">«Все карты»</a>', 'html.parser'))
+            q.clear(); q.append(BeautifulSoup('Маршрутные карты по всем видам загранпаспортов собраны в разделе <a href="/r/cards/#cards-passport" style="font-weight:800;text-decoration:underline;color:#ffffff">«Все карты»</a>', 'html.parser'))
     # --- 5: статьи/видео
     ar = c[5]; setstyle(ar, '#2f8f5b', '#1b4388')
     arts = ar.find_all('a', href=re.compile(r'^/blog/ru/'))
