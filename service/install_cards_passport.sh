@@ -1,5 +1,5 @@
 #!/bin/bash
-# Добавляет в продажу маршрутную карту «Загранпаспорт за границей, взрослый» (790 ₽, только RU) и делит каталог /r/cards/ на «Визы» и «Загранпаспорта».
+# Добавляет в продажу маршрутную карту «Загранпаспорт за границей, взрослый» (RU, EN, AR; цены по действующей таблице) и делит каталог /r/cards/ на «Визы» и «Загранпаспорта».
 # Платёжный код (cards.py, цены, Продамус, Робокасса) НЕ меняется: обновляются только список карт (cards_catalog.json) и страницы витрины.
 # Требует PDF на сервере: /opt/consul111bot/data/cards/files/zagranpasport-vzroslyj.ru.pdf (кладёт fetch_cards_files.py с токеном GH).
 R=/root/cl
@@ -10,9 +10,11 @@ FILES=/opt/consul111bot/data/cards/files
 PDF=$FILES/zagranpasport-vzroslyj.ru.pdf
 TS=$(date +%Y%m%d-%H%M)
 mkdir -p /root/backups
+if [ -n "$GH" ]; then python3 $SVC/fetch_cards_files.py | tail -3; fi
 echo "TS=$TS"
 if [ ! -f "$PDF" ]; then echo "СТОП: нет файла $PDF. Сначала загрузите его (fetch_cards_files.py). Ничего не изменено."; else
-  echo "md5 файла: $(md5sum $PDF | cut -c1-32) (ожидается c1c8824aaa69fd0b656e0cf600914182)"
+  for L in en ar; do [ -f $FILES/zagranpasport-vzroslyj.$L.pdf ] && echo "есть $L" || echo "НЕТ $L"; done
+  echo "md5 файла: $(md5sum $PDF | cut -c1-32) (ожидается 63ef35f56c9dabcfa64a8c41b8d5c7bc)"
   tar -czf /root/backups/cards-pass-$TS.tar.gz -C / opt/consul111bot/consulembassy/cards_catalog.json var/www/consulembassy/r var/www/consulembassy/cards && echo BACKUP_OK
   rm -rf /tmp/cardsp && mkdir -p /tmp/cardsp/out
   OUT=/tmp/cardsp/out python3 $R/site/build_site.py | tail -1

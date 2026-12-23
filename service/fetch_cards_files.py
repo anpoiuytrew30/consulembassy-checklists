@@ -25,4 +25,4 @@ for line in open(os.path.join(HERE, "cards_files.tsv"), encoding="utf-8"):
     open(dst + ".part", "wb").write(data); os.replace(dst + ".part", dst); ok += 1
     print("ok", name, len(data))
 print("FETCH_RESULT ok=%d bad=%d" % (ok, bad))
-print("FETCH_OK" if bad == 0 and ok == 31 else "FETCH_INCOMPLETE")
+print("FETCH_OK" if bad == 0 and ok == 33 else "FETCH_INCOMPLETE")
