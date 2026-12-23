@@ -8,6 +8,7 @@ curl -sL https://codeload.github.com/anpoiuytrew30/consulembassy-checklists/tar.
 if [ -f /root/cl/service/blanks/zayavlenie-o-vozvrate-sbora.docx ]; then
   if [ -d "$DST" ]; then mkdir -p /root/backups && tar -czf /root/backups/blanki-$TS.tar.gz -C /var/www/consulembassy blanki && echo "OLD_SAVED"; fi
   mkdir -p "$DST" && cp /root/cl/service/blanks/*.docx "$DST"/ && chmod -R a+rX "$DST" && echo "COPY_OK"
+  rm -f "$DST"/zayavlenie-ob-utrate-prikaz-01.docx "$DST"/zayavlenie-ob-utrate-prikaz-02.docx && echo "OLD_UTRATA_REMOVED"
   if [ -f /var/www/consulembassy/robots.txt ]; then
     if grep -q '^Disallow: /blanki/' /var/www/consulembassy/robots.txt; then echo "ROBOTS_ALREADY"; else cp /var/www/consulembassy/robots.txt /root/backups/robots.txt.$TS && printf '\nUser-agent: *\nDisallow: /blanki/\n' >> /var/www/consulembassy/robots.txt && echo "ROBOTS_OK"; fi
   else
