@@ -79,6 +79,14 @@
    "ar": "نماذج المستندات للحصول على التأشيرة الروسية"
   }
  },
+ "zagranpasport-vzroslyj": {
+  "ready": true,
+  "title": {
+   "ru": "Загранпаспорт за границей, взрослый (от 18 лет)",
+   "en": "Russian foreign passport abroad, adult (18 and over)",
+   "ar": "جواز السفر الروسي في الخارج للبالغين (من 18 سنة)"
+  }
+ },
  "viza-rvp": {
   "ready": false,
   "title": {

@@ -92,6 +92,26 @@ CARDS = [
          desc=dict(ru="Паспорт, фото, анкета, виза и приглашения: образцы «верно / неверно» с пометками, что проверить.",
                    en="Passport, photo, application form, visa and invitations: “correct / incorrect” samples with notes on what to check.",
                    ar="الجواز والصورة والاستمارة والتأشيرة والدعوات: نماذج «صحيح / خاطئ» مع ملاحظات ما يجب التحقق منه.")),
+    dict(slug="zagranpasport-vzroslyj", group="passport", ready=True, langs=["ru"], pages=dict(ru=17),
+         title=dict(ru="Загранпаспорт за границей, взрослый (от 18 лет)",
+                    en="Russian foreign passport abroad, adult (18 and over)",
+                    ar="جواز السفر الروسي في الخارج للبالغين (من 18 سنة)"),
+         desc=dict(ru="Паспорт на 10 лет (с чипом) и на 5 лет по приказам МИД № 01 и № 02: порядок подачи в консульстве, документы, образцы и типичные ошибки.",
+                   en="A 10-year (chip) and a 5-year passport under MFA orders No. 01 and No. 02: how to apply at the consulate, documents, samples and common mistakes.",
+                   ar="جواز لمدة 10 سنوات (بشريحة) وجواز لمدة 5 سنوات وفق أمري وزارة الخارجية رقم 01 و02: طريقة التقديم في القنصلية والمستندات والنماذج والأخطاء الشائعة."),
+         inside=dict(ru=["Пошаговый маршрут от решения оформить паспорт до паспорта на руках", "Список документов: что требуется и что часто не подходит",
+                         "Образцы «верно / неверно» с пометками, что проверить", "Типичные ошибки и причины отказа в приёме документов", "Приказы МИД и пункты, на которые опирается карта"],
+                     en=["A step-by-step route from the decision to apply to the passport in your hands", "A list of documents: what is required and what often does not fit",
+                         "“Correct / incorrect” samples with notes on what to check", "Common mistakes and reasons why documents are not accepted", "The MFA orders and clauses the card is based on"],
+                     ar=["مسار خطوة بخطوة من قرار تقديم الطلب إلى استلام الجواز", "قائمة المستندات: المطلوب وما لا يناسب غالبًا",
+                         "نماذج «صحيح / خاطئ» مع ملاحظات عمّا يجب التحقق منه", "أخطاء شائعة وأسباب عدم قبول المستندات", "أوامر وزارة الخارجية والبنود التي تستند إليها البطاقة"]),
+         edition=dict(ru="Редакция: январь 2027", en="Edition: January 2027", ar="الإصدار: يناير 2027"),
+         popup=dict(ru=("Меньше, чем две чашки кофе", "и Вы знаете весь путь до загранпаспорта: шаги, документы, образцы и типичные ошибки. Без лишних поездок в консульство."),
+                    en=("Less than two cups of coffee", "and you know the whole way to your passport: steps, documents, samples and common mistakes. No extra trips to the consulate."),
+                    ar=("أقل من فنجانَي قهوة", "وتعرف الطريق كله إلى جواز السفر: الخطوات والمستندات والنماذج والأخطاء الشائعة. دون رحلات إضافية إلى القنصلية.")),
+         check=dict(ru=("Проверка документов на паспорт", "Не хотите разбираться сами? Мы проверим Ваши документы."),
+                    en=("Document check for a passport", "Do not want to figure it out yourself? We will check your documents."),
+                    ar=("فحص مستندات الجواز", "لا تريد التعامل مع الأمر بنفسك؟ سنفحص مستنداتك."))),
     dict(slug="viza-rvp", ready=False, pages=None,
          title=dict(ru="Виза для получения РВП", en="Visa for a temporary residence permit", ar="التأشيرة للحصول على تصريح الإقامة المؤقتة"),
          desc=dict(ru="Карту готовим. Оставьте адрес, и мы сообщим, когда она выйдет.",
@@ -121,9 +141,9 @@ X = {
    lang_h="Язык карты", pay_h="Оплатить", pay_ru="Картой РФ или СБП", pay_intl="Картой иностранного банка",
    after="После оплаты файл можно скачать в течение 24 часов.",
    err="Не получилось создать заказ. Попробуйте ещё раз или напишите в бот @Consul3_bot.",
-   cat_title="Маршрутные карты по визам в Россию — Консул-бот", cat_h1="Маршрутные карты: визы в Россию",
-   cat_lede="Пошаговый путь, документы, образцы «верно / неверно» и типичные ошибки по каждой визе. PDF на русском, английском и арабском.",
-   cat_meta="Маршрутные карты по визам в Россию: туристическая, частная, деловая, рабочая, учебная и другие. PDF на трёх языках.",
+   cat_title="Маршрутные карты: визы и загранпаспорт — Консул-бот", cat_h1="Маршрутные карты", grp_visa="Визы в Россию", grp_passport="Загранпаспорта",
+   cat_lede="Пошаговый путь, документы, образцы «верно / неверно» и типичные ошибки. Карты по визам в Россию и по загранпаспорту.",
+   cat_meta="Маршрутные карты по визам в Россию (туристическая, частная, деловая, рабочая, учебная и другие) и по загранпаспорту. PDF.",
    ready="Готова", soon="Готовится", open="Открыть", back_all="Все маршрутные карты", free_h="Бесплатные чек-листы",
    free_t="Если нужен только короткий список документов, возьмите бесплатный чек-лист.", free_b="Открыть чек-листы",
    sub_h="Сообщить, когда карта выйдет", sub_t="Оставьте e-mail или откройте бота в Telegram: мы напишем один раз, когда карта будет готова.",
@@ -148,9 +168,9 @@ X = {
    lang_h="Language of the card", pay_h="Pay", pay_ru="Russian card or SBP", pay_intl="Card of a foreign bank",
    after="After payment you can download the file for 24 hours.",
    err="We could not create the order. Please try again or write to the bot @Consul3_bot.",
-   cat_title="Route cards for Russian visas — Consul-Bot", cat_h1="Route cards: visas to Russia",
-   cat_lede="A step-by-step route, documents, “correct / incorrect” samples and common mistakes for each visa. PDF in Russian, English and Arabic.",
-   cat_meta="Route cards for Russian visas: tourist, private, business, work, study and more. PDF in three languages.",
+   cat_title="Route cards: visas and foreign passport — Consul-Bot", cat_h1="Route cards", grp_visa="Visas to Russia", grp_passport="Foreign passport",
+   cat_lede="A step-by-step route, documents, “correct / incorrect” samples and common mistakes. Cards for Russian visas and for the foreign passport.",
+   cat_meta="Route cards for Russian visas (tourist, private, business, work, study and more) and for the foreign passport. PDF.",
    ready="Ready", soon="In preparation", open="Open", back_all="All route cards", free_h="Free checklists",
    free_t="If you only need a short list of documents, take a free checklist.", free_b="Open checklists",
    sub_h="Tell me when the card is out", sub_t="Leave your e-mail or open the Telegram bot: we will write once, when the card is ready.",
@@ -175,9 +195,9 @@ X = {
    lang_h="لغة البطاقة", pay_h="ادفع", pay_ru="ببطاقة روسية أو SBP", pay_intl="ببطاقة بنك أجنبي",
    after="بعد الدفع يمكنك تنزيل الملف خلال 24 ساعة.",
    err="تعذّر إنشاء الطلب. حاول مرة أخرى أو اكتب إلى البوت @Consul3_bot.",
-   cat_title="بطاقات المسار للتأشيرات الروسية — Consul-Bot", cat_h1="بطاقات المسار: التأشيرات إلى روسيا",
-   cat_lede="مسار خطوة بخطوة ومستندات ونماذج «صحيح / خاطئ» وأخطاء شائعة لكل تأشيرة. PDF بالروسية والإنجليزية والعربية.",
-   cat_meta="بطاقات المسار للتأشيرات الروسية: سياحية وخاصة وتجارية وعمل ودراسة وغيرها. PDF بثلاث لغات.",
+   cat_title="بطاقات المسار: التأشيرات وجواز السفر — Consul-Bot", cat_h1="بطاقات المسار", grp_visa="التأشيرات إلى روسيا", grp_passport="جواز السفر",
+   cat_lede="مسار خطوة بخطوة ومستندات ونماذج «صحيح / خاطئ» وأخطاء شائعة. بطاقات للتأشيرات الروسية ولجواز السفر.",
+   cat_meta="بطاقات المسار للتأشيرات الروسية (سياحية وخاصة وتجارية وعمل ودراسة وغيرها) ولجواز السفر. PDF.",
    ready="جاهزة", soon="قيد الإعداد", open="افتح", back_all="كل بطاقات المسار", free_h="قوائم التحقق المجانية",
    free_t="إذا كنت تحتاج قائمة قصيرة بالمستندات فقط، فخذ قائمة تحقق مجانية.", free_b="افتح القوائم",
    sub_h="أخبرني عند صدور البطاقة", sub_t="اترك بريدك الإلكتروني أو افتح بوت تيليغرام: سنكتب لك مرة واحدة عند جاهزية البطاقة.",
@@ -221,29 +241,37 @@ def alts_for(path_fn):
 
 def build_catalog(lang):
     x = X[lang]
-    rows = []
-    for c in CARDS:
-        if c["ready"]:
-            badge = '<span class="cl-badge cl-badge--ok">%s</span><span class="cl-badge cl-badge--price">%s</span>' % (E(x["pdf"](c["pages"][lang])), E(x["price"]))
-        else:
-            badge = '<span class="cl-badge">%s</span>' % E(x["soon"])
-        rows.append('<li class="cl-item cl-item--map"><a class="cl-name" href="%s">%s</a><span class="cl-badges">%s</span></li>'
-                    % (card_url(lang, c["slug"]), E(c["title"][lang]), badge))
-    body = ('        <ul class="cl-list" id="cards">\n          %s\n        </ul>\n' % "\n          ".join(rows) +
+    groups = []
+    for g in ("visa", "passport"):
+        rows = []
+        for c in CARDS:
+            if c.get("group", "visa") != g:
+                continue
+            if c["ready"]:
+                badge = '<span class="cl-badge cl-badge--ok">%s</span><span class="cl-badge cl-badge--price">%s</span>' % (E(x["pdf"](c["pages"].get(lang, c["pages"]["ru"]))), E(x["price"]))
+            else:
+                badge = '<span class="cl-badge">%s</span>' % E(x["soon"])
+            rows.append('<li class="cl-item cl-item--map"><a class="cl-name" href="%s">%s</a><span class="cl-badges">%s</span></li>'
+                        % (card_url(lang, c["slug"]), E(c["title"][lang]), badge))
+        if rows:
+            groups.append('        <h2 id="cards-%s">%s</h2>\n        <ul class="cl-list"%s>\n          %s\n        </ul>\n'
+                          % (g, E(x["grp_" + ("visa" if g == "visa" else "passport")]), ' id="cards"' if g == "visa" else "", "\n          ".join(rows)))
+    body = ("".join(groups) +
             '        <div class="cl-box cl-box--free"><h2>%s</h2><p>%s</p></div>\n'
             % (E(x["free_h"]), E(x["free_t"])))
     return page(lang, x["cat_title"], x["cat_meta"], cards_url(lang), alts_for(cards_url), x["cat_h1"], x["cat_lede"], body,
                 back=(bs.base(lang), T[lang]["back"]))
 
 
-def popup_html(lang):
+def popup_html(lang, c=None):
     x = X[lang]
+    ph, pt = (c or {}).get('popup', {}).get(lang) or (x['popup_h'], x['popup_t'])
     return ('<div id="cx-pop" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;align-items:center;justify-content:center;padding:16px">'
             '<div style="background:#fff;color:#111;border-radius:14px;max-width:420px;padding:22px 24px;box-shadow:0 8px 30px rgba(0,0,0,.3)">'
             '<h2 style="margin:0 0 8px">%s</h2><p style="margin:0 0 16px">%s</p>'
             '<p style="display:flex;gap:10px;flex-wrap:wrap;margin:0"><button class="btn btn--primary" id="cx-pop-go" type="button">%s</button>'
             '<button class="btn" id="cx-pop-no" type="button">%s</button></p></div></div>'
-            % (E(x["popup_h"]), E(x["popup_t"]), E(x["popup_btn"]), E(x["popup_no"])))
+            % (E(ph), E(pt), E(x["popup_btn"]), E(x["popup_no"])))
 
 
 def store_js(slug, lang, ready):
@@ -287,8 +315,10 @@ def build_store(lang, c):
     if c["ready"]:
         langs_html = "".join(
             '<label style="display:inline-flex;gap:6px;align-items:center;margin-inline-end:16px"><input type="radio" name="cl" value="%s"%s> %s <span style="color:var(--muted);font-size:13px">(%s)</span></label>'
-            % (l, " checked" if l == lang else "", E(LANG_LABEL[l]), E(x["pdf"](c["pages"][l]))) for l in LANGS)
-        inside = "".join("<li>%s</li>" % E(i) for i in x["inside"])
+            % (l, " checked" if l == (lang if lang in c.get('langs', LANGS) else c.get('langs', LANGS)[0]) else "", E(LANG_LABEL[l]), E(x["pdf"](c["pages"][l]))) for l in c.get('langs', LANGS))
+        inside = "".join("<li>%s</li>" % E(i) for i in c.get("inside", {}).get(lang, x["inside"]))
+        chk = c.get("check", {}).get(lang) or (x["free_check"], x["free_check_t"])
+        chk_url = "/proverka-pasporta/" if c.get("group") == "passport" else bs.SIT_URL % lang
         body = (
             '        <div class="cl-box" id="cx-buy"><h2>%s</h2>\n'
             '          <p style="font-size:26px;font-weight:700;margin:6px 0">%s</p>\n'
@@ -304,10 +334,10 @@ def build_store(lang, c):
             '          <p id="cx-err" style="display:none;color:#b3261e;margin:10px 0 0"></p></div>\n'
             '        <h2>%s</h2><ul>%s</ul>\n'
             '        <div class="cta cta--check"><div class="cta__t"><b>%s</b><span>%s</span></div><div class="cta__b"><a class="btn btn--gold" href="%s">%s</a></div></div>\n'
-            % (E(x["buy_h"]), E(x["price"]), E(x["pdf"](c["pages"][lang])), E(x["edition"]),
+            % (E(x["buy_h"]), E(x["price"]), E(x["pdf"](c["pages"].get(lang, c["pages"]["ru"]))), E(c.get("edition", {}).get(lang, x["edition"])),
                E(x["lang_h"]), langs_html, E(x["contact_ph"]), E(x["contact_note"]), E(x["pay_h"]), E(x["pay_ru"]), E(x["pay_intl"]), E(x["price_note"]), E(x["after"]),
-               E(x["inside_h"]), inside, E(x["free_check"]), E(x["free_check_t"]), bs.SIT_URL % lang, E(bs.ORDERB[lang])))
-        extra = popup_html(lang) + store_js(slug, lang, True)
+               E(x["inside_h"]), inside, E(chk[0]), E(chk[1]), chk_url, E(bs.ORDERB[lang])))
+        extra = popup_html(lang, c) + store_js(slug, lang, True)
     else:
         tg = "%s?start=notify_%s_%s" % (bs.BOT_LIB, slug, lang)
         body = (
