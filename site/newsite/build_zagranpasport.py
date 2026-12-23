@@ -32,7 +32,7 @@ def tile(n, title, desc, bullets, left, btn, soon=False, free=False, hl=False):
 
 A = 'https://consulembassy.ru/anketa.html?service='
 STEPS = ''.join([
- tile(1, 'Чек-лист', 'Какие документы нужны для загранпаспорта. Выберите свой: до 14 лет, 14–17 лет или от 18 лет', ['Список документов', 'Что взять с собой'], 'Бесплатно, PDF', ('Выбрать чек-лист', '/checklists/'), free=True),
+ tile(1, 'Навигатор', 'Ответьте на несколько вопросов, и мы подскажем, какой паспорт Вам нужен, куда подавать и какие документы собрать', [], '', ('', ''), soon=True),
  tile(2, 'Маршрутная карта', 'Пошаговый PDF с образцами: куда идти и что нести. Отдельные карты по возрастам', ['Пошаговый маршрут', 'Образцы и типичные ошибки'], '790 ₽, PDF', ('Выбрать карту', '/r/cards/')),
  tile(3, 'Заявление о выдаче загранпаспорта', 'Заполним заявление так, что к нему невозможно будет придраться', ['Заполнение занимает 5–10 минут', 'Документы готовы в течение суток', 'Срочно за 5 часов, цена в 2 раза выше'], '900 ₽, онлайн', ('Заполнить заявление', A + 'passport')),
  tile(4, 'Проверка готовности паспорта', 'Узнаем, на какой стадии готовности находится Ваш загранпаспорт', ['Запрос в уполномоченный орган', 'Результат в течение суток'], '450 ₽, онлайн', ('Проверить готовность', A + 'passport_status')),
@@ -44,14 +44,14 @@ def CL_TILE(t, sub, href, soon=False):
                 f'<h3 style="font-size:17px;line-height:1.25;font-weight:800">{t}</h3><span style="margin-top:auto;padding-top:10px;font-size:13px;font-weight:800;color:#5c1a28">Скоро</span></a>')
     return (f'<a href="{href}" style="background:#ffffff;border-radius:20px;padding:18px 22px;display:flex;flex-direction:column;gap:6px">'
             f'<h3 style="font-size:17px;line-height:1.25;font-weight:800">{t}</h3><span style="margin-top:auto;padding-top:10px;border-top:2px solid #c9a85c;font-size:13px;font-weight:800;color:#1b4388">{sub}</span></a>')
-CLS = (CL_TILE('Загранпаспорт за границей, от 18 лет', 'Бесплатно, PDF', '/checklists/') + CL_TILE('Загранпаспорт ребёнку до 14 лет', '', '', True) + CL_TILE('Загранпаспорт подростку 14–17 лет', '', '', True))
+CLS = (CL_TILE('Загранпаспорт ребёнку до 14 лет', '', '', True) + CL_TILE('Загранпаспорт подростку 14–17 лет', '', '', True) + CL_TILE('Загранпаспорт за границей, от 18 лет', 'Бесплатно, PDF', '/checklists/'))
 def card_tile(t, price, href, soon=False):
     if soon:
         return (f'<a href="https://t.me/Consul3_bot?start=wait_passport_ru" style="background:#ffffff;border:2px dashed #c9a85c;border-radius:20px;padding:16px 18px;display:flex;gap:14px;align-items:center;min-height:99px">'
                 f'<div style="display:flex;flex-direction:column;gap:6px;align-self:stretch;min-width:0"><h3 style="font-size:16px;line-height:1.25;font-weight:800">{t}</h3><span style="margin-top:auto;align-self:flex-start;background:#5c1a28;color:#ffffff;padding:5px 14px;border-radius:999px;font-size:13px;font-weight:700">Скоро</span></div></a>')
     return (f'<a href="{href}" style="background:#ffffff;border-radius:20px;padding:16px 18px;display:flex;gap:14px;align-items:center;min-height:99px">'
             f'<div style="display:flex;flex-direction:column;gap:6px;align-self:stretch;min-width:0"><h3 style="font-size:16px;line-height:1.25;font-weight:800">{t}</h3><span style="margin-top:auto;align-self:flex-start;background:#3fcf7a;color:#0a3b20;padding:5px 14px;border-radius:999px;font-size:14px;font-weight:800">{price}</span></div></a>')
-CARDS = card_tile('Загранпаспорт за границей, взрослый (от 18 лет)', '790 ₽, PDF, 17 стр.', '/r/cards/') + card_tile('Загранпаспорт ребёнку до 14 лет', '', '', True) + card_tile('Загранпаспорт подростку 14–17 лет', '', '', True)
+CARDS = card_tile('Загранпаспорт ребёнку до 14 лет', '', '', True) + card_tile('Загранпаспорт подростку 14–17 лет', '', '', True) + card_tile('Загранпаспорт за границей, взрослый (от 18 лет)', '790 ₽, PDF, 17 стр.', '/r/cards/')
 def faq(i, q, a):
     return (f'<details{" open" if i==0 else ""} style="background:#ffffff;border-radius:20px;padding:20px 26px"><summary style="cursor:pointer;font-size:18px;font-weight:800;display:flex;justify-content:space-between;gap:16px">{q}'
             f'<span class="pm" style="color:#c9a85c;font-size:22px;line-height:1">＋</span></summary><p style="margin-top:12px;font-size:15px;line-height:1.55;color:#4a5675">{a}</p></details>')
@@ -73,13 +73,13 @@ def convert(block, mobile):
         s = d.get('style', '')
         if 'url(/assets/img/54647cec' in s:
             if MODE == 'photo':
-                d['style'] = 'position:absolute;inset:0;background:url(/assets/img/passport-bg.jpg) center/cover no-repeat' + (';order:2' if mobile else '')
+                d['style'] = 'position:absolute;inset:0;background:url(/assets/img/passport-consul.jpg) ' + ('62% center/cover no-repeat;order:2' if mobile else 'center/cover no-repeat')
             else:
                 d['style'] = 'position:absolute;inset:0;background:radial-gradient(ellipse at 78% 48%,#8e2238 0%,#5c1426 46%,#2a0912 100%)'
         elif 'backdrop-filter' in s:
             if MODE == 'photo':
                 d['style'] = (('position:absolute;left:0;top:0;bottom:0;width:100%;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);background:linear-gradient(180deg,rgba(50,8,20,0.86) 0%,rgba(70,12,28,0.7) 60%,rgba(70,12,28,0.5) 100%);order:4') if mobile else
-                              'position:absolute;left:0;top:0;bottom:0;width:780px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);background:linear-gradient(90deg,rgba(50,8,20,0.82) 0%,rgba(70,12,28,0.66) 55%,rgba(90,16,34,0.3) 100%);-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent 100%);mask-image:linear-gradient(90deg,#000 62%,transparent 100%)')
+                              'position:absolute;left:0;top:0;bottom:0;width:600px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);background:linear-gradient(90deg,rgba(50,8,20,0.82) 0%,rgba(70,12,28,0.66) 55%,rgba(90,16,34,0.3) 100%);-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent 100%);mask-image:linear-gradient(90deg,#000 62%,transparent 100%)')
             else:
                 d['style'] = 'position:absolute;left:0;top:0;bottom:0;width:780px;background:linear-gradient(90deg,rgba(30,4,10,0.55) 0%,rgba(30,4,10,0.25) 60%,transparent 100%)'
         elif 'border-radius: 999px' in s and 'padding: 4px' in s:
@@ -98,6 +98,9 @@ def convert(block, mobile):
     for d in hero.find_all('div', recursive=False):
         if MODE == 'photo' and d.find('img') and 'box-shadow' in d.get('style', ''):
             im = d.find('img'); im['src'] = '/assets/img/passport-compare.jpg'; im['alt'] = 'Загранпаспорт на 5 лет и биометрический загранпаспорт на 10 лет'
+            if not mobile:
+                d.decompose()
+                hero.append(frag('<div style="position:absolute;right:40px;top:110px;width:300px;z-index:3;border:5px solid #c9a85c;border-radius:20px;overflow:hidden;box-shadow:0 18px 48px rgba(20,2,8,.55);background:#ffffff;transform:rotate(1.5deg)"><img src="/assets/img/passport-compare.jpg" alt="Загранпаспорт на 5 лет и биометрический загранпаспорт на 10 лет" style="display:block;width:100%;height:auto"></div>'))
             break
         if d.find('img') and 'box-shadow' in d.get('style', ''):
             wrap = frag('<div style="position:%s;%swidth:%s;height:%s;z-index:2;margin:%s;pointer-events:none;order:11"><style>.pp{background:none!important}.pp .gl{opacity:.6}%s</style>%s</div>' % (
@@ -112,10 +115,10 @@ def convert(block, mobile):
             p.decompose(); break
     h2 = intro.find('h2'); h2.string = 'Здесь Вы поймёте, как оформить загранпаспорт за границей и что подготовить'
     p = intro.find('p'); p.clear()
-    p.append(BeautifulSoup('Расскажем, как подать документы в консульство, чем отличается паспорт на 10 лет от паспорта на 5 лет и что чаще всего вызывает вопросы. Предлагаем начать с <a href="/checklists/" style="font-weight:800;color:#1b4388;text-decoration:underline;text-decoration-color:#c9a85c;text-decoration-thickness:2px;text-underline-offset:3px">бесплатного чек-листа</a>, а дальше выбрать удобный для Вас путь', 'html.parser'))
+    p.append(BeautifulSoup('Расскажем, как подать документы в консульство, чем отличается паспорт на 10 лет от паспорта на 5 лет и что чаще всего вызывает вопросы. Предлагаем начать с <a href="https://t.me/Consul3_bot?start=wait_passport_ru" style="font-weight:800;color:#1b4388;text-decoration:underline;text-decoration-color:#c9a85c;text-decoration-thickness:2px;text-underline-offset:3px">бесплатного навигатора</a>, а дальше выбрать удобный для Вас путь', 'html.parser'))
     for a in intro.find_all('a'):
-        if 'навигатор' in a.get_text().lower():
-            a['href'] = '/checklists/'; a.string = 'Открыть бесплатный чек-лист →'
+        if a.get_text().strip().startswith('Открыть') and 'навигатор' in a.get_text().lower():
+            a['href'] = 'https://t.me/Consul3_bot?start=wait_passport_ru'; a.string = 'Бесплатный навигатор: скоро →'
     # --- 2: шаги
     st = c[2]; setstyle(st, '#2f8f5b', '#1b4388')
     grid = st.find_all('div', recursive=False)[1]; grid.clear(); grid.append(frag(STEPS))
@@ -151,8 +154,9 @@ def convert(block, mobile):
         a['href'] = hr; a.find('h3').string = t; a.find('p').string = d
     for d in ar.find_all('div', recursive=False)[1].find_all('div', recursive=False):
         if 'Полное видео по визам' in d.get_text():
-            d.clear(); d['style'] = d['style'].replace('border-radius:24px', 'border:2px dashed #c9a85c;border-radius:24px')
-            d.append(frag('<span class="hand" style="font-size:24px;color:#8a6a24">видео</span><h3 style="font-size:19px;line-height:1.25;font-weight:800">Видео про загранпаспорт</h3><p style="font-size:14px;line-height:1.5;color:#4a5675">Большой разбор с образцами документов</p><div style="margin-top:auto;padding-top:6px"><span style="background:#5c1a28;color:#ffffff;padding:5px 14px;border-radius:999px;font-size:13px;font-weight:700">Скоро</span></div>'))
+            vs = d['style']
+            va = frag('<a href="https://youtube.com/shorts/daSUgWcltfk" target="_blank" rel="noopener" style="%s;text-decoration:none;color:inherit"><span class="hand" style="font-size:24px;color:#8a6a24">видео</span><h3 style="font-size:19px;line-height:1.25;font-weight:800">Видео про загранпаспорт</h3><p style="font-size:14px;line-height:1.5;color:#4a5675">Загранпаспорт просрочен, а Вы за границей? Что проверить до визита в консульство</p><div style="margin-top:auto;padding-top:6px"><span style="background:#10285c;color:#ffffff;padding:5px 14px;border-radius:999px;font-size:13px;font-weight:700">Смотреть</span></div></a>' % vs)
+            d.replace_with(va)
     # --- 6: FAQ
     fq = c[6]; fg = fq.find_all('div', recursive=False)[0]; fg.clear(); fg.append(frag(FAQ))
 
