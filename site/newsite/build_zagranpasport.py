@@ -102,7 +102,7 @@ def convert(block, mobile):
                 d.decompose()
                 SH = 'filter:drop-shadow(0 14px 22px rgba(15,2,6,.6))'
                 LBL = lambda big, small, al: ('<div style="text-align:%s"><div class="hand" style="font-size:46px;line-height:1;color:#e3c27a;text-shadow:0 2px 12px rgba(20,2,8,.7)">%s</div><div style="margin-top:4px;font-size:15px;font-weight:800;line-height:1.25;color:#ffffff;text-shadow:0 2px 10px rgba(20,2,8,.8)">%s</div></div>' % (al, big, small))
-                hero.append(frag('<div style="position:absolute;right:60px;top:100px;width:210px;z-index:3;display:flex;flex-direction:column;gap:12px">' + LBL('10 лет', 'Биометрический загранпаспорт', 'right') + '<img src="/assets/img/passport-10-cut.png" alt="Биометрический загранпаспорт на 10 лет" style="display:block;width:100%;height:auto;transform:rotate(2deg);' + SH + '"></div>'))
+                hero.append(frag('<div style="position:absolute;right:34px;top:100px;width:210px;z-index:3;display:flex;flex-direction:column;gap:12px">' + LBL('10 лет', 'Биометрический загранпаспорт', 'right') + '<img src="/assets/img/passport-10-cut.png" alt="Биометрический загранпаспорт на 10 лет" style="display:block;width:100%;height:auto;transform:rotate(5deg);' + SH + '"></div>'))
                 hero.append(frag('<div style="position:absolute;left:72px;bottom:44px;width:210px;z-index:3;display:flex;flex-direction:column;gap:12px">' + LBL('5 лет', 'Загранпаспорт старого образца', 'left') + '<img src="/assets/img/passport-5-cut.png" alt="Загранпаспорт старого образца на 5 лет" style="display:block;width:100%;height:auto;transform:rotate(-3deg);' + SH + '"></div>'))
             break
         if d.find('img') and 'box-shadow' in d.get('style', ''):
