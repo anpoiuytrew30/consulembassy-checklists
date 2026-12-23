@@ -76,7 +76,7 @@ function link(h,c,x){var e=el("a",c,x);e.href=h;return e;}
 function btn(x,fn,c){var b=el("button","btn"+(c?" "+c:""),x);b.type="button";b.onclick=fn;return b;}
 function nav(last){
  var r=el("p","cl-actions nv-nav");
- if(S.length>0&&!last)r.appendChild(btn("Назад",function(){S.pop();draw();},"nv-back"));
+ if(S.length>0)r.appendChild(btn("Назад",function(){S.pop();draw();},"nv-back"));
  if(last)r.appendChild(btn("Пройти заново",function(){S=[];draw();},"nv-back"));
  r.appendChild(link("/zagranpasport/","btn nv-home","На страницу загранпаспорта"));
  r.appendChild(link("https://t.me/Consul3_bot?start=consul","btn nv-tg","Написать консулу"));
