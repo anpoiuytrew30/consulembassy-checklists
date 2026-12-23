@@ -32,7 +32,7 @@ def tile(n, title, desc, bullets, left, btn, soon=False, free=False, hl=False):
 
 A = 'https://consulembassy.ru/anketa.html?service='
 STEPS = ''.join([
- tile(1, 'Навигатор', 'Ответьте на несколько вопросов, и мы подскажем, какой паспорт Вам нужен, куда подавать и какие документы собрать', [], '', ('', ''), soon=True),
+ tile(1, 'Навигатор', 'Ответьте на 4 вопроса, и мы определим Ваш случай и подскажем, какая маршрутная карта Вам подойдёт', ['Займёт меньше минуты', 'Без регистрации'], 'Бесплатно, онлайн', ('Пройти навигатор', '/navigator/zagranpasport/')),
  tile(2, 'Маршрутная карта', 'Пошаговый PDF с образцами: куда идти и что нести. Отдельные карты по возрастам', ['Пошаговый маршрут', 'Образцы и типичные ошибки'], '790 ₽, PDF', ('Выбрать карту', '/r/cards/')),
  tile(3, 'Заявление о выдаче загранпаспорта', 'Заполним заявление так, что к нему невозможно будет придраться', ['Заполнение занимает 5–10 минут', 'Документы готовы в течение суток', 'Срочно за 5 часов, цена в 2 раза выше'], '900 ₽, онлайн', ('Заполнить заявление', A + 'passport')),
  tile(4, 'Проверка готовности паспорта', 'Узнаем, на какой стадии готовности находится Ваш загранпаспорт', ['Запрос в уполномоченный орган', 'Результат в течение суток'], '450 ₽, онлайн', ('Проверить готовность', A + 'passport_status')),
@@ -100,7 +100,8 @@ def convert(block, mobile):
             im = d.find('img'); im['src'] = '/assets/img/passport-compare.jpg'; im['alt'] = 'Загранпаспорт на 5 лет и биометрический загранпаспорт на 10 лет'
             if not mobile:
                 d.decompose()
-                hero.append(frag('<div style="position:absolute;right:40px;top:110px;width:300px;z-index:3;border:5px solid #c9a85c;border-radius:20px;overflow:hidden;box-shadow:0 18px 48px rgba(20,2,8,.55);background:#ffffff;transform:rotate(1.5deg)"><img src="/assets/img/passport-compare.jpg" alt="Загранпаспорт на 5 лет и биометрический загранпаспорт на 10 лет" style="display:block;width:100%;height:auto"></div>'))
+                hero.append(frag('<div style="position:absolute;right:40px;top:110px;width:300px;z-index:3;border:5px solid #c9a85c;border-radius:20px;overflow:hidden;box-shadow:0 18px 48px rgba(20,2,8,.55);background:#ffffff;transform:rotate(2deg)"><img src="/assets/img/passport-10.jpg" alt="Биометрический загранпаспорт на 10 лет" style="display:block;width:100%;height:auto"></div>'))
+                hero.append(frag('<div style="position:absolute;left:72px;bottom:40px;width:190px;z-index:3;border:5px solid #c9a85c;border-radius:20px;overflow:hidden;box-shadow:0 18px 48px rgba(20,2,8,.55);background:#ffffff;transform:rotate(-3deg)"><img src="/assets/img/passport-5.jpg" alt="Загранпаспорт старого образца на 5 лет" style="display:block;width:100%;height:auto"></div>'))
             break
         if d.find('img') and 'box-shadow' in d.get('style', ''):
             wrap = frag('<div style="position:%s;%swidth:%s;height:%s;z-index:2;margin:%s;pointer-events:none;order:11"><style>.pp{background:none!important}.pp .gl{opacity:.6}%s</style>%s</div>' % (
@@ -115,10 +116,10 @@ def convert(block, mobile):
             p.decompose(); break
     h2 = intro.find('h2'); h2.string = 'Здесь Вы поймёте, как оформить загранпаспорт за границей и что подготовить'
     p = intro.find('p'); p.clear()
-    p.append(BeautifulSoup('Расскажем, как подать документы в консульство, чем отличается паспорт на 10 лет от паспорта на 5 лет и что чаще всего вызывает вопросы. Предлагаем начать с <a href="https://t.me/Consul3_bot?start=wait_passport_ru" style="font-weight:800;color:#1b4388;text-decoration:underline;text-decoration-color:#c9a85c;text-decoration-thickness:2px;text-underline-offset:3px">бесплатного навигатора</a>, а дальше выбрать удобный для Вас путь', 'html.parser'))
+    p.append(BeautifulSoup('Расскажем, как подать документы в консульство, чем отличается паспорт на 10 лет от паспорта на 5 лет и что чаще всего вызывает вопросы. Предлагаем начать с <a href="/navigator/zagranpasport/" style="font-weight:800;color:#1b4388;text-decoration:underline;text-decoration-color:#c9a85c;text-decoration-thickness:2px;text-underline-offset:3px">бесплатного навигатора</a>, а дальше выбрать удобный для Вас путь', 'html.parser'))
     for a in intro.find_all('a'):
         if a.get_text().strip().startswith('Открыть') and 'навигатор' in a.get_text().lower():
-            a['href'] = 'https://t.me/Consul3_bot?start=wait_passport_ru'; a.string = 'Бесплатный навигатор: скоро →'
+            a['href'] = '/navigator/zagranpasport/'; a.string = 'Открыть бесплатный навигатор →'
     # --- 2: шаги
     st = c[2]; setstyle(st, '#2f8f5b', '#1b4388')
     grid = st.find_all('div', recursive=False)[1]; grid.clear(); grid.append(frag(STEPS))
@@ -142,6 +143,9 @@ def convert(block, mobile):
     mg = mp.find_all('div', recursive=False)[1]; mg.clear(); mg.append(frag(CARDS))
     for im in mp.find_all('img'):
         im.decompose()
+    if not mobile:
+        mp['style'] = mp.get('style', '') + ';position:relative'
+        mp.append(frag('<div style="position:absolute;right:48px;top:28px;width:500px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px"><img src="/assets/img/passport-card-fan.png" alt="Маршрутная карта: загранпаспорт за границей, взрослый" style="display:block;width:100%;height:auto"><div style="display:flex;align-items:center;gap:14px"><span style="background:#3fcf7a;color:#0a3b20;padding:8px 18px;border-radius:999px;font-size:18px;font-weight:800">790 ₽, PDF, 17 стр.</span><span style="color:#ffffff;font-size:14px;line-height:1.35;max-width:230px">Весь путь до паспорта и все подводные камни в одном файле</span></div></div>'))
     for q in mp.find_all('p'):
         if 'Карты для всех типов виз' in q.get_text():
             q.clear(); q.append(BeautifulSoup('Маршрутные карты по визам в Россию собраны в разделе <a href="/r/cards/" style="font-weight:800;text-decoration:underline;color:#ffffff">«Все карты»</a>', 'html.parser'))
