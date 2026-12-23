@@ -5,6 +5,10 @@ import hashlib, os, sys, urllib.parse, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEST = os.environ.get("DEST", "/opt/consul111bot/data/cards/files")
 GH = os.environ.get("GH", "")
+if not GH and os.path.exists("/root/.gh_read"):
+    GH = open("/root/.gh_read").read().strip()
+if GH and not GH.isascii():
+    print("ТОКЕН ВВЕДЁН НЕВЕРНО (есть не латинские символы), вставьте настоящий токен"); sys.exit(0)
 if not GH:
     print("НЕТ ТОКЕНА GH"); sys.exit(0)
 os.makedirs(DEST, exist_ok=True)
