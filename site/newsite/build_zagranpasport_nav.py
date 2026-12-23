@@ -19,7 +19,7 @@ D = {
   {'t': 'Что у Вас случилось?', 'o': ['Срок действия истёк или скоро истечёт', 'Паспорт утрачен или украден', 'Паспорт испорчен',
                                        'Изменились фамилия или другие данные', 'Оформляю впервые']},
   {'t': 'Какой паспорт Вам нужен?', 'o': ['На 10 лет, с чипом (биометрический)', 'На 5 лет, старого образца', 'Пока не знаю']},
-  {'t': 'Когда Вам нужен паспорт?', 'o': ['Не спешу', 'В ближайший месяц', 'Поездка уже куплена']},
+  {'t': 'Когда Вам нужен паспорт?', 'o': ['Не спешу', 'Нужен как можно скорее']},
  ],
  'who': ['для взрослого (от 18 лет)', 'для ребёнка до 14 лет', 'для подростка 14–17 лет'],
  'why': ['срок действия истёк или скоро истечёт', 'паспорт утрачен или украден', 'паспорт испорчен',
@@ -98,11 +98,12 @@ function result(){
  var t=D.who[who];t=t.charAt(0).toUpperCase()+t.slice(1);
  rc.appendChild(el("b","zp-res__t","Загранпаспорт "+D.who[who]+": "+D.why[why]));
  var ch=el("div","zp-chips");ch.appendChild(el("span","zp-chip",D.typ[typ]));
- if(when>0)ch.appendChild(el("span","zp-chip",when===1?"Нужен в ближайший месяц":"Поездка уже куплена"));
+ if(when>0)ch.appendChild(el("span","zp-chip","Нужен как можно скорее"));
  rc.appendChild(ch);root.appendChild(rc);
  var hk=el("div","zp-hook");hk.appendChild(el("div","zp-hook__n",String(n)));
  var hb=el("div");hb.appendChild(el("b","","В Вашем случае есть "+n+" "+place(n)+", где чаще всего возвращают документы"));
- hb.appendChild(el("p","","Они разобраны в маршрутной карте. А если хотите быть уверены, мы проверим Ваши документы до подачи."));
+ var hp=el("p","");hp.appendChild(document.createTextNode("Они разобраны в "));hp.appendChild(link(who===0?CARD:WAIT,"",who===0?"маршрутной карте":"маршрутной карте (для Вашего случая она готовится)"));
+ hp.appendChild(document.createTextNode(". А чтобы быть уверенным, что всё сделано правильно, мы можем "));hp.appendChild(link(CHECK,"","проверить Ваши документы"));hp.appendChild(document.createTextNode(" до подачи."));hb.appendChild(hp);
  hk.appendChild(hb);root.appendChild(hk);
  if(typ===2)root.appendChild(el("p","zp-note","Какой паспорт у Вас или нужен, видно по обложке: у биометрического на обложке есть значок чипа. Подробности в карте."));
  var cd=el("div","zp-card"),cb=el("div");
@@ -116,7 +117,7 @@ function result(){
   cd.appendChild(cb);cd.appendChild(link(WAIT,"btn btn--gold","Сообщить, когда будет готова"));
  }
  root.appendChild(cd);
- if(when>0){root.appendChild(el("p","zp-urg",when===2?"Поездка уже куплена: не откладывайте подачу, оформление паспорта занимает время.":"Если сроки поджимают, не откладывайте подачу: оформление паспорта занимает время."));}
+ if(when>0){root.appendChild(el("p","zp-urg","Если паспорт нужен как можно скорее, не откладывайте подачу: оформление паспорта занимает время."));}
  var ck=el("div","zp-check"),cc=el("div");cc.appendChild(el("b","","Проверка документов на паспорт: 1 499 ₽ / 17 $"));
  var s2=el("span","","Проверим Ваш комплект до подачи и скажем, что исправить. ");s2.appendChild(el("em","","Срочная проверка у нас за 5 часов."));cc.appendChild(s2);
  ck.appendChild(cc);ck.appendChild(link(CHECK,"btn btn--gold","Проверить мои документы"));root.appendChild(ck);
