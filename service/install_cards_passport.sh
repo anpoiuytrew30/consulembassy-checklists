@@ -14,7 +14,7 @@ if [ -n "$GH" ]; then python3 $SVC/fetch_cards_files.py | tail -3; fi
 echo "TS=$TS"
 if [ ! -f "$PDF" ]; then echo "СТОП: нет файла $PDF. Сначала загрузите его (fetch_cards_files.py). Ничего не изменено."; else
   for L in en ar; do [ -f $FILES/zagranpasport-vzroslyj.$L.pdf ] && echo "есть $L" || echo "НЕТ $L"; done
-  echo "md5 файла: $(md5sum $PDF | cut -c1-32) (ожидается 3eba23e97f3df96340d85e7be737de75)"
+  echo "md5 файла: $(md5sum $PDF | cut -c1-32) "
   tar -czf /root/backups/cards-pass-$TS.tar.gz -C / opt/consul111bot/consulembassy/cards_catalog.json var/www/consulembassy/r var/www/consulembassy/cards && echo BACKUP_OK
   rm -rf /tmp/cardsp && mkdir -p /tmp/cardsp/out
   OUT=/tmp/cardsp/out python3 $R/site/build_site.py | tail -1
