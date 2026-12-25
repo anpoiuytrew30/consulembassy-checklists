@@ -90,7 +90,7 @@ def bot():
 def check():
     a, b = json.load(open(sys.argv[2], encoding='utf-8')), json.load(open(sys.argv[3], encoding='utf-8')); d = []
     def w(x, y, p=''):
-        if type(x) is not type(y) or isinstance(x, dict) and list(x) != list(y) or isinstance(x, list) and len(x) != len(y): bad.append('структура ' + p)
+        if type(x) is not type(y) or isinstance(x, dict) and set(x) != set(y) or isinstance(x, list) and len(x) != len(y): bad.append('структура %s %s' % (p, sorted(set(x) ^ set(y))[:6] if isinstance(x, dict) and isinstance(y, dict) else ''))
         elif isinstance(x, dict): [w(x[k], y[k], p + '.' + k) for k in x]
         elif isinstance(x, list): [w(i, j, p + '.' + str(n)) for n, (i, j) in enumerate(zip(x, y))]
         elif x != y: d.append(p); (isinstance(x, str) and re.search('анкет|form|استمار', x, re.I)) or bad.append('лишняя правка ' + p)

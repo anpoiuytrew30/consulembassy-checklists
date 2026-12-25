@@ -33,7 +33,7 @@ if [ $OK = 1 ]; then # форма и бот
     cp $W/b.json $OPT/site/flows.json; cp $W/b.json $SITE/flows.json; chmod a+r $SITE/flows.json
     docker restart consul111bot-bot-1 consul111bot-intake-1 >/dev/null; sleep 8; docker ps --format '{{.Names}} {{.Status}}' | grep consul111bot
     if docker exec consul111bot-bot-1 python3 -c "import consulembassy.services" && docker exec consul111bot-intake-1 python3 -c "import consulembassy.web_intake"; then docker commit consul111bot-bot-1 consul111bot-bot:latest >/dev/null && docker commit consul111bot-intake-1 consul111bot-intake:latest >/dev/null && echo BOT_OK; else echo "BOT_FAIL выполните откат"; fi
-  else tail -2 $W/ea $W/eb; echo "BOT_STOP бот и форма не изменены, сайт обновлён"; fi
+  else tail -n 2 $W/ea; tail -n 2 $W/eb; echo "BOT_STOP бот и форма не изменены, сайт обновлён"; fi
   echo "ОТКАТ: tar -xzf $BK/pf-site-$TS.tar.gz -C $(dirname $SITE) && tar -xzf $BK/pf-code-$TS.tar.gz -C $OPT && docker tag consul111bot-bot:backup-$TS consul111bot-bot:latest && docker tag consul111bot-intake:backup-$TS consul111bot-intake:latest && cd $OPT && docker compose up -d --force-recreate bot intake"
 fi
 rm -rf "$W"; echo PF_DONE
