@@ -157,6 +157,25 @@ def anketa():
 
 CSS = {'assets/pages.css': '\n/* audit-2612 */#ce-sticky{display:none!important}@media(max-width:900px){.buy{grid-template-columns:minmax(0,1fr)!important}.buy__vis{min-width:0;overflow:hidden}.buyvis{left:50%;margin-left:-220px}.buy .cl-box{min-width:0}}@media(max-width:480px){.buyvis{transform:scale(.68);height:290px;margin-bottom:-10px}}\n',
        'blog/new.css': '\n/* audit-2612 */#ce-sticky{display:none!important}\n', 'blog/list.css': '\n/* audit-2612 */#ce-sticky{display:none!important}\n'}
+SJ = ('assets/site.js', 'blog/site.js')
+def bar_off():
+    """Жёлтая плашка «запускаемся и тестируем оплату» убрана (решение Александра 26.12.2026)."""
+    a = "var K='ce_launch_bar_v1';"; ver = {}
+    for p in SJ:
+        if not os.path.exists(os.path.join(W, p)): stat['miss'].append(p); continue
+        s = rd(p)
+        if a + 'return;' in s: stat['already'] += 1
+        elif s.count(a) == 1: wr(p, s.replace(a, a + 'return;')); stat['done'] += 1
+        else: stat['miss'].append(p + ': плашка')
+        ver[p] = hashlib.md5(open(os.path.join(W, p), 'rb').read()).hexdigest()[:8]
+    n = 0
+    for f in pages(all_=True):
+        s = rd(f); t = s
+        for p, v in ver.items():
+            t = re.sub(r'(src="%s\?v=)[0-9a-zA-Z]+' % (re.escape('/assets/site.js') if p.startswith('assets') else re.escape('../site.js')), r'\g<1>' + v, t)
+        if t != s: wr(f, t); n += 1
+    print('BAR_OFF', ver, 'pages', n)
+
 def css():
     for p, add in CSS.items():
         if not os.path.exists(os.path.join(W, p)): stat['miss'].append(p); continue
@@ -239,7 +258,7 @@ def seo():
     print('SEO_OK pages', len(urls), 'changed', n, 'sitemap +%d' % k)
 if __name__ == '__main__':
     if not SEO_ONLY:
-        articles(); links(); site_texts(); anketa(); css(); capital_vy()
+        articles(); links(); site_texts(); anketa(); css(); bar_off(); capital_vy()
         q = os.path.join(W, 'blog/publish_post.py')
         if os.path.exists(q): os.chmod(q, 0o600)
     seo()

@@ -23,7 +23,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 /* Плашка «мы только запускаемся» (18.12.2026): внизу, закрывается крестиком, один раз */
 (function(){
 try{
-var K='ce_launch_bar_v1';
+var K='ce_launch_bar_v1';return;
 try{if(localStorage.getItem(K))return;}catch(e){}
 var lg=(document.documentElement.lang||'ru').slice(0,2);
 var T={
