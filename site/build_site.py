@@ -22,7 +22,8 @@ ORDER = ["viza-v-rossiyu", "pasport-dlya-vizy", "foto-na-vizu", "vizovaya-anketa
          "otkaz-v-vize", "turisticheskaya-viza", "turisticheskaya-viza-13-stran",
          "chastnaya-viza", "priglashenie", "viza-rodstvenniku", "delovaya-viza", "uchebnaya-viza",
          "rabochaya-viza", "gumanitarnaya-viza", "viza-rvp", "viza-ubezhishche",
-         "perenos-vizy", "kak-chitat-vizu", "konsulskiy-uchet"]
+         "perenos-vizy", "kak-chitat-vizu", "konsulskiy-uchet",
+         "zagranpasport-vzroslyj", "zagranpasport-deti-do14", "zagranpasport-deti-14-18"]
 BOT_LIB = "https://t.me/Consul3_bot"
 SIT_URL = SITE + "/anketa.html?service=situation_check&utm_source=checklist&utm_medium=button&lang=%s"
 BOT_MAIN = "https://t.me/Consul111bot"
@@ -278,6 +279,8 @@ def page_new(lang, title, desc, canon_path, alt_tags, langbar, h1, lede, body, b
 
 CARD_LIVE = {s: s for s in ("turisticheskaya-viza", "turisticheskaya-viza-13-stran", "viza-rodstvenniku", "chastnaya-viza", "delovaya-viza",
              "rabochaya-viza", "uchebnaya-viza", "gumanitarnaya-viza", "perenos-vizy", "obrazcy-dokumentov")}
+PASSPORT_SLUGS = ("zagranpasport-vzroslyj", "zagranpasport-deti-do14", "zagranpasport-deti-14-18")
+CARD_LIVE.update({s: s for s in PASSPORT_SLUGS})
 CARD_LIVE.update({"vizovaya-anketa": "obrazcy-dokumentov", "pasport-dlya-vizy": "obrazcy-dokumentov", "foto-na-vizu": "obrazcy-dokumentov",
                   "kak-chitat-vizu": "obrazcy-dokumentov", "viza-v-rossiyu": "cards", "otkaz-v-vize": "cards"})
 
@@ -374,8 +377,9 @@ def main():
         for e in items:
             s = e["slug"]
             write(CH + base(lang)[len("/checklists"):] + s + "/index.html", build_topic(lang, e)); n += 1
-            write(OUT + rpref + s + "/index.html",
-                  redirect_page(lang, base(lang) + s + "/" + utm(lang, s), s)); n += 1
+            if s not in PASSPORT_SLUGS:  # /r/<слаг> паспортных тем ведёт на платную карту (build_cards), не на чек-лист
+                write(OUT + rpref + s + "/index.html",
+                      redirect_page(lang, base(lang) + s + "/" + utm(lang, s), s)); n += 1
     os.makedirs(CH + "/pdf", exist_ok=True)
     for f in os.listdir(ROOT + "/pdf"):
         if f.endswith(".pdf"):
