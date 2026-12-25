@@ -44,7 +44,11 @@ for _ul, _un in %s.items():
         for _uk, _uv in list(_ud.get(_ul, {}).items()):
             if "urgent" in _uk and isinstance(_uv, str) and len(_uv) > 60 and _un not in _uv and any(_x in _uv for _x in ("5 час", "5 hours", "5 \\u0633\\u0627\\u0639")):
                 _ud[_ul][_uk] = _uv.rstrip() + " " + _un
-''' % json.dumps(NOTE)
+    _ut = %s[_ul]
+    for _uk, _uv in list(COMMON.get(_ul, {}).items()):  # общий вопрос о сроке подготовки у всех услуг
+        if isinstance(_uv, str) and _ut in _uv and _un not in _uv:
+            COMMON[_ul][_uk] = _uv.replace(_ut, _ut + " " + _un, 1)
+''' % (json.dumps(NOTE), json.dumps(TAIL))
 rd = lambda p: open(p, encoding='utf-8').read()
 def wr(p, s):
     m = os.stat(p).st_mode & 0o777; open(p + '.tmp-rn', 'w', encoding='utf-8').write(s); os.chmod(p + '.tmp-rn', m); os.replace(p + '.tmp-rn', p)
@@ -112,7 +116,7 @@ def bot():
             if r == 'i18n.py':
                 for a, b in (('Заполнить анкету', 'Заполнить заявление'), ('Fill in the form', 'Fill in the application'), ('املأ الاستمارة', 'املأ الطلب')):
                     for x, y in ((a, b), (esc(a), esc(b))): t = re.sub(r'(card\.passport\.link"\]?\s*[:=]\s*")' + re.escape(x) + '"', lambda m: m.group(1) + y + '"', t)
-            if r.startswith('services/') and f.endswith('.py') and 'speed_choice' in t: t = notes(t)
+            if r != 'i18n.py' and f.endswith('.py'): t = notes(t)
             if r == 'i18n.py' and 'urgent-note-v1' not in t: t = t.rstrip() + BLOCK
             if t != s:
                 if f.endswith('.py'): compile(t, p, 'exec')
