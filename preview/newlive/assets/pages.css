@@ -266,3 +266,4 @@ body:has(.np__globe) .np__globe{top:62px!important}
 .cl-item:has(.cl-badge--price){background:linear-gradient(135deg,#163670,#1b4388)!important;border-color:#163670!important}
 
 @media(min-width:821px){body:has(.np__globe) .np__lede{max-width:590px!important}body:has(.np__globe) .np__cta{inset-inline-end:226px!important}}
+/* audit-2612 */#ce-sticky{display:none!important}@media(max-width:900px){.buy{grid-template-columns:minmax(0,1fr)!important}.buy__vis{min-width:0;overflow:hidden}.buyvis{left:50%;margin-left:-220px}.buy .cl-box{min-width:0}}@media(max-width:480px){.buyvis{transform:scale(.68);height:290px;margin-bottom:-10px}}

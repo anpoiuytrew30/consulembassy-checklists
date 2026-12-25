@@ -54,3 +54,4 @@ a.help.help--g .help__b{background:#c9a85c;color:#10285c;border:2px solid #8a6a2
 
 .chip{opacity:.88}.chip.on{opacity:1}
 .help,.help--g{background:#1b4388!important;color:#fff!important;box-shadow:0 10px 26px rgba(27,67,136,.3)!important}.help *{color:#fff!important}.help__b{background:#fff!important;color:#0f4a4a!important;border:2px solid #fff!important;box-shadow:none!important}
+/* audit-2612 */#ce-sticky{display:none!important}

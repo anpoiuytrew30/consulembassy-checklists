@@ -323,6 +323,26 @@ def build_catalog(lang, items):
     return page(lang, t["cat_title"], t["cat_meta"], base(lang), alts, t["cat_h1"], t["cat_lede"], body)
 
 
+PCAT = {"ru": ("Чек-листы на загранпаспорт за границей", "Выберите возраст, распечатайте лист и пройдите по пунктам до визита в консульство. Бесплатно, без регистрации.", "Все чек-листы, включая визы"),
+        "en": ("Russian passport abroad: checklists", "Choose the age, print the sheet and go through it before visiting the consulate. Free, no registration.", "All checklists, including visas"),
+        "ar": ("قوائم التحقق لجواز السفر الروسي في الخارج", "اختاروا العمر واطبعوا القائمة وراجعوها قبل زيارة القنصلية. مجاناً ودون تسجيل.", "كل قوائم التحقق، بما فيها التأشيرات")}
+
+
+def build_passport_catalog(lang, items):
+    """/checklists/zagranpasport/: только паспортные чек-листы (решение Александра 26.12.2026)."""
+    t = T[lang]; h, lede, allb = PCAT[lang]; rows = []
+    by = {e["slug"]: e for e in items}
+    for slug in PASSPORT_SLUGS:
+        href = "/r/%s%s/?utm_source=checklist&utm_medium=catalog&utm_campaign=%s&utm_content=%s" % ("" if lang == "ru" else lang + "/", slug, slug, lang)
+        rows.append('<li class="cl-item"><a class="cl-name" href="%s%s/">%s</a><span class="cl-badges"><span class="cl-badge cl-badge--ok cl-pdf">PDF</span>'
+                    '<a class="cl-badge cl-badge--ok" href="%s">%s</a></span></li>' % (base(lang), slug, E(cap(by[slug]["title"][lang])), E(href), E(t["card_ready"])))
+    body = '        <ul class="cl-list">\n          %s\n        </ul>\n' % "\n          ".join(rows)
+    body += ('        <div class="cta cta--check"><div class="cta__t"><b>%s</b><span>%s</span></div><div class="cta__b"><a class="btn btn--gold" href="/proverka-pasporta/%s?utm_source=checklist&utm_medium=catalog&utm_campaign=zagranpasport">%s</a></div></div>\n'
+             % (E(PASS_CHECK[lang]), E(t["check_text"]), "" if lang == "ru" else lang + "/", E(ORDERB[lang])))
+    body += '        <div class="cl-actions"><a class="btn btn--tg" href="%s">%s</a></div>\n' % (base(lang), E(allb))
+    return page(lang, h, h + ". " + lede, base(lang) + "zagranpasport/", {l: base(l) + "zagranpasport/" for l in LANGS}, h, lede, body)
+
+
 def build_topic(lang, e):
     t = T[lang]
     slug = e["slug"]
@@ -385,6 +405,7 @@ def main():
     n = 0
     for lang in LANGS:
         write(CH + base(lang)[len("/checklists"):] + "index.html", build_catalog(lang, items)); n += 1
+        write(CH + base(lang)[len("/checklists"):] + "zagranpasport/index.html", build_passport_catalog(lang, items)); n += 1
         rpref = "/r/" if lang == "ru" else "/r/%s/" % lang
         write(OUT + rpref + "cards/index.html",
               redirect_page(lang, base(lang) + utm(lang, "cards") + "#cards", "cards")); n += 1

@@ -32,7 +32,7 @@ P = {
          "Срочная проверка: в течение <strong>5 часов</strong>, стоимость вдвое выше. Срочные заявки принимаются с понедельника по пятницу с 8:00 до 22:00 по московскому времени."],
   note_h="Важно",
   note="Проверка носит информационный характер. Решение о выдаче визы, паспорта или другого документа принимает консульское учреждение, исполнитель его не гарантирует. Условия оказания услуги — в <a href=\"/offer.html\">оферте</a>.",
-  cta="Заказать проверку", free="Сначала посмотрите бесплатные чек-листы", free_url="/checklists/"),
+  cta="Заказать проверку", free="Сначала посмотрите бесплатные чек-листы", free_url="/checklists/zagranpasport/"),
  "en": dict(
   title="Review of your documents for a foreign passport: a written check before you visit the consulate — Konsul-Bot",
   desc="A written review of your documents for a Russian foreign passport before you visit the consulate: what is correct, what is missing and what to do first. 17 USD, answer within a day, urgent in 5 hours.",
@@ -57,7 +57,7 @@ P = {
          "Urgent review: within <strong>5 hours</strong>, at double the price. Urgent requests are accepted Monday to Friday, 8:00 to 22:00 Moscow time."],
   note_h="Important",
   note="The review is for information only. The decision on a visa, passport or other document is made by the consular office, and the service provider does not guarantee it. The terms of the service are in the <a href=\"/offer-en.html\">offer</a>.",
-  cta="Order a review", free="First look at the free checklists", free_url="/checklists/en/"),
+  cta="Order a review", free="First look at the free checklists", free_url="/checklists/en/zagranpasport/"),
  "ar": dict(
   title="مراجعة مستنداتكم لجواز السفر: فحص مكتوب قبل زيارة القنصلية — بوت القنصلية",
   desc="مراجعة مكتوبة لمستنداتكم لجواز السفر الروسي قبل زيارة القنصلية: ما هو صحيح، وما الناقص، وماذا تفعلون قبل التقديم. 17 دولارًا، الجواب خلال يوم، وبشكل عاجل خلال 5 ساعات.",
@@ -82,7 +82,7 @@ P = {
          "المراجعة العاجلة: خلال <strong>5 ساعات</strong> وبضعف السعر. تُقبل الطلبات العاجلة من الاثنين إلى الجمعة من الساعة 8:00 إلى 22:00 بتوقيت موسكو."],
   note_h="مهم",
   note="المراجعة ذات طابع إعلامي. قرار منح التأشيرة أو الجواز أو أي وثيقة أخرى تتخذه المؤسسة القنصلية، ولا يضمنه مقدّم الخدمة. شروط الخدمة في <a href=\"/offer.html\">العرض العام</a>.",
-  cta="اطلبوا المراجعة", free="ابدؤوا بقوائم التحقق المجانية", free_url="/checklists/ar/"),
+  cta="اطلبوا المراجعة", free="ابدؤوا بقوائم التحقق المجانية", free_url="/checklists/ar/zagranpasport/"),
 }
 
 
