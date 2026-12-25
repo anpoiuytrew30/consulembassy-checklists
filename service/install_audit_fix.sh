@@ -13,6 +13,7 @@ fi
 put() { # $1 = куда
   for d in $DIRS; do mkdir -p $1/$d && cp -r $N/$d/. $1/$d/; done
   mkdir -p $1/assets/img && cp $N/assets/img/*zagranpasport* $N/assets/img/og-default.jpg $1/assets/img/
+  python3 -I $R/service/patch_passport_links.py $1
   python3 -I $R/service/audit_fix.py $1
 }
 if [ $OK = 1 ]; then
@@ -44,7 +45,7 @@ if [ $OK = 1 ]; then
   cp $R/service/posts/np/src/pasport510.*.md $NP/src/; chmod +x $NP/run_np.sh
   chmod -R a+rX $SITE/checklists $SITE/r $SITE/cards $SITE/proverka-pasporta $SITE/status-pasporta $SITE/assets $SITE/blog $SITE/sitemap.xml
   [ -f $SITE/blog/publish_post.py ] && chmod 600 $SITE/blog/publish_post.py
-  grep -E '^(FIX|MISS|AUDIT_FIX)' $C.live.log
+  grep -E '^(FIX|MISS|AUDIT_FIX|LINKS_)' $C.live.log
   grep -q 'двух паспортов\|обоих паспортов' $NP/src/pasport510.ru.md && echo "ARTICLE_29_OK"
   crontab -l 2>/dev/null | grep -c run_np.sh | sed 's/^/CRON_STATEY /'
   grep -q '^AUDIT_FIX_' $C.live.log && ! grep -q Traceback $C.live.log && echo "INSTALL_OK" || echo "INSTALL_FAIL выполните откат"
