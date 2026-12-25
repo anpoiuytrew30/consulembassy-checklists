@@ -74,8 +74,43 @@ def add_metrika():
         open(p, 'w', encoding='utf-8').write(t.replace('</body>', snip + '</body>')); print('METRIKA_OK', rel)
 
 
+# шаг 5 «Проверка документов на паспорт»: новая услуга, 1 499 ₽ (решение Александра 26.12.2026)
+STEP5 = re.compile(r'<a href="https://consulembassy\.ru/anketa\.html\?service=situation_check".*?</a>', re.S)
+STEP5_TXT = {
+    'index.html': ('Проверка документов на паспорт', '450 ₽, онлайн', '1&nbsp;499&nbsp;₽, онлайн'),
+    'en/index.html': ('Passport document check', '450 RUB / $5, online', '1,499 RUB / $17, online'),
+    'ar/index.html': ('فحص مستندات جواز السفر', '450 ₽ / 5 $، عبر الإنترنت', '1499 ₽ / 17 $، عبر الإنترنت'),
+}
+
+
+def patch_step5(rel):
+    global fails
+    p = os.path.join(WEB, rel)
+    if not os.path.exists(p):
+        return
+    t = open(p, encoding='utf-8').read()
+    title, old, price = STEP5_TXT[rel]
+    done = []
+
+    def fix(m):
+        block = m.group(0)
+        if title not in block or block.count(old) != 1:
+            return block
+        done.append(1)
+        return block.replace('service=situation_check', 'service=passport_check').replace(old, price)
+
+    new = STEP5.sub(fix, t)
+    if len(done) == 2:
+        open(p, 'w', encoding='utf-8').write(new); print('PRICE_OK', rel, '1499')
+    elif not done and 'service=passport_check' in t:
+        print('PRICE_ALREADY', rel)
+    else:
+        print('PRICE_FAIL', rel, 'blocks', len(done)); fails += 1
+
+
 for rel in ('index.html', 'en/index.html', 'ar/index.html'):
     patch_home(rel)
+    patch_step5(rel)
 patch_menu('visa/index.html')
 if '--metrika' in sys.argv:
     add_metrika()
