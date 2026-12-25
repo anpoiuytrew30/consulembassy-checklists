@@ -1,6 +1,6 @@
 #!/bin/bash
 # Подготовка отложенного выпуска статьи «до 14»: файлы на сервер, самопроверка, задание cron. Сама статья НЕ публикуется.
-# Без set -e и exit.
+# Без команд остановки сессии.
 echo "START_SCHEDULE"
 D=/root/posts/do14
 SLUG=zagranpasport-rebenku-do-14-za-granitsej
@@ -10,7 +10,7 @@ mkdir -p $D
 cp /root/cl/service/posts/do14/article.txt /root/cl/service/posts/do14/patch_links.py /root/cl/service/posts/do14/run_post.sh $D/ && echo "FILES_OK"
 chmod +x $D/run_post.sh
 cp /root/cl/service/posts/do14/$SLUG.jpg /var/www/consulembassy/images/blog/$SLUG.jpg && chmod a+r /var/www/consulembassy/images/blog/$SLUG.jpg && echo "COVER_OK"
-echo "md5 cover: $(md5sum /var/www/consulembassy/images/blog/$SLUG.jpg | cut -c1-8) (ожидается см. сообщение)"
+echo "md5 cover: $(md5sum /var/www/consulembassy/images/blog/$SLUG.jpg | cut -c1-8) (ожидается bcd341a3)"
 python3 -c "import ast;ast.parse(open('$D/patch_links.py').read())" && echo "SYNTAX_OK"
 python3 $D/patch_links.py --selftest | tail -1
 bash -n $D/run_post.sh && echo "RUN_SYNTAX_OK"
