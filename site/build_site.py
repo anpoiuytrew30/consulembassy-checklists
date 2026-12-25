@@ -124,6 +124,9 @@ def rewrite(text, lang="ru"):
 
 
 def write(path, text):
+    # Живой сайт оформлен заново (site/newsite): старый генератор не должен писать туда напрямую (урок 25.12.2026)
+    if not PRE and os.path.realpath(path).startswith("/var/www/consulembassy"):
+        raise SystemExit("СТОП: этот генератор не пишет на живой сайт, он вернёт старое оформление")
     if PRE:
         import re
         m = re.search(r'<html lang="(ru|en|ar)"', text)
@@ -305,7 +308,12 @@ def build_catalog(lang, items):
             '<li class="cl-item"><a class="cl-name" href="%s%s/">%s</a>'
             '<span class="cl-badges"><span class="cl-badge cl-badge--ok cl-pdf">PDF</span>%s</span></li>'
             % (base(lang), slug, E(cap(e["title"][lang])), badge))
-    body = '        <ul class="cl-list" id="cards">\n          %s\n        </ul>\n' % "\n          ".join(rows)
+    groups = (("cl-visa", {"ru": "Визы в Россию", "en": "Visas to Russia", "ar": "التأشيرات إلى روسيا"}[lang],
+               [r for r, e in zip(rows, items) if e["slug"] not in PASSPORT_SLUGS], ' id="cards"'),
+              ("cl-passport", {"ru": "Загранпаспорт", "en": "Foreign passport", "ar": "جواز السفر الخارجي"}[lang],
+               [r for r, e in zip(rows, items) if e["slug"] in PASSPORT_SLUGS], ""))
+    body = "".join('        <h2 id="%s">%s</h2>\n        <ul class="cl-list"%s>\n          %s\n        </ul>\n'
+                   % (gid, E(head), extra, "\n          ".join(rs)) for gid, head, rs, extra in groups if rs)
     body += ('        <div class="cl-actions"><a class="btn btn--tg" href="%s?start=catalog_%s">%s</a>'
              '<a class="btn btn--tg" href="%s">%s</a></div>\n' % (BOT_LIB, lang, E(t["bot_open"]), CHANNEL, E(t["sub"])))
     alts = {l: base(l) for l in LANGS}
