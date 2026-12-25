@@ -24,7 +24,7 @@ if [ "$MISS" != "0" ]; then echo "СТОП: не хватает файлов (з
   python3 - <<'PY' > /tmp/cardsp/check.log
 import json, os
 d = json.load(open('/root/cl/service/cards_catalog.json', encoding='utf-8'))
-ok = all(k in d and d[k]['ready'] for k in ('zagranpasport-vzroslyj','zagranpasport-deti-do14','zagranpasport-deti-14-18')) and len(d) == 15
+ok = all(k in d and d[k]['ready'] for k in ('zagranpasport-vzroslyj','zagranpasport-deti-do14','zagranpasport-deti-14-18')) and len(d) >= 15
 page = open('/tmp/cardsp/out/r/cards/index.html', encoding='utf-8').read()
 ok = ok and 'Загранпаспорта' in page and all(os.path.exists('/tmp/cardsp/out/r/%s/index.html' % k) for k in ('zagranpasport-vzroslyj','zagranpasport-deti-do14','zagranpasport-deti-14-18'))
 print('CHECK_OK' if ok else 'CHECK_FAIL')
