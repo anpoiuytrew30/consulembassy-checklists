@@ -147,6 +147,11 @@ def convert(block, mobile):
         if a_.get_text().strip().startswith('Все карты'): a_['href'] = '/r/cards/#cards-passport'
     for im in mp.find_all('img'):
         im.decompose()
+    if mobile:
+        for d in mp.find_all('div'):
+            if 'position:relative;height:235px' in d.get('style', ''):
+                d['style'] = 'min-width:0;width:100%;max-width:440px;align-self:center'
+                d.clear(); d.append(frag('<img src="/assets/img/passport-card-fan.png" alt="Маршрутная карта: загранпаспорт за границей, взрослый" style="display:block;width:100%;height:auto">'))
     if not mobile:
         mp['style'] = mp.get('style', '') + ';position:relative'
         mp.append(frag('<div style="position:absolute;right:48px;top:28px;width:500px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px"><img src="/assets/img/passport-card-fan.png" alt="Маршрутная карта: загранпаспорт за границей, взрослый" style="display:block;width:100%;height:auto"><div style="display:flex;align-items:center;gap:14px"><span style="background:#3fcf7a;color:#0a3b20;padding:8px 18px;border-radius:999px;font-size:18px;font-weight:800">790 ₽, PDF, 17 стр.</span><span style="color:#ffffff;font-size:14px;line-height:1.35;max-width:230px">Весь путь до паспорта и все подводные камни в одном файле</span></div></div>'))
@@ -171,6 +176,11 @@ def convert(block, mobile):
 soup = BeautifulSoup(html, 'html.parser')
 for cls, mob in (('dsk', False), ('mob', True)):
     convert(soup.find('div', class_=cls), mob)
+# на телефоне длинная кнопка в шапке закрывала переключатель языка
+for a_ in soup.find('div', class_='mob').find_all('a'):
+    if 'box-shadow' in a_.get('style', '') and 'Написать команде консула' in a_.get_text():
+        a_['aria-label'] = 'Написать команде консула'; a_.string = '✍️ Написать'
+        break
 out = str(soup)
 out = out.replace('Виза в Россию: путь по шагам | Консул-бот', 'Загранпаспорт за границей: путь по шагам | Консул-бот')
 out = out.replace('/en/visa/', '/en/').replace('/ar/visa/', '/ar/')
