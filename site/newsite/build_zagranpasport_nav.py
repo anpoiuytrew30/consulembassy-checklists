@@ -5,9 +5,10 @@ import sys, os, re, json
 root = sys.argv[1] if len(sys.argv) > 1 else 'preview/newlive'
 s = open(os.path.join(root, 'navigator/index.html'), encoding='utf-8').read()
 
-CARD = 'https://consulembassy.ru/r/zagranpasport-vzroslyj/'
+CARD = ['https://consulembassy.ru/r/zagranpasport-vzroslyj/', 'https://consulembassy.ru/r/zagranpasport-deti-do14/', 'https://consulembassy.ru/r/zagranpasport-deti-14-18/']
+CNAME = ['Загранпаспорт за границей, взрослый (от 18 лет)', 'Загранпаспорт за границей, ребёнок до 14 лет', 'Загранпаспорт за границей, подростки от 14 до 17 лет включительно']
+CPAGES = [17, 24, 24]
 CHECK = 'https://consulembassy.ru/proverka-pasporta/'
-WAIT = 'https://t.me/Consul3_bot?start=wait_passport_ru'
 
 # N мест, где чаще всего возвращают документы: [срок, утрачен, испорчен, данные, впервые] x [10 лет, 5 лет, не знаю]
 # Черновые значения для проверки Александром.
@@ -69,7 +70,7 @@ style = '''<style>
 script = '''<script>
 (function(){
 var D=%s;
-var CARD=%s,CHECK=%s,WAIT=%s;
+var CARD=%s,CHECK=%s,CNAME=%s,CPAGES=%s;
 var root=document.getElementById("nv"),S=[];
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
 function link(h,c,x){var e=el("a",c,x);e.href=h;return e;}
@@ -102,20 +103,14 @@ function result(){
  rc.appendChild(ch);root.appendChild(rc);
  var hk=el("div","zp-hook");hk.appendChild(el("div","zp-hook__n",String(n)));
  var hb=el("div");hb.appendChild(el("b","","В Вашем случае есть "+n+" "+place(n)+", где чаще всего возвращают документы"));
- var hp=el("p","");hp.appendChild(document.createTextNode("Они разобраны в "));hp.appendChild(link(who===0?CARD:WAIT,"",who===0?"маршрутной карте":"маршрутной карте (для Вашего случая она готовится)"));
+ var hp=el("p","");hp.appendChild(document.createTextNode("Они разобраны в "));hp.appendChild(link(CARD[who],"","маршрутной карте"));
  hp.appendChild(document.createTextNode(". А чтобы быть уверенным, что всё сделано правильно, мы можем "));hp.appendChild(link(CHECK,"","проверить Ваши документы"));hp.appendChild(document.createTextNode(" до подачи."));hb.appendChild(hp);
  hk.appendChild(hb);root.appendChild(hk);
  if(typ===2)root.appendChild(el("p","zp-note","Какой паспорт у Вас или нужен, видно по обложке: у биометрического на обложке есть значок чипа. Подробности в карте."));
  var cd=el("div","zp-card"),cb=el("div");
- if(who===0){
-  cb.appendChild(el("b","","Маршрутная карта «Загранпаспорт за границей, взрослый (от 18 лет)»"));
-  var sp=el("span","","Весь путь до паспорта и все подводные камни в одном файле. PDF, 17 стр.");sp.appendChild(el("span","zp-price","790 ₽"));cb.appendChild(sp);
-  cd.appendChild(cb);cd.appendChild(link(CARD,"btn btn--gold","Открыть карту"));
- }else{
-  cb.appendChild(el("b","","Маршрутная карта для этого случая готовится"));
-  cb.appendChild(el("span","","Оставьте контакт, и мы сообщим, когда она будет готова. Проверка документов доступна уже сейчас."));
-  cd.appendChild(cb);cd.appendChild(link(WAIT,"btn btn--gold","Сообщить, когда будет готова"));
- }
+ cb.appendChild(el("b","","Маршрутная карта «"+CNAME[who]+"»"));
+ var sp=el("span","","Весь путь до паспорта и все подводные камни в одном файле. PDF, "+CPAGES[who]+" стр.");sp.appendChild(el("span","zp-price","790 ₽"));cb.appendChild(sp);
+ cd.appendChild(cb);cd.appendChild(link(CARD[who],"btn btn--gold","Открыть карту"));
  root.appendChild(cd);
  if(when>0){root.appendChild(el("p","zp-urg","Если паспорт нужен как можно скорее, не откладывайте подачу: оформление паспорта занимает время."));}
  var ck=el("div","zp-check"),cc=el("div");cc.appendChild(el("b","","Проверка документов на паспорт: 1 499 ₽ / 17 $"));
@@ -126,7 +121,7 @@ function result(){
 function draw(){root.textContent="";if(S.length<4)ask();else result();try{root.scrollIntoView({behavior:"smooth",block:"start"});}catch(e){}}
 draw();
 })();
-</script>''' % (json.dumps(D, ensure_ascii=False), json.dumps(CARD), json.dumps(CHECK), json.dumps(WAIT))
+</script>''' % (json.dumps(D, ensure_ascii=False), json.dumps(CARD), json.dumps(CHECK), json.dumps(CNAME, ensure_ascii=False), json.dumps(CPAGES))
 
 page = '''<!DOCTYPE html>
 <html lang="ru" dir="ltr">

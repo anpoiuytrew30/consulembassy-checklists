@@ -58,7 +58,7 @@
         <script>
 (function(){
 var D={"q": [{"t": "Для кого оформляется загранпаспорт?", "o": ["Для меня (18 лет и старше)", "Для ребёнка до 14 лет", "Для подростка 14–17 лет"]}, {"t": "Что у Вас случилось?", "o": ["Срок действия истёк или скоро истечёт", "Паспорт утрачен или украден", "Паспорт испорчен", "Изменились фамилия или другие данные", "Оформляю впервые"]}, {"t": "Какой паспорт Вам нужен?", "o": ["На 10 лет, с чипом (биометрический)", "На 5 лет, старого образца", "Пока не знаю"]}, {"t": "Когда Вам нужен паспорт?", "o": ["Не спешу", "Нужен как можно скорее"]}], "who": ["для взрослого (от 18 лет)", "для ребёнка до 14 лет", "для подростка 14–17 лет"], "why": ["срок действия истёк или скоро истечёт", "паспорт утрачен или украден", "паспорт испорчен", "изменились фамилия или другие данные", "оформление впервые"], "typ": ["На 10 лет, с чипом", "На 5 лет, старого образца", "Тип паспорта уточним по карте"], "ntab": [[2, 2, 2], [3, 3, 3], [2, 1, 2], [3, 2, 3], [2, 1, 2]]};
-var CARD="https://consulembassy.ru/r/zagranpasport-vzroslyj/",CHECK="https://consulembassy.ru/proverka-pasporta/",WAIT="https://t.me/Consul3_bot?start=wait_passport_ru";
+var CARD=["https://consulembassy.ru/r/zagranpasport-vzroslyj/", "https://consulembassy.ru/r/zagranpasport-deti-do14/", "https://consulembassy.ru/r/zagranpasport-deti-14-18/"],CHECK="https://consulembassy.ru/proverka-pasporta/",CNAME=["Загранпаспорт за границей, взрослый (от 18 лет)", "Загранпаспорт за границей, ребёнок до 14 лет", "Загранпаспорт за границей, подростки от 14 до 17 лет включительно"],CPAGES=[17, 24, 24];
 var root=document.getElementById("nv"),S=[];
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
 function link(h,c,x){var e=el("a",c,x);e.href=h;return e;}
@@ -91,20 +91,14 @@ function result(){
  rc.appendChild(ch);root.appendChild(rc);
  var hk=el("div","zp-hook");hk.appendChild(el("div","zp-hook__n",String(n)));
  var hb=el("div");hb.appendChild(el("b","","В Вашем случае есть "+n+" "+place(n)+", где чаще всего возвращают документы"));
- var hp=el("p","");hp.appendChild(document.createTextNode("Они разобраны в "));hp.appendChild(link(who===0?CARD:WAIT,"",who===0?"маршрутной карте":"маршрутной карте (для Вашего случая она готовится)"));
+ var hp=el("p","");hp.appendChild(document.createTextNode("Они разобраны в "));hp.appendChild(link(CARD[who],"","маршрутной карте"));
  hp.appendChild(document.createTextNode(". А чтобы быть уверенным, что всё сделано правильно, мы можем "));hp.appendChild(link(CHECK,"","проверить Ваши документы"));hp.appendChild(document.createTextNode(" до подачи."));hb.appendChild(hp);
  hk.appendChild(hb);root.appendChild(hk);
  if(typ===2)root.appendChild(el("p","zp-note","Какой паспорт у Вас или нужен, видно по обложке: у биометрического на обложке есть значок чипа. Подробности в карте."));
  var cd=el("div","zp-card"),cb=el("div");
- if(who===0){
-  cb.appendChild(el("b","","Маршрутная карта «Загранпаспорт за границей, взрослый (от 18 лет)»"));
-  var sp=el("span","","Весь путь до паспорта и все подводные камни в одном файле. PDF, 17 стр.");sp.appendChild(el("span","zp-price","790 ₽"));cb.appendChild(sp);
-  cd.appendChild(cb);cd.appendChild(link(CARD,"btn btn--gold","Открыть карту"));
- }else{
-  cb.appendChild(el("b","","Маршрутная карта для этого случая готовится"));
-  cb.appendChild(el("span","","Оставьте контакт, и мы сообщим, когда она будет готова. Проверка документов доступна уже сейчас."));
-  cd.appendChild(cb);cd.appendChild(link(WAIT,"btn btn--gold","Сообщить, когда будет готова"));
- }
+ cb.appendChild(el("b","","Маршрутная карта «"+CNAME[who]+"»"));
+ var sp=el("span","","Весь путь до паспорта и все подводные камни в одном файле. PDF, "+CPAGES[who]+" стр.");sp.appendChild(el("span","zp-price","790 ₽"));cb.appendChild(sp);
+ cd.appendChild(cb);cd.appendChild(link(CARD[who],"btn btn--gold","Открыть карту"));
  root.appendChild(cd);
  if(when>0){root.appendChild(el("p","zp-urg","Если паспорт нужен как можно скорее, не откладывайте подачу: оформление паспорта занимает время."));}
  var ck=el("div","zp-check"),cc=el("div");cc.appendChild(el("b","","Проверка документов на паспорт: 1 499 ₽ / 17 $"));

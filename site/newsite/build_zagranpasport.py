@@ -44,14 +44,14 @@ def CL_TILE(t, sub, href, soon=False):
                 f'<h3 style="font-size:17px;line-height:1.25;font-weight:800">{t}</h3><span style="margin-top:auto;padding-top:10px;font-size:13px;font-weight:800;color:#5c1a28">Скоро</span></a>')
     return (f'<a href="{href}" style="background:#ffffff;border-radius:20px;padding:18px 22px;display:flex;flex-direction:column;gap:6px">'
             f'<h3 style="font-size:17px;line-height:1.25;font-weight:800">{t}</h3><span style="margin-top:auto;padding-top:10px;border-top:2px solid #c9a85c;font-size:13px;font-weight:800;color:#1b4388">{sub}</span></a>')
-CLS = (CL_TILE('Загранпаспорт ребёнку до 14 лет', '', '', True) + CL_TILE('Загранпаспорт подростку 14–17 лет', '', '', True) + CL_TILE('Загранпаспорт за границей, от 18 лет', 'Бесплатно, PDF', '/checklists/'))
+CLS = (CL_TILE('Загранпаспорт ребёнку до 14 лет', 'Бесплатно, PDF', '/checklists/zagranpasport-deti-do14/') + CL_TILE('Загранпаспорт подростку 14–17 лет', 'Бесплатно, PDF', '/checklists/zagranpasport-deti-14-18/') + CL_TILE('Загранпаспорт за границей, от 18 лет', 'Бесплатно, PDF', '/checklists/zagranpasport-vzroslyj/'))
 def card_tile(t, price, href, soon=False):
     if soon:
         return (f'<a href="https://t.me/Consul3_bot?start=wait_passport_ru" style="background:#ffffff;border:2px dashed #c9a85c;border-radius:20px;padding:16px 18px;display:flex;gap:14px;align-items:center;min-height:99px">'
                 f'<div style="display:flex;flex-direction:column;gap:6px;align-self:stretch;min-width:0"><h3 style="font-size:16px;line-height:1.25;font-weight:800">{t}</h3><span style="margin-top:auto;align-self:flex-start;background:#5c1a28;color:#ffffff;padding:5px 14px;border-radius:999px;font-size:13px;font-weight:700">Скоро</span></div></a>')
     return (f'<a href="{href}" style="background:#ffffff;border-radius:20px;padding:16px 18px;display:flex;gap:14px;align-items:center;min-height:99px">'
             f'<div style="display:flex;flex-direction:column;gap:6px;align-self:stretch;min-width:0"><h3 style="font-size:16px;line-height:1.25;font-weight:800">{t}</h3><span style="margin-top:auto;align-self:flex-start;background:#3fcf7a;color:#0a3b20;padding:5px 14px;border-radius:999px;font-size:14px;font-weight:800">{price}</span></div></a>')
-CARDS = card_tile('Загранпаспорт ребёнку до 14 лет', '', '', True) + card_tile('Загранпаспорт подростку 14–17 лет', '', '', True) + card_tile('Загранпаспорт за границей, взрослый (от 18 лет)', '790 ₽, PDF, 17 стр.', '/r/cards/#cards-passport')
+CARDS = card_tile('Загранпаспорт ребёнку до 14 лет', '790 ₽, PDF, 24 стр.', '/r/zagranpasport-deti-do14/') + card_tile('Загранпаспорт подростку 14–17 лет', '790 ₽, PDF, 24 стр.', '/r/zagranpasport-deti-14-18/') + card_tile('Загранпаспорт за границей, взрослый (от 18 лет)', '790 ₽, PDF, 17 стр.', '/r/zagranpasport-vzroslyj/')
 def faq(i, q, a):
     return (f'<details{" open" if i==0 else ""} style="background:#ffffff;border-radius:20px;padding:20px 26px"><summary style="cursor:pointer;font-size:18px;font-weight:800;display:flex;justify-content:space-between;gap:16px">{q}'
             f'<span class="pm" style="color:#c9a85c;font-size:22px;line-height:1">＋</span></summary><p style="margin-top:12px;font-size:15px;line-height:1.55;color:#4a5675">{a}</p></details>')
@@ -59,7 +59,7 @@ FAQ = ''.join(faq(i, q, a) for i, (q, a) in enumerate([
  ('Чем отличается паспорт на 10 лет от паспорта на 5 лет?', 'Паспорт на 10 лет биометрический, с электронным носителем информации (чипом); паспорт на 5 лет старого образца, без чипа. Порядок оформления каждого установлен отдельным приказом МИД России: № 01 и № 02 от 09.01.2025'),
  ('Что входит в проверку документов на паспорт?', 'Мы смотрим комплект, который Вы собираетесь подать, находим, чего не хватает и что не подойдёт, и подробно отвечаем, как исправить это до визита в консульство. Стоимость 1 499 ₽'),
  ('Когда будет готов ответ?', 'В течение суток после оплаты. Если нужно срочно, ответим за 5 часов, это в 2 раза дороже. Срочные заявки принимаем в будни, пн–пт, с 8:00 до 22:00 по Москве'),
- ('Можно ли оформить паспорт ребёнку или подростку?', 'Да. Для детей до 14 лет и подростков 14–17 лет набор документов отличается. Проверка документов принимает такие заявки уже сейчас, а маршрутные карты для них мы готовим'),
+ ('Можно ли оформить паспорт ребёнку или подростку?', 'Да. Для детей до 14 лет и подростков 14–17 лет набор документов отличается. Для каждого возраста у нас есть бесплатный чек-лист и маршрутная карта, а проверка документов принимает такие заявки сразу'),
  ('Где оформить: на сайте или в Telegram?', 'Где Вам удобнее: услуги, цены и документы одинаковые. В Telegram оформление идёт через бота'),
  ('Не нашли свой случай?', 'Напишите консулу, он подскажет, с какого шага начать'),
 ]))
@@ -86,7 +86,7 @@ def convert(block, mobile):
             setstyle(d, '#1b4388', '#8a1f33')
     for a in hero.find_all('a'):
         if a.get('hreflang'):
-            h = a['href']; a['href'] = h.replace('/visa/', '/zagranpasport/')
+            h = a['href']; a['href'] = h.replace('/en/visa/', '/en/').replace('/ar/visa/', '/ar/').replace('/visa/', '/zagranpasport/')
             if a.get_text() == 'RU' and a.get('style'): a['style'] = a['style'].replace('#10285c', '#5c1426')
     for sp in hero.find_all('span', class_='hand'):
         if 'Для иностранцев' in sp.get_text():
@@ -173,9 +173,10 @@ for cls, mob in (('dsk', False), ('mob', True)):
     convert(soup.find('div', class_=cls), mob)
 out = str(soup)
 out = out.replace('Виза в Россию: путь по шагам | Консул-бот', 'Загранпаспорт за границей: путь по шагам | Консул-бот')
-out = out.replace('/en/visa/', '/en/zagranpasport/').replace('/ar/visa/', '/ar/zagranpasport/')
+out = out.replace('/en/visa/', '/en/').replace('/ar/visa/', '/ar/')
+out = out.replace('href="/#passport"', 'href="/zagranpasport/"').replace('href="#passport"', 'href="/zagranpasport/"').replace('href="#passport-m"', 'href="/zagranpasport/"')
 out = re.sub(r'(href="https://consulembassy\.ru)/visa/', r'\1/zagranpasport/', out)
-out = out.replace('<head>', '<head><meta name="robots" content="noindex,nofollow">', 1) if 'noindex' not in out else out
+out = out.replace('<meta name="robots" content="noindex,nofollow">', '')
 os.makedirs(f'{ROOT}/zagranpasport', exist_ok=True)
 open(f'{ROOT}/zagranpasport/index.html', 'w', encoding='utf-8').write(out)
 print('OK', len(out))
