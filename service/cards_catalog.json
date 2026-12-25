@@ -103,6 +103,22 @@
    "ar": "جواز السفر الروسي في الخارج للمراهقين من 14 إلى 17 سنة ضمناً"
   }
  },
+ "zagranpasport-utrata": {
+  "ready": false,
+  "title": {
+   "ru": "Смена данных и написание латиницей: основания и документы",
+   "en": "Change of personal data and Latin spelling: grounds and documents",
+   "ar": "تغيير البيانات وكتابة الاسم بالأحرف اللاتينية: الأسس والمستندات"
+  }
+ },
+ "zagranpasport-nedejstvitelnyj": {
+  "ready": false,
+  "title": {
+   "ru": "Недействительный загранпаспорт: основания и что делать",
+   "en": "An invalid foreign passport: grounds and what to do",
+   "ar": "جواز السفر غير الصالح: الأسباب وما يجب فعله"
+  }
+ },
  "viza-rvp": {
   "ready": false,
   "title": {
