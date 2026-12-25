@@ -107,7 +107,7 @@ def _offers(st: dict, root: str, now: float) -> list:
     if now > first + TTL:
         return []
     slug = paid[0]["slug"]
-    have = {o["lang"] for o in _family(st, root) if o["status"] in ("paid", "pending")}
+    have = {o["lang"] for o in paid}  # lang-disc-v1: неоплаченный заказ не прячет скидку
     off = DISC[0] if len(paid) == 1 else DISC[1]
     cat = _catalog().get(slug, {})
     out = []
@@ -223,7 +223,16 @@ def create_order(data_root, body: dict) -> tuple[int, dict]:
             c = _catalog().get(slug)
             if not c or not c.get("ready") or not _dir_has_file(slug, lang):
                 return 400, {"ok": False, "error": "card"}
-            token, inv = _new_order(st, slug, lang, price, root, now, ui, method, contact, utm)
+            # lang-disc-v1: на тот же язык уже есть неоплаченный заказ с этой ценой, берём его, а не создаём второй
+            token = next((t for t, x in st["orders"].items() if root and x["root"] == root and x["lang"] == lang
+                          and x["status"] == "pending" and x["price"] == price), None)
+            if token:
+                inv = BASE + st["next"]
+                st["next"] += 1
+                st["inv"][str(inv)] = token
+                st["orders"][token].update(inv=inv, method=method)
+            else:
+                token, inv = _new_order(st, slug, lang, price, root, now, ui, method, contact, utm)
             o = st["orders"][token]
         _save(data_root, st)
     title = _catalog()[o["slug"]]["title"].get(o["lang"], o["slug"])
