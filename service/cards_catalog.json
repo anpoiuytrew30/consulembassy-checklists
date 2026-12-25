@@ -87,6 +87,22 @@
    "ar": "جواز السفر الروسي في الخارج للبالغين (من 18 سنة)"
   }
  },
+ "zagranpasport-deti-do14": {
+  "ready": true,
+  "title": {
+   "ru": "Загранпаспорт за границей, ребёнок до 14 лет",
+   "en": "Russian foreign passport abroad, child under 14",
+   "ar": "جواز السفر الروسي في الخارج للطفل دون 14 سنة"
+  }
+ },
+ "zagranpasport-deti-14-18": {
+  "ready": true,
+  "title": {
+   "ru": "Загранпаспорт за границей, подростки от 14 до 17 лет включительно",
+   "en": "Russian foreign passport abroad, teenager aged 14 to 17 inclusive",
+   "ar": "جواز السفر الروسي في الخارج للمراهقين من 14 إلى 17 سنة ضمناً"
+  }
+ },
  "viza-rvp": {
   "ready": false,
   "title": {
