@@ -96,7 +96,7 @@ def sub1(s, pat, repl, label, flags=re.S):
     return s[:m[0].start()] + repl(m[0]) + s[m[0].end():]
 def build_page(lang, key, fm, blocks):
     tp = f"{SITE}/blog/{lang}/{TEMPL[lang]}.html"
-    s = rd(tp)
+    s = re.sub(r'<!--seo-->.*?<!--/seo-->', '', rd(tp), flags=re.S)  # теги поиска шаблона; свои добавит audit_fix.py --seo
     cl, rc = urls(lang, key)
     body, toc = render_body(blocks, lang, key, cl, rc)
     t = T[lang]

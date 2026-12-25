@@ -19,7 +19,7 @@ So the question "which to choose if I am flying soon" is settled before booking,
 
 ## Application and photo
 
-Each passport has its own application. It is not "the same, only with a different term". The photo differs too: for a ten-year passport it is taken at the consulate, for a five-year one you must come with your own.
+Each passport has its own application. It is not "the same, only with a different term". But you must bring a 35 × 45 mm photo for either passport. The difference is elsewhere: for a ten-year passport the consulate also takes a digital picture, for a five-year one it is not needed.
 
 ## A common mistake: choosing out of habit
 

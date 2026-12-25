@@ -99,6 +99,8 @@ def build(lang):
 
 
 def main():
+    if not os.environ.get("NEWPRE") and not os.environ.get("OLD_LOOK"):
+        print("OLD_LOOK_BLOCKED: старый вид и без Метрики. Собирать через site/build_catalog_live.py"); return 1
     n = 0
     for lang in B.LANGS:
         B.write(B.OUT + path(lang) + "index.html", build(lang)); n += 1

@@ -285,6 +285,9 @@ CARD_LIVE.update({"vizovaya-anketa": "obrazcy-dokumentov", "pasport-dlya-vizy": 
                   "kak-chitat-vizu": "obrazcy-dokumentov", "viza-v-rossiyu": "cards", "otkaz-v-vize": "cards"})
 
 
+PASS_CHECK = {"ru": "Проверка документов на паспорт", "en": "Passport document check", "ar": "فحص مستندات جواز السفر"}
+
+
 def card_status(e):
     return e.get("card", {}).get("status", "soon")
 
@@ -343,7 +346,8 @@ def build_topic(lang, e):
         % (E(t["inside"]), inside, E(PDFTAG[lang][0]), E(PDFTAG[lang][1]),
            pdf, E(t["dl"]), BOT_LIB, slug, lang, E(t["bot_open"]),
            card_html,
-           E(t["check_btn"]), E(t["check_text"]), SIT_URL % lang, E(ORDERB[lang])))
+           E(PASS_CHECK[lang] if slug in PASSPORT_SLUGS else t["check_btn"]), E(t["check_text"]),
+           ("/proverka-pasporta/%s?utm_source=checklist&utm_medium=button&utm_campaign=%s" % ("" if lang == "ru" else lang + "/", slug)) if slug in PASSPORT_SLUGS else SIT_URL % lang, E(ORDERB[lang])))
     alts = {l: base(l) + slug + "/" for l in LANGS}
     return page(lang, "%s — %s" % (title, t["cl"]), "%s. %s" % (title, t["cat_lede"]),
                 base(lang) + slug + "/", alts, title, t["cat_lede"], body)
@@ -362,6 +366,8 @@ def redirect_page(lang, target, noun):
 
 
 def main():
+    if not os.environ.get("NEWPRE") and not os.environ.get("OLD_LOOK"):
+        print("OLD_LOOK_BLOCKED: старый вид и без Метрики. Собирать через site/build_catalog_live.py"); return 1
     manifest = json.load(open(ROOT + "/manifest.json", encoding="utf-8"))
     by = {e["slug"]: e for e in manifest}
     missing = [s for s in ORDER if s not in by]

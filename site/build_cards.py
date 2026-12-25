@@ -477,6 +477,8 @@ def build_cancel(lang):
 
 
 def main():
+    if not os.environ.get("NEWPRE") and not os.environ.get("OLD_LOOK"):
+        print("OLD_LOOK_BLOCKED: старый вид и без Метрики. Собирать через site/build_catalog_live.py"); return 1
     n = 0
     for lang in LANGS:
         rp = rbase(lang)
