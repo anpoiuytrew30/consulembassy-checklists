@@ -24,6 +24,27 @@ def pairs(t, ps):
         for x, y in ((a, b), (esc(a), esc(b)), (esc(a).replace('\\u', '\\\\u'), esc(b).replace('\\u', '\\\\u'))):
             t = t.replace(x, y)
     return t
+# Оплата срочной заявки вне часов приёма (вариант А, решение Александра 26.12.2026)
+NOTE = {'ru': 'Если оплата поступит вне часов приёма, 5 часов отсчитываются с ближайшего начала приёма (понедельник–пятница, 8:00 по Москве).',
+        'en': 'If payment is received outside these hours, the 5 hours are counted from the next opening (Monday–Friday, 8:00 Moscow time).',
+        'ar': 'إذا وصل الدفع خارج أوقات الاستقبال، تُحتسب الساعات الخمس من أقرب بداية للاستقبال (من الاثنين إلى الجمعة، الساعة 8:00 بتوقيت موسكو).'}
+TAIL = {'ru': '22:00 по Москве).', 'en': '22:00 Moscow time).', 'ar': '22:00 بتوقيت موسكو).'}
+def notes(t):
+    for l in NOTE:
+        for e in (lambda x: x, esc):
+            a, n = e(TAIL[l]), e(NOTE[l])
+            if n not in t and a in t: t = t.replace(a, a + ' ' + n)
+            if l == 'en': break
+    return t
+BLOCK = '''
+
+# --- urgent-note-v1: оплата срочной заявки вне часов приёма (26.12.2026)
+for _ul, _un in %s.items():
+    for _ud in (COMMON, SITE):
+        for _uk, _uv in list(_ud.get(_ul, {}).items()):
+            if "urgent" in _uk and isinstance(_uv, str) and len(_uv) > 60 and _un not in _uv and any(_x in _uv for _x in ("5 час", "5 hours", "5 \\u0633\\u0627\\u0639")):
+                _ud[_ul][_uk] = _uv.rstrip() + " " + _un
+''' % json.dumps(NOTE)
 rd = lambda p: open(p, encoding='utf-8').read()
 def wr(p, s):
     m = os.stat(p).st_mode & 0o777; open(p + '.tmp-rn', 'w', encoding='utf-8').write(s); os.chmod(p + '.tmp-rn', m); os.replace(p + '.tmp-rn', p)
@@ -48,6 +69,13 @@ def site():
     must(J('blog/ru/otkaz-v-prieme-dokumentov-na-zagranpasport.html'), 'внимательно заполнить анкету', 'внимательно заполнить заявление')
     must(J('blog/en/passport-application-refused-what-to-do.html'), 'fill in the form carefully', 'fill in the application carefully')
     must(J('blog/ar/passport-application-refused-what-to-do.html'), 'ملء الاستمارة بعناية', 'ملء الطلب بعناية')
+    for p, a, b in (('offer.html', 'стоимость вдвое выше стоимости услуги.', ' Если оплата поступила вне указанного времени, срок исчисляется с ближайшего начала приёма срочных заявок (понедельник–пятница, 8:00 по московскому времени).'),
+                    ('offer-en.html', 'its price is twice the price of the service.', ' If the payment is received outside this time, the period is counted from the next opening of urgent requests (Monday to Friday, 8:00 Moscow time).')):
+        if not os.path.exists(J(p)): continue
+        s = rd(J(p))
+        if b in s: print('ОФЕРТА_УЖЕ', p)
+        elif s.count(a) == 1: wr(J(p), s.replace(a, a + b)); print('ОФЕРТА_OK', p)
+        else: bad.append('%s: срочный тариф x%d' % (p, s.count(a)))
     # шаг 2 «Чек-лист» между навигатором и маршрутной картой
     p = J('zagranpasport/index.html'); s = rd(p)
     H = re.compile(r'(<span class="hand" style="font-size:54px;[^"]*">)(\d)(</span><h3[^>]*>)([^<]*)')
@@ -76,11 +104,16 @@ def bot():
         for f in fs:
             if not f.endswith(('.py', '.json')): continue
             p = os.path.join(dp, f); s = rd(p); t = pairs(ru(s), PAIRS); r = os.path.relpath(p, ROOT)
+            J2 = r'(\s*(?:"\s*\n\s*")?\s*)'
+            t = re.sub('Ваша' + J2 + 'анкета' + J2 + 'будет' + J2 + 'подготовлена' + J2 + 'и' + J2 + 'загружена', r'Ваши\1документы\2будут\3подготовлены\4и\5загружены', t)
+            t = pairs(t, [('سيتم إعداد استمارتكم ورفعها', 'سيتم إعداد مستنداتكم ورفعها')])
             if r == 'services/passport.py':
-                t = pairs(t, [('Ваша анкета будет подготовлена и загружена', 'Ваше заявление будет подготовлено и загружено'), ('سيتم إعداد استمارتكم ورفعها', 'سيتم إعداد طلبكم ورفعه')])
+                pass
             if r == 'i18n.py':
                 for a, b in (('Заполнить анкету', 'Заполнить заявление'), ('Fill in the form', 'Fill in the application'), ('املأ الاستمارة', 'املأ الطلب')):
                     for x, y in ((a, b), (esc(a), esc(b))): t = re.sub(r'(card\.passport\.link"\]?\s*[:=]\s*")' + re.escape(x) + '"', lambda m: m.group(1) + y + '"', t)
+            if r.startswith('services/') and f.endswith('.py') and 'speed_choice' in t: t = notes(t)
+            if r == 'i18n.py' and 'urgent-note-v1' not in t: t = t.rstrip() + BLOCK
             if t != s:
                 if f.endswith('.py'): compile(t, p, 'exec')
                 else: json.loads(t)
@@ -93,10 +126,16 @@ def check():
         if type(x) is not type(y) or isinstance(x, dict) and set(x) != set(y) or isinstance(x, list) and len(x) != len(y): bad.append('структура %s %s' % (p, sorted(set(x) ^ set(y))[:6] if isinstance(x, dict) and isinstance(y, dict) else ''))
         elif isinstance(x, dict): [w(x[k], y[k], p + '.' + k) for k in x]
         elif isinstance(x, list): [w(i, j, p + '.' + str(n)) for n, (i, j) in enumerate(zip(x, y))]
-        elif x != y: d.append(p); (isinstance(x, str) and re.search('анкет|form|استمار', x, re.I)) or bad.append('лишняя правка ' + p)
+        elif x != y: d.append(p); (isinstance(x, str) and re.search('анкет|form|استمار|5 час|5 hours|5 ساعات', x, re.I)) or bad.append('лишняя правка ' + p)
     w(a, b)
-    f = next(x for x in b['flows'] if x['name'] == 'passport')
+    f = f0 = next(x for x in b['flows'] if x['name'] == 'passport')
     if f['title'] != {'ru': 'Заявление на загранпаспорт', 'en': 'Passport application', 'ar': 'طلب جواز السفر'}: bad.append('название: %s' % f['title'])
+    for f in b['flows']:
+        q = f.get('steps', {}).get('speed_choice')
+        if q: [bad.append('срочно %s %s' % (f['name'], l)) for l in NOTE if NOTE[l] not in q['prompt'][l]]
+    for k in ('done.subtitle_urgent', 'done.subtitle_urgent_5h'):
+        v = b['site'].get(k); [bad.append('срочно %s %s' % (k, l)) for l in NOTE if not v or NOTE[l] not in v[l]]
+    if re.search('анкета', json.dumps(f0.get('closing', ''), ensure_ascii=False)): print('ЗАМЕТКА: в завершающем тексте осталась «анкета»')
     left = re.findall(r'[^"\\]{0,30}анкет\w* на (?:загран|паспорт)[^"\\]{0,20}', json.dumps(b, ensure_ascii=False), re.I); left and bad.append('осталось %s' % left[:3])
     print('ИЗМЕНЕНО_ТЕКСТОВ', len(d)); [print('  ', x) for x in d]
 {'site': site, 'bot': bot, 'check': check}[MODE]()
