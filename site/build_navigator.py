@@ -118,7 +118,7 @@ function result(){
  if(notes.length){root.appendChild(el("h3","",D.t.notes_h));root.appendChild(ul(notes.map(function(k){return N[k];})));}
  root.appendChild(el("h3","",D.t.useful_h));
  var pr=el("div","nv-plates");pr.appendChild(link(cl(main),"nv-pl nv-pl--cl",D.t.main.replace("%s",D.titles[main])));
- var rc2=link(cl(main),"nv-pl nv-pl--rc","");var ct=D.ready[main]?D.t.card_ready:D.t.card_soon;var pm=ct.match(/\d[\d\s\u00a0,.]*\s?(?:₽|RUB|روبل\S*)/);
+ var rc2=link(X.cl.replace("/checklists/","/r/")+main+"/","nv-pl nv-pl--rc","");var ct=D.ready[main]?D.t.card_ready:D.t.card_soon;var pm=ct.match(/\d[\d\s\u00a0,.]*\s?(?:₽|RUB|روبل\S*)/);
  if(D.ready[main]&&pm){var ix=ct.indexOf(pm[0]);rc2.appendChild(document.createTextNode(ct.slice(0,ix).replace(/[,،\s]+$/,"")+" "));rc2.appendChild(el("b","nv-price",pm[0]));}else{rc2.appendChild(document.createTextNode(ct));}
  pr.appendChild(rc2);root.appendChild(pr);
  var ex=el("ul");extra.forEach(function(s){var li=el("li");li.appendChild(link(cl(s),"",D.titles[s]));ex.appendChild(li);});
@@ -152,7 +152,7 @@ def build(lang):
     n2["n"]["long"] = n2["long"]; n2["n"]["tour_multi"] = n2["tour_multi"]
     for k_ in ("multi_year", "study_note"): n2["n"][k_] = n2[k_]
     data = {"t": t2, "n2": n2["n"], "gkeys": D2.GKEYS, "keys": D2.KEYS, "titles": titles, "ready": ready, "slugs": D2.SLUG, "t13": "turisticheskaya-viza-13-stran"}
-    x = {"home": "/", "bot": BOT % lang, "cl": B.base(lang),
+    x = {"home": "/" if lang == "ru" else "/%s/" % lang, "bot": BOT % lang, "cl": B.base(lang),
          "order": B.SITE + "/anketa.html?service=situation_check&utm_source=navigator&utm_medium=button&lang=" + lang}
     js = JS.replace("__DATA__", json.dumps(data, ensure_ascii=False)).replace("__X__", json.dumps(x, ensure_ascii=False))
     title = "%s — %s" % (t["title"], B.T[lang]["logo"])
